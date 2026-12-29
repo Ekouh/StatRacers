@@ -1,0 +1,7 @@
+Driver Name=Renamed B
+Racing Number=1
+Trait=Handles Complex Steering Wheel
+Trait=Ice man
+Trait=Nice guy/girl
+Trait=Old
+Trait=Overtake Speciality

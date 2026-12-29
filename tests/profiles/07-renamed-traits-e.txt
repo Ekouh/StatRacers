@@ -1,0 +1,7 @@
+Driver Name=Renamed E
+Racing Number=1
+Trait=Rival With Driver
+Trait=Top of The World
+Trait=Training for Pilot's License
+Trait=Wilts At Home
+Trait=Crash Big in %Location Name%

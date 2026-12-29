@@ -1,0 +1,55 @@
+# Edit the text after each = sign, save, then use Open profile.
+Driver Name=Maximiliano Fernandez-Wu
+Racing Number=888
+Nationality=Saint Vincent and the Grenadines
+Age=99
+Team=Wolverhampton Racing Works 2
+Primary Colour=#FFE14A
+Secondary Colour=#2D261C
+Portrait=
+Team Logo=
+Biography=Started in karts at six, moved to sim racing after a heavy crash, and has not looked back since. Known for relentless consistency, long stints on worn tyres and an unshakable calm in the rain. Spends the off season coaching juniors, building pedals and arguing about brake bias with anybody willing t
+Quote=Some people drive to win and others drive to feel alive, but I have always driven because nothing else on this earth makes the noise in my head stop.!
+Morale=100
+Zoom=9
+Move X=500
+Move Y=-500
+
+# Level 0-20
+Braking=20
+Braking Progress=100
+Cornering=20
+Cornering Progress=100
+Smoothness=20
+Smoothness Progress=100
+Overtaking=20
+Overtaking Progress=100
+Consistency=20
+Consistency Progress=100
+Adaptability=20
+Adaptability Progress=100
+Fitness=20
+Fitness Progress=100
+Feedback=20
+Feedback Progress=100
+Focus=20
+Focus Progress=100
+Logo Zoom=0.01
+Logo X=150
+Logo Y=-150
+Background=Carbon
+Glow=100
+Glow Colour=
+Italic Font=On
+
+# Up to 5 Trait= lines
+Trait=Handles Complex Steering Wheels
+Trait=Training for a Pilot's License
+Trait=%Location Name% Expert @ Spa-Francorchamps
+Trait=Big Crash at %Location Name% @ Gilles Villeneuve
+Trait=Home Race Hero @ Spa-Francorchamps
+
+# Career=Season | Team | Championship | Position | Points
+Career=2024|WWWWWWWWWWWWWWWWWW|WWWWWWWWWWWWWWWWWW|WWW|9999
+Career=2025|Eighteen Letters X|Eighteen Letters X|DNF|9999
+Career=2026|Limitless Lot|GT3 Hong Kong|2nd|9999

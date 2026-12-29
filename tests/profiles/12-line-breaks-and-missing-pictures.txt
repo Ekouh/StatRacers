@@ -1,0 +1,6 @@
+Driver Name=Breaks & Signs = # |
+Racing Number=12
+Portrait=C:\StatRacers-Test\new\nascar.png
+Team Logo=Z:\Does Not Exist\logo.png
+Biography=First line.\nSecond line.\n\nAfter an empty line. A = sign, a # sign and a | sign stay.
+Quote=One\nTwo # three = four

@@ -1,0 +1,126 @@
+%Location Name% Expert	I know it like the back of my hand. All Driver Stats +2 only applies in a specific location.	Driver Stats +2 only applies in a specific location.	Knows this track well	Race Day
+Action Averse	I like a nice clear track. Overtaking -2	Overtaking -2	Avoids the busy pack	Driving
+Aggressive	How can a crash be my fault when the guy in front is so slow?! Overtaking +2	Overtaking +2	Forces every move	Driving
+Ambitious	My talent has no limits! Driver wants to win trophies before retirement.	Driver wants to win trophies before retirement.	Hungry for trophies	Career
+Annoying Other Half	She spilt her coffee on the front wing again… Mechanic Relationship -10	Mechanic Relationship -10	Home life distracts crew	Team
+Poor at Feedback	I dunno! Just make it faster! Feedback -2	Feedback -2	Vague with engineers	Team
+Born Leader	The front is where I belong. All Driver Stats +2 Modifier applies when in first place in the race	Driver Stats +2 Modifier applies when in first place in the race	Flies when out in front	Race Day
+Broadened Horizons	My single seater career isn't going anywhere anyway Desired Earnings -$100000 This driver can now be hired into the Endurance and GT series, if he is already in World Motorsports Championships.	My single seater career isn't going anywhere anyway Desired Earnings -$100000 This driver can now be hired into the Endurance and GT series, if he is already in World Motorsports Championships.	Open to GT and endurance	Career
+Chaser	I've got them in my sights… All Driver Stats +2 Modifier applies when in second place in the race	Driver Stats +2 Modifier applies when in second place in the race	Hunts down the leader	Race Day
+Chatty	I could have been a hairdresser. Feedback +2	Feedback +2	Talks through every detail	Team
+Chubby	What? No. It's glandular. Fitness -1	Fitness -1	A little extra weight	Health and Life
+Committed to Faith	It's very important to my life. Focus Morale +2 +20	Focus +2, Morale +20	Faith keeps them upbeat	Health and Life
+Content	I'm happy where I am. Morale Desired Earnings +30 -$100,000 Driver doesn't care about winning trophies before retirement.	Morale +30, Desired Earnings -$100,000. Driver doesn't care about winning trophies before retirement.	Happy where they are	Career
+Big Crash at %Location Name%	I wake up having nightmares about that corner… All Driver Stats -2 Modifier only applies in a specific location.	Driver Stats -2 Modifier only applies in a specific location.	Haunted by a crash here	Race Day
+Crash Happy	I prefer the term 'racing incident'. Focus -2	Focus -2	Prone to incidents	Driving
+Crazy	Lizard men! They run EVERYTHING! You're denying it?! Then you're one of them, I knew it! Mechanic Relationship -100	Mechanic Relationship -100	Wild theories upset crew	Health and Life
+Cycling Champion	I can keep going for hours. Fitness Marketability +2 +5	Fitness +2, Marketability +5	Cyclist's stamina	Career
+Dedicated	I was thinking about the front wing aero over the winter break, and I had an idea… Mechanic Relationship +10	Mechanic Relationship +10	Works through the winter	Team
+Drift Champion	It turns out that driving sideways is way more fun! Cornering Marketability +2 +5	Cornering +2, Marketability +5	Superb car control	Career
+Duel Master	I live for a great duel on track. All Driver Stats +1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Driver Stats +1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Thrives in close duels	Race Day
+Dumb	Well nobody told me not to juggle the brake discs. Adaptability Feedback -1 -1	Adaptability -1, Feedback -1	Slow to learn	Health and Life
+Early Braker	I prefer to make sure I'm going to get around the corner… Braking -2	Braking -2	Brakes too soon	Driving
+Easy on Fuel	Saving the world, one lap at a time. Burns less fuel than usual.	Burns less fuel than usual.	Saves fuel on a stint	Driving
+Endurance Champion	You can never let your level drop too low. Consistency Marketability +2 +5	Consistency +2, Marketability +5	Strong over long runs	Race Day
+Erratic	I do have slight problems with… consistency. Consistency -2	Consistency -2	Pace swings lap to lap	Driving
+Famous Father	Don't worry… daddy will sort it out. Marketability Chairman's Happiness +10 +10	Marketability +10, Chairman's Happiness +10	A big name opens doors	Media
+Fearless	I laugh in the face of danger. Braking Overtaking +1 +1	Braking +1, Overtaking +1	Brakes late, goes for it	Driving
+First Lap Hero	I live for the run down to Turn 1! All Driver Stats +4 Modifier applies when in first lap of the race	Driver Stats +4 Modifier applies when in first lap of the race	Gains places on lap one	Race Day
+First Lap Panic	There are too many cars all over the place! All Driver Stats -4 Modifier applies when in first lap of the race	Driver Stats -4 Modifier applies when in first lap of the race	Flustered on lap one	Race Day
+Flat Spotter	The tires look like 50p pieces again… Smoothness -2	Smoothness -2	Locks up and ruins tires	Driving
+Fuel Hungry	It's there to be used! Burns more fuel than usual.	Burns more fuel than usual.	Burns fuel quickly	Driving
+Good at Feedback	Take the rear wing down a couple of degrees… Feedback +2	Feedback +2	Gives precise setup notes	Team
+Grounded	Just off down the pub with the mechanics! Mechanic Relationship +15	Mechanic Relationship +15	Bonds with the mechanics	Team
+Handles Complex Steering Wheels	Ah, it's just like my favourite video game! Adaptability +2	Adaptability +2	Masters every dial	Driving
+Hard Worker	See you at 6am for the pre-morning meeting! Fitness Mechanic Relationship +1 +15	Fitness +1, Mechanic Relationship +15	First in, fit and keen	Team
+Hates Chasing	Why can't they just all get out of my way?! All Driver Stats -2	Driver Stats -2	Struggles stuck behind	Race Day
+Hates Dueling	The pressure of a one on one fight is too much for me! All Driver Stats -1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Driver Stats -1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Wilts in close duels	Race Day
+Hates Leading	I'm like a fighter pilot… I need a target! All Driver Stats -2 Modifier applies when in first place in the race	Driver Stats -2 Modifier applies when in first place in the race	Needs a target ahead	Race Day
+Home Race Hero	There's nothing better than hearing the home fans chant your name! All Driver Stats +2	Driver Stats +2	Lifted by the home crowd	Race Day
+Ice Man	Butter wouldn't melt. Focus Marketability +1 -50	Focus +1, Marketability -50	Cool head, cold with fans	Health and Life
+Keep It Simple, Stupid	I prefer my buttons to be made of chocolate. Adaptability -2	Adaptability -2	Lost in complex controls	Driving
+Late Braker	I like to scare myself a little on every corner. Braking +2	Braking +2	Brakes deep for time	Driving
+Lightning Reactions	Like a cat that was bitten by a radioactive spider. Focus +2	Focus +2	Catches trouble instantly	Driving
+Likes Changeable Conditions	I thrive on the unknown. Adaptability +2	Adaptability +2	Adapts to mixed weather	Driving
+Mentor	I live to teach! The driver's teammates will improve faster	I live to teach! The drivers teammates will improve faster	Teammates improve faster	Team
+Media Shy	An interview? Uh-oh… Marketability -30	Marketability -30	Avoids interviews	Media
+Media Trained	That's a great question! Which I'm afraid I can't answer. Marketability Chairman's Happiness +15 +5	Marketability +15, Chairman's Happiness +5	Polished with the press	Media
+Motorbike Champion	The road holds no mystery to me. Smoothness Marketability +2 +5	Smoothness +2, Marketability +5	Silky two-wheel skills	Career
+Narcissist	Don't touch my hair! Marketability +30	Marketability +30	Image comes first	Media
+Nice Guy or Girl	Hey guys! I bought everyone cupcakes! There are some gluten free ones if you have allergies! Mechanic Relationship Teammate Morale Chairman's Happiness +5 +5 +5	Mechanic Relationship +5, Teammate Morale +5, Chairman's Happiness +5	Lifts the team's mood	Team
+Veteran Age	Ooh, my hip! All Driver Stats -2	Driver Stats -2	Age is slowing them down	Health and Life
+Overtaking Specialist	If you no longer go for a gap that exists, you are no longer a racing driver… Overtaking +2	Overtaking +2	Always finds a way past	Driving
+Passionate	To race is to live! To exist on the ragged edge! Desired Earnings -$100,000 Driver wants to win trophies before retirement.	Desired Earnings -$100,000. Driver wants to win trophies before retirement.	Lives to race and win	Career
+Passive	I just… y'know… let things happen out there, dude. Overtaking -2	Overtaking -2	Waits rather than attacks	Driving
+Pet Dog	That thing just bit one of the mechanics! Mechanic Relationship -20	Mechanic Relationship -20	Dog upsets the mechanics	Health and Life
+Racer	Fighting it out in a pack of 20 cars… how wonderful!All Driver Stats +2 Modifier applies during the race only.	Driver Stats +2 Modifier applies during the race only.	Comes alive on race day	Race Day
+Radio Shy	Leave me alone, I know what I'm doing! Feedback -5	Feedback -5	Quiet on the radio	Team
+Rally Champion	There are no hiding places when you're on a mountainside. Cornering Marketability +2 +5	Cornering +2, Marketability +5	Precise cornering	Career
+Rock Solid	I've not crashed in years! Focus +2	Focus +2	Rarely makes a mistake	Driving
+Scaredy Cat	Have you double-checked the safety equipment? Braking Overtaking -1 -1	Braking -1, Overtaking -1	Cautious in close combat	Driving
+Setup Whizz	A bad car never wins. Feedback +2 Only applies during practice.	Feedback +2. Only applies during practice.	Dials in the car quickly	Team
+Shy and Retiring	Nothing beats a night in with a good book. Feedback Marketability +1 -30	Feedback +1, Marketability -30	Keeps a low profile	Media
+Sim Racing Champion	These sim moves are really helping! Overtaking Marketability +2 +5	Overtaking +2, Marketability +5	Sim-honed passing	Career
+Skinny	Celery is a life choice. Fitness +1	Fitness +1	Light in the cockpit	Health and Life
+Slacker	Meh, I'll do it this afternoon… Fitness Mechanic Relationship -1 -15	Fitness -1, Mechanic Relationship -15	Skips training	Team
+Smart	As Voltaire once said, 'a witty saying proves nothing'. Adaptability Feedback +1 +1	Adaptability +1, Feedback +1	Sharp and clear-headed	Health and Life
+Smooth Braker	The only thing smoother than my braking… is my dating. Smoothness +2	Smoothness +2	Gentle, tidy braking	Driving
+Stable	Move to beige alert! Consistency +2	Consistency +2	Same pace every lap	Driving
+Stock Car Champion	Okay, that was much harder than I expected. Braking Marketability +2 +5	Braking +2, Marketability +5	Stock car braking skill	Career
+Struggles Under Pressure	I don't like the sponsors breathing down my neck! All Driver Stats -1 Only applies when the sponsor bonus objective is 3rd or above.	Driver Stats -1 Only applies when the sponsor bonus objective is 3rd or above.	Tightens up under targets	Race Day
+Team Player	The team comes first. Mechanic Relationship Chairman's Happiness Teammate Morale +10 +10 +10	Mechanic Relationship +10, Chairman's Happiness +10, Teammate Morale +10	Puts the team first	Team
+Timesheet Hero	It's all about putting in the perfect lap, free from distractions. All Driver Stats +2 Modifier applies during qualifying and practice sessions only.	Driver Stats +2 Modifier applies during qualifying and practice sessions only.	Quickest in qualifying	Race Day
+Touring Car Champion	I've learnt a few new moves… Overtaking Marketability +2 +5	Overtaking +2, Marketability +5	Elbows-out passing	Career
+Triple Crown Winner	I truly AM the Greatest of All Time Marketability Desired Earnings +100 +$500,000 Gain the permanent trait after winning a title in GT Championship, IE Cup AND World Motorsport Championship	Marketability +100, Desired Earnings +$500,000. Gain the permanent trait after winning a title in GT Championship, IE Cup AND World Motorsport Championship	A living legend	Career
+Truck Racing Champion	Whoa, these things are beasts! Overtaking Marketability +2 +5	Overtaking +2, Marketability +5	Brave truck-race passing	Career
+Wet Weather Pro	I'm siiiinging in the raiiiin! All Driver Stats +2 Modifier applies when the circuit is wet.	Driver Stats +2 Modifier applies when the circuit is wet.	Shines in the rain	Race Day
+Wet Weather Struggler	Can't we just call it off? It's pouring! All Driver Stats -2 Modifier applies when the circuit is wet.	Driver Stats -2 Modifier applies when the circuit is wet.	Loses nerve in the rain	Race Day
+Wilts at Home	I hate the home race spotlight! All Driver Stats -2	Driver Stats -2	Nervous at the home race	Race Day
+Wise Old Hand	Now listen here, sonny boy… Mechanic Relationship Teammate Morale +10 +10	Mechanic Relationship +10, Teammate Morale +10	Veteran calms the garage	Team
+Wonderkid	The sky's the limit! Potential +50	Potential +50	Huge room to grow	Career
+Auditioning for Films	My agent knocked on a few doors… Marketability +20	Marketability +20	Chasing screen roles	Media
+Back Problems	Ow! I think I slept funny... Smoothness Consistency Adaptability Fitness -3 -3 -3 -3	Smoothness -3, Consistency -3, Adaptability -3, Fitness -3	Back pain limits them	Health and Life
+Boring Winner	Again? *yawn* Marketability -20	Marketability -20	Fans tire of them winning	Media
+Broke Up with Teammate	Well, that was the worst idea ever.	Well, that was the worst idea ever.	Awkward garage split	Team
+Caught Speeding	Hey, if anyone should be allowed to drive at speed, it's me. Marketability +5	Marketability +5	Road ticket makes news	Media
+Clubgoer	Why, yes! I do like to rock the party! Marketability +5	Marketability +5	Seen out on the town	Media
+Cracked Rib	The X-Rays revealed a bit of a crack… Fitness -8	Fitness -8	Painful rib saps stamina	Health and Life
+Racing Bicycles	My lung capacity is through the roof! Fitness Marketability +1 +5	Fitness +1, Marketability +5	Building stamina by bike	Career
+Dating Teammate	We actually make a pretty good couple! Morale +15	Morale +15	Garage romance lifts mood	Team
+Dodgy Neck	The driving position can't be helping… Fitness -10	Fitness -10	Neck strain limits them	Health and Life
+Racing Drift Cars	This should make my parade laps more exciting… Cornering Marketability +1 +5	Cornering +1, Marketability +5	Drifting sharpens corners	Career
+Failed Actor	Man, those critics don't hold back… All Driver Stats Morale -2 30	Driver Stats Morale -2 30	Bad reviews hit morale	Media
+Fashionista	That jacket is so last season, darling! Marketability +10	Marketability +10	Style grabs attention	Media
+Feeling Blue	Just feeling a little down, I guess. Morale -30	Morale -30	Low mood weighs them down	Health and Life
+Fight with a Mechanic	He's an idiot! Mechanic Relationship -50	Mechanic Relationship -50	Bad blood with the crew	Team
+Filming Documentary	I've always felt that my story deserved to be on the silver screen… Marketability +25	Marketability +25	Cameras follow their story	Media
+Taking Fitness Courses	Time to dust off the dumbbells! Fitness Improvability +2 +5	Fitness +2, Improvability +5	Training hard, improving	Health and Life
+Found Religion	It's myself that I've found really. Focus Morale +1 +10	Focus +1, Morale +10	New faith brings calm	Health and Life
+Fun Runner	It's all for charity! Marketability +10	Marketability +10	Charity runs win support	Media
+Gym Enthusiast	I think my biceps are getting too big for the cockpit… Fitness Improvability +4 +10 Only unlocks after driver had Fitness Course trait.	Fitness +4, Improvability +10. Only unlocks after driver had Fitness Course trait.	Peak strength from the gym	Health and Life
+Happy	This is the best. Team. Ever! Morale +30	Morale +30	Loving life in this team	Health and Life
+Home Race Winner	Nothing beats winning in front of the home fans! Morale +25	Morale +25	Buzzing from a home win	Race Day
+Joined a Modeling Agency	Apparently my walk is 'interesting'. Not bad. Marketability +20	Marketability +20	Modelling lifts profile	Media
+Just Married	Life is wonderful! Marketability Morale +5 +20	Marketability +5, Morale +20	Newlywed glow	Health and Life
+Learning Fast	Being here is so eye-opening... Improvability +5	Improvability +5	Improving quickly	Health and Life
+Thrives on Intermediates	I thrive on the unknown Adaptability +2 Applies when driver is on intermediate tires	Adaptability +2. Applies when driver is on intermediate tyres	Thrives on inters	Driving
+Meditates	I'm so much calmer now… Focus +2	Focus +2	Calm mind, steady focus	Health and Life
+Midlife Crisis	Ordinarily you'd buy a sportscar, but I already have a few… All Driver Stats -1	Driver Stats -1	Restless and off the pace	Health and Life
+New Haircut	Did you notice? Marketability +5 The driver's new haircut has been spotted by the media.	Marketability +5. The driver's new haircut has been spotted by the media.	Fresh look, media notices	Media
+Party Animal	24/7, baby! My life is the best! Fitness Focus Marketability -2 -2 +15	Fitness -2, Focus -2, Marketability +15	Parties cost fitness	Media
+Podium	You can't say you've tasted champagne until you've tasted Morale +5	Morale +5	Still toasting a podium	Race Day
+Publicity Pawn	I must remember to smile when talking to press... Marketability Morale +25 -10	Marketability +25, Morale -10	Tired of PR duties	Media
+Racing Motorbike	I understand grip so much better now… Smoothness Marketability +1 +5	Smoothness +1, Marketability +5	Bikes improve their touch	Career
+Racing Snowmobiles	It's such a different challenge! Adaptability Marketability +1 +5	Adaptability +1, Marketability +5	Snow racing adds range	Career
+Racing Stock Cars	Driving in circles? How hard can it be? Braking Marketability +1 +5	Braking +1, Marketability +5	Ovals sharpen braking	Career
+Racing Touring Cars	Uh, these guys are pretty aggressive… Overtaking Marketability +1 +5	Overtaking +1, Marketability +5	Touring sharpens passing	Career
+Racing Trucks	Yee-haw! Out of my way, suckers! Overtaking Marketability +1 +5	Overtaking +1, Marketability +5	Trucks sharpen passing	Career
+Refocused	I'm getting my head back in the game… All Driver Stats +1	Driver Stats +1	Head back in the game	Health and Life
+Reigning %series name% Champion	It's just nice to have the confirmation that I'm the best! Marketability Morale Mechanic Relationship Chairman's Happiness +30 +50 +10 +10	Marketability +30, Morale +50, Mechanic Relationship +10, Chairman's Happiness +10	Current champion	Career
+Renewed Passion	Racing is the answer. All Driver Stats +1	Driver Stats +1	In love with racing again	Career
+Rival with a Driver	I would never have that idiot %driver name% as a teammate! The driver will not join a team with their rival, %driver name%	The driver will not join a team with their rival, %driver name%	Won't join a rival	Team
+Sim Racing Enthusiast	I can try moves in the sim I never would in the race. Overtaking Marketability +1 +5	Overtaking +1, Marketability +5	Practises moves in the sim	Career
+Taking Acting Lessons	I've always longed for the stage, the lights… the adulation! Marketability +10	Marketability +10	Lessons raise profile	Media
+Top of the World	It doesn't get much better than this All Driver Stats Morale +1 +15	Driver Stats Morale +1 +15	Everything going their way	Health and Life
+Training for a Pilot's License	Ahh… so that's why it's called aerodynamics! Focus Marketability -2 +5	Focus -2, Marketability +5	Flying splits their focus	Health and Life
+Volunteering	I just want to give something back. Marketability +15	Marketability +15	Giving back to others	Media

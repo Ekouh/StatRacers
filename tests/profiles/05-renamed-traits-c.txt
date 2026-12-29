@@ -1,0 +1,7 @@
+Driver Name=Renamed C
+Racing Number=1
+Trait=Auditioning For Films
+Trait=Broke Up With Teammate
+Trait=Cycling Racer
+Trait=Drift Racer
+Trait=Fight With Mechanic

@@ -1,0 +1,8 @@
+Driver Name=Bartholomew Maximilian Featherstonehaugh III
+Racing Number=1234567
+Nationality=Germany
+Age=1234
+Team=The Extraordinarily Long Named Motorsport Racing Team
+Biography=This biography is far longer than the three hundred characters that can be typed on the card. This biography is far longer than the three hundred characters that can be typed on the card. This biography is far longer than the three hundred characters that can be typed on the card. This biography is far longer than the three hundred characters that can be typed on the card. This biography is far longer than the three hundred characters that can be typed on the card. This biography is far longer than the three hundred characters that can be typed on the card. This biography is far longer than the three hundred characters that can be typed on the card.
+Quote=This quote is longer than the one hundred and fifty characters that can be typed. This quote is longer than the one hundred and fifty characters that can be typed. This quote is longer than the one hundred and fifty characters that can be typed. This quote is longer than the one hundred and fifty characters that can be typed.
+Career=20242025 | A Team Name Longer Than Eighteen | A Championship Longer Than Eighteen | 123rd | 1234567

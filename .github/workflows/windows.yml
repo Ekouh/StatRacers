@@ -1,0 +1,26 @@
+# Tests and builds StatRacers on GitHub's own Windows computer. The two programs appear under "Artifacts" of the run.
+# The tests that click through the running program are only made when the run is started by hand ("Run workflow").
+name: Build Windows programs
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable
+      # in this order and never with --workspace, so that the updater carries exactly the released program
+      - run: cargo test --release
+      - run: cargo build --release
+      - run: cargo build --release -p updater
+      - run: cargo test --release -p updater
+      - run: Get-FileHash target\release\*.exe | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StatRacers-windows
+          path: |
+            target/release/StatRacers.exe
+            target/release/StatRacers-Updater.exe
+      - if: github.event_name == 'workflow_dispatch'
+        run: python tests/e2e/run.py
+        env:
+          STATRACERS_EXE: ${{ github.workspace }}\target\release\StatRacers.exe

@@ -1,0 +1,9 @@
+Driver Name=Žofie “Zoë” Łukasz-Ñandú
+Racing Number=13
+Nationality=Côte d'Ivoire
+Age=27
+Team=Команда Гонщик
+Biography=速いドライバー。鈴鹿が大好き。\nГонщик из Москвы.\nÀ bientôt, señor Müller – straße, Çağlar, Øystein… 😀
+Quote="Straight" ‘single’ “double” quotes — and a dash
+Trait=Home Race Hero @ Aragón
+Career=2025 | Équipe Zoë | Süper Lig | 1º | 25½

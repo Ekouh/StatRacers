@@ -1,0 +1,8 @@
+target/
+updater/target/
+/StatRacers.exe
+/StatRacers-Updater.exe
+*.old.exe
+*.part
+__pycache__/
+/dist/

@@ -1,0 +1,33 @@
+﻿[Driver Information]
+Driver Name = Legacy Driver
+Racing Number=44
+Nationality=Japanese
+Age=31
+Team=Old Team
+Font=Pro Racing
+Frame=Carbon
+
+[Driver Details]
+Biography=An enthusiastic racing driver.
+Career History=
+
+[Driver Morale]
+Morale=60
+Marketability=60
+
+[Driver Statistics]
+Braking=12
+Braking Progress=50
+Cornering=13
+Cornering Progress=0
+
+# Traits, two of them no longer exist
+Trait=Pay Driver
+Trait=Aggressive
+Trait=Hates Team Orders
+Trait=Ambitious
+Trait=Rock Solid
+Trait=Smart
+Trait=Stable
+Trait=Racer
+Career=2020 | Old Team | Formula Ford | 1st | 200

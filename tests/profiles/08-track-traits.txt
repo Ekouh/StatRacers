@@ -1,0 +1,7 @@
+Driver Name=Track Traits
+Racing Number=8
+Trait=Home Race Hero @ Suzuka
+Trait=Wilts at Home @ Nürburgring
+Trait=%Location Name% Expert @ Spa-Francorchamps
+Trait=Big Crash at %Location Name% @ Portimão
+Trait=Home Race Hero @ My Own Circuit

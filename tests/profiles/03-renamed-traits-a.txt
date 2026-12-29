@@ -1,0 +1,7 @@
+Driver Name=Renamed A
+Racing Number=1
+Trait=Wilts At Home @ Silverstone
+Trait=Bad at Feedback
+Trait=Broadened horizons
+Trait=Committed to Religion
+Trait=Crash Big in %Location Name% @ Monza

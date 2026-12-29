@@ -1,0 +1,55 @@
+# Edit the text after each = sign, save, then use Open profile.
+Driver Name=Lily Yoshimi
+Racing Number=79
+Nationality=Japan
+Age=26
+Team=Grip Runners
+Primary Colour=#E6005C
+Secondary Colour=#17171C
+Portrait=C:\StatRacers-Test\portrait.png
+Team Logo=C:\StatRacers-Test\Team Logo.jpg
+Biography=A talented and determined driver.\n\nSecond paragraph, after an empty line.\nThird line.
+Quote=Keep pushing, that's the way forward.
+Morale=87
+Zoom=1.25
+Move X=-42.5
+Move Y=17
+
+# Level 0-20
+Braking=16
+Braking Progress=0
+Cornering=17
+Cornering Progress=12
+Smoothness=15
+Smoothness Progress=25
+Overtaking=17
+Overtaking Progress=37
+Consistency=15
+Consistency Progress=50
+Adaptability=16
+Adaptability Progress=62
+Fitness=16
+Fitness Progress=75
+Feedback=17
+Feedback Progress=87
+Focus=18
+Focus Progress=100
+Logo Zoom=0.8
+Logo X=-12
+Logo Y=6.5
+Background=Hexagon
+Glow=35
+Glow Colour=#00927E
+Italic Font=Off
+
+# Up to 5 Trait= lines
+Trait=Wet Weather Pro
+Trait=Team Player
+Trait=Home Race Hero @ Suzuka
+Trait=Big Crash at %Location Name% @ Las Vegas
+Trait=Reigning %series name% Champion
+
+# Career=Season | Team | Championship | Position | Points
+Career=2024|Sakura Racing|F4 Japan|3rd|312
+Career=2025|Grip Runners|F1 Esports|6th|214
+Career=2026|Grip Runners|F1 Championship|-|-

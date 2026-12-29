@@ -1,0 +1,55 @@
+[workspace]
+members = ["updater"]
+
+# The version of the program and of its updater. The program shows it in its bottom right corner.
+[workspace.package]
+version = "2.0.1"
+edition = "2021"
+rust-version = "1.101"
+authors = ["Lily Yoshimi & Ekouh"]
+
+[package]
+name = "statracers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Driver profile and trading card studio for sim racers"
+publish = false
+
+[lib]
+name = "statracers"
+path = "src/lib.rs"
+
+[[bin]]
+name = "StatRacers"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+rfd = { version = "0.18", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+# the same version wry uses; only to notice when the page has crashed
+webview2-com = "0.39"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+# otherwise the finished files name the folders, and so the Windows account, of the PC they were built on
+trim-paths = "all"

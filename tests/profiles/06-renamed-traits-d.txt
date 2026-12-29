@@ -1,0 +1,7 @@
+Driver Name=Renamed D
+Racing Number=1
+Trait=Fitness Courses
+Trait=Gym Rat
+Trait=Joined Modelling Agency
+Trait=Likes Changeable Conditions (temporary)
+Trait=Mid Life Crisis
