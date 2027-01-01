@@ -1,0 +1,31 @@
+{
+  "name": "Forza Horizon 6",
+  "series": "Forza Horizon",
+  "year": 2026,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 2483190,
+  "xbox": [2079757188],
+  "statistics": [
+    "driving-time",
+    "clean-laps",
+    {"id": "time-first", "name": "Time in 1st place", "kind": "duration"},
+    {"id": "ultimate-skills", "name": "Ultimate skills", "kind": "count", "say": ["total ultimate skills"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "For the PlayStation it comes out on January 26, 2027.",
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Forza_Horizon_6"
+  ]
+}

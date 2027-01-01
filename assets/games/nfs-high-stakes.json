@@ -1,0 +1,21 @@
+{
+  "name": "Need for Speed High Stakes",
+  "short": "NFS High Stakes",
+  "series": "Need for Speed",
+  "year": 1999,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation"],
+  "statistics": [
+    "races",
+    "wins",
+    "top-speed",
+    "favourite-car",
+    "favourite-track",
+    "vehicles",
+    "money"
+  ],
+  "limits": [
+    "Its name in Europe is Need for Speed: Road Challenge.",
+    "StatRacers does not read this game's save files."
+  ]
+}

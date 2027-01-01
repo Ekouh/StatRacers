@@ -1,0 +1,31 @@
+{
+  "name": "CarX Drift Racing Online 2",
+  "short": "CarX Drift 2",
+  "series": "CarX Drift Racing Online",
+  "year": 2026,
+  "class": "Motorsport",
+  "platforms": ["PC"],
+  "steam": 1826420,
+  "statistics": [
+    "drift-points",
+    "best-drift",
+    {"id": "rating", "name": "Rating", "kind": "number", "say": ["online rating"]},
+    "races",
+    "wins",
+    "podiums",
+    "titles",
+    "distance",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "Still being made (early access). The full version is planned for May 27, 2027.",
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/1826420"
+  ]
+}

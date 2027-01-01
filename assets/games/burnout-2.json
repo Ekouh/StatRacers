@@ -1,0 +1,17 @@
+{
+  "name": "Burnout 2: Point of Impact",
+  "short": "Burnout 2",
+  "series": "Burnout",
+  "year": 2002,
+  "class": "Street and arcade",
+  "platforms": ["PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "vehicles",
+    "favourite-car"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

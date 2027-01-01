@@ -1,0 +1,24 @@
+{
+  "name": "F1 2011",
+  "series": "F1",
+  "year": 2011,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 44360,
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

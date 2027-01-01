@@ -1,0 +1,21 @@
+{
+  "name": "DiRT Rally 2.0",
+  "year": 2019,
+  "class": "Rally",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 690790,
+  "xbox": [415563833],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "money"
+  ],
+  "limits": [
+    "The game sends live data while driving but leaves no result file on the PC."
+  ]
+}

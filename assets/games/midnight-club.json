@@ -1,0 +1,17 @@
+{
+  "name": "Midnight Club: Street Racing",
+  "short": "Midnight Club",
+  "series": "Midnight Club",
+  "year": 2000,
+  "class": "Street and arcade",
+  "platforms": ["PlayStation", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "vehicles",
+    "favourite-car"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

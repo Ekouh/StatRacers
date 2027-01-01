@@ -1,0 +1,25 @@
+{
+  "name": "Need for Speed Undercover",
+  "short": "NFS Undercover",
+  "series": "Need for Speed",
+  "year": 2008,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "steam": 17430,
+  "statistics": [
+    {"id": "times-busted", "name": "Times busted", "kind": "count", "say": ["busted"]},
+    {"id": "pursuits-evaded", "name": "Pursuits evaded", "kind": "count", "say": ["times evaded", "escapes"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["PlayStation", "Xbox"]}
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Burnout",
+  "series": "Burnout",
+  "year": 2001,
+  "class": "Street and arcade",
+  "platforms": ["PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "vehicles",
+    "favourite-car"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

@@ -9,8 +9,8 @@ async function post(call, body = {}) {
 /** Asks the program something. Rejects with a sentence that can be shown. */
 export const ask = async (call, body) => (await post(call, body)).json();
 
-/** A picture file as a Blob. */
-export const picture = async (path) => (await post("picture", { path })).blob();
+/** A picture file as a Blob. With `preview` also of the kinds that can only be imported from. */
+export const picture = async (path, preview = false) => (await post("picture", { path, preview })).blob();
 
 /** What the program tells the interface: { close, drop, drag }. */
 export const listen = (on) => { window.statracers = (e) => on[e.type]?.(e); };

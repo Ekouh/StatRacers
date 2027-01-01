@@ -1,0 +1,25 @@
+{
+  "name": "Shift 2: Unleashed",
+  "short": "Shift 2",
+  "series": "Need for Speed",
+  "year": 2011,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 47920,
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

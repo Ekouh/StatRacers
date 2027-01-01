@@ -1,0 +1,27 @@
+{
+  "name": "The Crew Motorfest",
+  "short": "Motorfest",
+  "series": "The Crew",
+  "year": 2023,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "steam": 2698940,
+  "xbox": [1857595573],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Crew_Motorfest"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Need for Speed Porsche Unleashed",
+  "short": "NFS Porsche",
+  "series": "Need for Speed",
+  "year": 2000,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "top-speed",
+    "favourite-car",
+    "favourite-track",
+    "vehicles",
+    "money"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Need for Speed Heat",
+  "short": "NFS Heat",
+  "series": "Need for Speed",
+  "year": 2019,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 1222680,
+  "xbox": [491582364],
+  "statistics": [
+    {"id": "rep-level", "name": "REP Level", "kind": "level", "say": ["REP", "reputation level"], "checked": true},
+    {"id": "money", "name": "Bank", "kind": "money", "common": "money", "checked": true},
+    {"id": "times-busted", "name": "Times busted", "kind": "count", "say": ["busted"]},
+    {"id": "pursuits-evaded", "name": "Pursuits evaded", "kind": "count", "say": ["times evaded", "escapes"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://www.ea.com/able/resources/need-for-speed/need-for-speed-heat/pc/text-manual"
+  ]
+}

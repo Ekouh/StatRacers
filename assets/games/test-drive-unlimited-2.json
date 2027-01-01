@@ -1,0 +1,26 @@
+{
+  "name": "Test Drive Unlimited 2",
+  "short": "TDU 2",
+  "series": "Test Drive Unlimited",
+  "year": 2011,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "statistics": [
+    {"id": "level", "name": "Level", "kind": "level", "common": "level", "checked": true},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "favourite-car",
+    {"id": "houses", "name": "Houses owned", "kind": "count"}
+  ],
+  "limits": [
+    "Its servers went offline in November 2018.",
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Test_Drive_Unlimited_2"
+  ]
+}

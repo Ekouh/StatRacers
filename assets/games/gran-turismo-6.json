@@ -1,0 +1,22 @@
+{
+  "name": "Gran Turismo 6",
+  "series": "Gran Turismo",
+  "year": 2013,
+  "class": "Simulation",
+  "platforms": ["PlayStation"],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "titles",
+    "vehicles",
+    "money",
+    "best-drift",
+    "favourite-car",
+    "favourite-track",
+    {"id": "stars", "name": "Stars", "kind": "count"}
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

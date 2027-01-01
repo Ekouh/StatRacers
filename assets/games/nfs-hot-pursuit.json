@@ -1,0 +1,24 @@
+{
+  "name": "Need for Speed Hot Pursuit",
+  "short": "NFS HP",
+  "series": "Need for Speed",
+  "year": 2010,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "steam": 1328660,
+  "xbox": [1997252569],
+  "statistics": [
+    {"id": "bounty", "name": "Bounty", "kind": "count"},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "On Steam, StatRacers looks for the play time of Hot Pursuit Remastered, not of the first edition.",
+    "StatRacers does not read this game's save files."
+  ]
+}

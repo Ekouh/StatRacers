@@ -1,0 +1,17 @@
+{
+  "name": "BeamNG.drive",
+  "year": 2015,
+  "class": "Simulation",
+  "platforms": ["PC"],
+  "steam": 284160,
+  "statistics": [
+    "distance",
+    "driving-time",
+    "vehicles",
+    "money",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Need for Speed Carbon",
+  "short": "NFS Carbon",
+  "series": "Need for Speed",
+  "year": 2006,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    {"id": "times-busted", "name": "Times busted", "kind": "count", "say": ["busted"]},
+    {"id": "pursuits-evaded", "name": "Pursuits evaded", "kind": "count", "say": ["times evaded", "escapes"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["Xbox"]}
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

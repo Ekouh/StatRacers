@@ -14,7 +14,7 @@ fn main() {
         .set("ProductName", "StatRacers Updater")
         .set("FileDescription", "StatRacers Updater")
         .set("OriginalFilename", "StatRacers-Updater.exe")
-        .set("LegalCopyright", "Created and Developed by Lily Yoshimi & Ekouh")
+        .set("LegalCopyright", "Created by Ekouh & Lily Yoshimi")
         .set_manifest_file("../assets/brand/StatRacers.manifest")
         .compile()
         .expect("adding the Windows icon and version");

@@ -19,6 +19,9 @@ def classes():
         for one in suite:
             for t in getattr(one, "_tests", []):
                 found.setdefault(f"{type(t).__module__}.{type(t).__name__}", []).append(t._testMethodName)
+    # a file that cannot be loaded would otherwise go missing without a word
+    if unittest.defaultTestLoader.errors:
+        sys.exit("\n".join(unittest.defaultTestLoader.errors))
     slow = lambda name: 0 if any(w in name for w in ("Export", "Sizes", "test_files")) else 1
     return sorted((c for c, tests in found.items() if not words or any(w.lower() in f"{c} {' '.join(tests)}".lower() for w in words)), key=slow)
 

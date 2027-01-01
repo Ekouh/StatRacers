@@ -1,71 +1,8 @@
 //! Whole workflows through the program's own requests, with someone else answering the file windows.
-use serde_json::{json, Value};
-use statracers::api::{Api, Desktop, Target, WindowAction};
-use std::{collections::VecDeque, fs, path::{Path, PathBuf}, sync::{Arc, Mutex, MutexGuard, OnceLock}};
-
-/// Answers for file windows, in order, and what was asked.
-#[derive(Default)]
-struct Person { files: VecDeque<Option<PathBuf>>, yes: bool, asked: Vec<String> }
-
-#[derive(Clone, Default)]
-struct Pretend(Arc<Mutex<Person>>, /** Locked while the person is still thinking. */ Arc<Mutex<()>>);
-
-impl Pretend {
-    fn choose(&self, what: String) -> Option<PathBuf> { self.0.lock().unwrap().asked.push(what); drop(self.1.lock()); let mut p = self.0.lock().unwrap(); p.files.pop_front().expect("a file window opened that nobody expected") }
-    fn will(&self, file: Option<PathBuf>) { self.0.lock().unwrap().files.push_back(file); }
-    fn asked(&self) -> Vec<String> { std::mem::take(&mut self.0.lock().unwrap().asked) }
-}
-
-impl Desktop for Pretend {
-    fn choose_profile(&self, near: Option<&Path>) -> Option<PathBuf> { self.choose(format!("open near {}", near.map_or(String::new(), |p| p.display().to_string()))) }
-    fn choose_picture(&self) -> Option<PathBuf> { self.choose("picture".into()) }
-    fn choose_target(&self, kind: Target, suggest: &Path) -> Option<PathBuf> { self.choose(format!("{kind:?} {}", suggest.file_name().unwrap().to_string_lossy())) }
-    fn confirm(&self, question: &str) -> bool { let mut p = self.0.lock().unwrap(); p.asked.push(question.into()); p.yes }
-    fn window(&self, _: WindowAction) {}
-    fn reveal(&self, _: &Path) {}
-}
-
-struct Room { api: Api<Pretend>, person: Pretend, folder: PathBuf, _one_at_a_time: MutexGuard<'static, ()> }
-
-/// A freshly started program with an empty settings folder. The settings folder belongs to the whole process, so tests take turns.
-fn start(file: Option<&Path>) -> Room {
-    static TURN: OnceLock<Mutex<()>> = OnceLock::new();
-    let turn = TURN.get_or_init(Mutex::default).lock().unwrap_or_else(|e| e.into_inner());
-    let folder = std::env::temp_dir().join(format!("statracers-workflows-{}", std::process::id()));
-    if file.is_none() { let _ = fs::remove_dir_all(&folder); }
-    fs::create_dir_all(&folder).unwrap();
-    std::env::set_var("APPDATA", folder.join("Roaming"));
-    let person = Pretend::default();
-    Room { api: Api::new(person.clone(), file), person, folder, _one_at_a_time: turn }
-}
-
-impl Drop for Room {
-    fn drop(&mut self) { let _ = fs::remove_dir_all(&self.folder); }
-}
-
-impl Room {
-    fn ask(&self, call: &str, body: Value) -> Value {
-        let r = self.api.handle(call, body.to_string().as_bytes());
-        let v: Value = serde_json::from_slice(&r.body).unwrap();
-        assert_eq!(r.status == 200, v.get("error").is_none(), "{v}");
-        v
-    }
-    /// Sends the card with some values changed, as the interface does after every edit.
-    fn edit(&self, card: &Value, changes: Value) -> Value {
-        let mut card = card.clone();
-        for (k, v) in changes.as_object().unwrap() { card["profile"][k] = v.clone(); }
-        card["dirty"] = self.ask("sync", json!({ "profile": card["profile"], "view": card["view"] }))["dirty"].clone();
-        card
-    }
-    fn save(&self, card: &Value, ask: bool) -> Value { self.ask("save", json!({ "profile": card["profile"], "view": card["view"], "ask": ask })) }
-    /// The same program, closed and started again.
-    fn again(mut self, file: Option<&Path>) -> Room {
-        self.api.finish();
-        self.person = Pretend::default();
-        self.api = Api::new(self.person.clone(), file);
-        self
-    }
-}
+mod common;
+use common::start;
+use serde_json::json;
+use std::fs;
 
 #[test]
 fn saving_opening_and_starting_with_a_file() {
@@ -151,30 +88,60 @@ fn the_look_belongs_to_the_person() {
     assert_eq!((look("primary"), look("background"), look("glow"), look("name")), (json!("#00AAFF"), json!("Dots"), json!(90), json!("")));
 }
 
+/// A PNG as the interface draws it: plain colours, 8 bits each. What is in it does not matter here.
+fn png(w: u32, h: u32) -> Vec<u8> {
+    let chunk = |kind: &[u8], body: &[u8]| [&(body.len() as u32).to_be_bytes()[..], kind, body, &[0; 4]].concat();
+    [b"\x89PNG\r\n\x1a\n".to_vec(), chunk(b"IHDR", &[&w.to_be_bytes()[..], &h.to_be_bytes(), &[8, 2, 0, 0, 0]].concat()), chunk(b"IDAT", b"picture"), chunk(b"IEND", b"")].concat()
+}
+
 #[test]
-fn exporting_one_and_two_pictures() {
+fn exporting_one_side_and_both() {
     let r = start(None);
-    let png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\x01\0\0\0\x01\x08\x06\0\0\0\x1f\x15\xc4\x89\0\0\0\0IEND\xaeB`\x82".as_slice();
+    let side = png(1500, 2100);
     r.person.will(None);
     assert_eq!(r.ask("export", json!({ "name": "A - Info Card", "sides": 1 }))["cancelled"], true);
+    assert_eq!(r.api.handle("export/0", &side).status, 404);
     r.person.will(Some(r.folder.join("card")));
     assert_eq!(r.ask("export", json!({ "name": "A - Info Card", "sides": 1 }))["files"][0].as_str(), r.folder.join("card.png").to_str());
-    assert_eq!(r.api.handle("export/0", png).status, 200);
+    assert_eq!(r.api.handle("export/0", &side).status, 200);
     let written = fs::read(r.folder.join("card.png")).unwrap();
     assert!(written.starts_with(b"\x89PNG") && written[37..41] == *b"pHYs", "{written:?}");
-    assert_eq!(r.api.handle("export/1", png).status, 404);
+    assert_eq!(r.api.handle("export/2", &side).status, 404);
     assert_eq!(r.api.handle("export/0", b"no picture").status, 422);
-    // two sides: Windows asked about "card.png", so the program asks about the two real names
-    fs::write(r.folder.join("card-back.png"), "old").unwrap();
-    r.person.will(Some(r.folder.join("card.png")));
+    // both sides: Windows asked about "card", so the program asks about the real name
+    fs::write(r.folder.join("card.pdf"), "old").unwrap();
+    r.person.will(Some(r.folder.join("card")));
     r.person.asked();
     assert_eq!(r.ask("export", json!({ "name": "A", "sides": 2 }))["cancelled"], true);
-    assert_eq!(r.person.asked()[1], "card-back.png is already in this folder. Replace?");
+    assert_eq!(r.person.asked(), ["Print A.pdf", "card.pdf is already in this folder. Replace it?"]);
     r.person.0.lock().unwrap().yes = true;
-    r.person.will(Some(r.folder.join("card.png")));
-    assert_eq!(r.ask("export", json!({ "name": "A", "sides": 2 }))["files"].as_array().unwrap().len(), 2);
-    assert_eq!(r.api.handle("export/1", png).status, 200);
-    assert_ne!(fs::read(r.folder.join("card-back.png")).unwrap(), b"old");
+    r.person.will(Some(r.folder.join("card")));
+    let plan = r.ask("export", json!({ "name": "A", "sides": 2 }));
+    assert_eq!((plan["files"].as_array().unwrap().len(), plan["print"]["paper"].as_str()), (1, Some("card")));
+    // nothing is written before both sides are there, in whatever order they come
+    assert_eq!(r.api.handle("export/1", &side).status, 200);
+    assert_eq!(fs::read(r.folder.join("card.pdf")).unwrap(), b"old");
+    assert_eq!(r.api.handle("export/0", &side).status, 200);
+    let written = String::from_utf8_lossy(&fs::read(r.folder.join("card.pdf")).unwrap()).into_owned();
+    assert!(written.starts_with("%PDF-") && written.matches("/MediaBox [0 0 180.000 252.000]").count() == 2);
+    // a side that cannot be used ends the export, and the file that is there stays
+    r.person.will(Some(r.folder.join("card.pdf")));
+    r.ask("export", json!({ "name": "A", "sides": 2 }));
+    assert_eq!(r.api.handle("export/0", &side).status, 200);
+    assert_eq!(r.api.handle("export/1", &png(300, 300)).status, 422);
+    assert_eq!(String::from_utf8_lossy(&fs::read(r.folder.join("card.pdf")).unwrap()), written);
+    assert_eq!(r.api.handle("export/0", &side).status, 404);
+}
+
+#[test]
+fn print_settings_are_remembered() {
+    let r = start(None);
+    assert_eq!(r.ask("start", json!({}))["print"], json!({ "paper": "card", "together": false, "bleed": false, "marks": false, "flip": "long" }));
+    r.ask("print-settings", json!({ "paper": "a4", "marks": true }));
+    let r = r.again(None);
+    assert_eq!(r.ask("start", json!({}))["print"]["paper"], "a4");
+    r.person.will(Some(r.folder.join("x.pdf")));
+    assert_eq!(r.ask("export", json!({ "name": "A", "sides": 2 }))["print"]["marks"], true);
 }
 
 #[test]

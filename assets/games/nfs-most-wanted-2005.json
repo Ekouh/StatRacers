@@ -1,0 +1,43 @@
+{
+  "name": "Need for Speed Most Wanted (2005)",
+  "short": "NFS MW 2005",
+  "series": "Need for Speed",
+  "year": 2005,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    {"id": "bounty", "name": "Bounty", "kind": "count", "checked": true},
+    {"id": "cost-to-state", "name": "Cost to State", "kind": "money", "say": ["cost to state achieved"], "checked": true},
+    {"id": "fines-due", "name": "Fines Due", "kind": "money", "checked": true},
+    {"id": "cars-impounded", "name": "Cars Impounded", "kind": "count", "checked": true},
+    {"id": "pursuits-evaded", "name": "Pursuits Evaded", "kind": "count", "say": ["times evaded"], "checked": true},
+    {"id": "cars-monitored", "name": "Cars Monitored", "kind": "count", "checked": true},
+    {"id": "times-busted", "name": "Busted", "kind": "count", "say": ["times busted"], "checked": true},
+    {"id": "police-damaged", "name": "Police Vehicles Damaged", "kind": "count", "checked": true},
+    {"id": "police-immobilized", "name": "Police Vehicles Immobilized", "kind": "count", "checked": true},
+    {"id": "roadblocks-dodged", "name": "Roadblocks Dodged", "kind": "count", "checked": true},
+    {"id": "spike-strips-dodged", "name": "Spike Strips Dodged", "kind": "count", "checked": true},
+    {"id": "infractions", "name": "Infractions Recorded", "kind": "count", "say": ["infractions"], "checked": true},
+    {"id": "pursuit-bounty", "name": "Pursuit Bounty Achieved", "kind": "count", "checked": true},
+    {"id": "pursuit-length", "name": "Pursuit Length", "kind": "duration", "checked": true},
+    {"id": "police-involved", "name": "Police Vehicles Involved", "kind": "count", "say": ["total police vehicles involved"], "checked": true},
+    {"id": "helicopters", "name": "Helicopters Deployed", "kind": "count", "checked": true},
+    {"id": "fines-paid", "name": "Fines Paid", "kind": "money", "checked": true},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["Xbox"]}
+  ],
+  "screen": "The Rap Sheet.",
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://www.cyberly.org/game-cheats/pc-walkthroughs/need-for-speed-most-wanted-rap-sheet-guide.html"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Need for Speed Most Wanted (2012)",
+  "short": "NFS MW 2012",
+  "series": "Need for Speed",
+  "year": 2012,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "steam": 1262560,
+  "statistics": [
+    {"id": "speed-points", "name": "Speed Points", "kind": "count"},
+    {"id": "times-busted", "name": "Times busted", "kind": "count", "say": ["busted"]},
+    {"id": "pursuits-evaded", "name": "Pursuits evaded", "kind": "count", "say": ["times evaded", "escapes"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

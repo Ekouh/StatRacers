@@ -25,6 +25,18 @@ def read_profile(path):
     return out
 
 
+# without a stand-in of its own, a test build finds nobody instead of the real services (a released program does not know this)
+NOBODY = "http://127.0.0.1:9"
+
+
+def settled(roaming, tutorial=False, updates=False):
+    """Notes in the settings of StatRacers that its tutorial was seen and that it may not ask GitHub, unless a test wants that."""
+    f = Path(roaming) / "StatRacers" / "program.json"
+    if not (tutorial and updates) and not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"updates": updates} | ({} if tutorial else {"since": "", "tutorial": "999.0.0", "offered": True})))
+
+
 def find_program():
     """STATRACERS_EXE, or the newest build."""
     if os.environ.get("STATRACERS_EXE"):
@@ -82,9 +94,10 @@ class Socket:
 
 class App:
     KEYS = {"Enter": (13, "\r"), "Escape": (27, None), "Tab": (9, None), "Backspace": (8, None), "Delete": (46, None), "ArrowLeft": (37, None), "ArrowUp": (38, None),
-            "ArrowRight": (39, None), "ArrowDown": (40, None), "Home": (36, None), "End": (35, None), " ": (32, " "), "PageDown": (34, None), "F6": (117, None)}
+            "ArrowRight": (39, None), "ArrowDown": (40, None), "Home": (36, None), "End": (35, None), " ": (32, " "), "PageUp": (33, None), "PageDown": (34, None), "F6": (117, None)}
 
-    def __init__(self, *args, home=None, size=None, wait="!!document.querySelector('[data-ready]')"):
+    def __init__(self, *args, home=None, size=None, wait="!!document.querySelector('[data-ready]')", tutorial=False, updates=False):
+        """`tutorial` and `updates`: whether the program may show its tutorial and look for a new version, as it does for a real person."""
         self.own = home is None
         self.home = Path(home or tempfile.mkdtemp(prefix="statracers-"))
         if self.own:
@@ -92,10 +105,12 @@ class App:
             atexit.register(shutil.rmtree, self.home, ignore_errors=True)
         for d in ("Roaming", "Local"):
             (self.home / d).mkdir(parents=True, exist_ok=True)
+        settled(self.home / "Roaming", tutorial, updates)
         port = self.port = free_port()
         env = dict(os.environ, APPDATA=str(self.home / "Roaming"), LOCALAPPDATA=str(self.home / "Local"),
                    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=f"--remote-debugging-port={port} --remote-allow-origins=*")
         self.began = time.time()
+        env.setdefault("STATRACERS_STANDIN", NOBODY)
         self.process = subprocess.Popen([str(find_program()), *map(str, args)], env=env)
         self.id, self.events, self.errors = 0, [], []
         try:
@@ -119,10 +134,14 @@ class App:
         self.socket = Socket(page["webSocketDebuggerUrl"])
         for domain in ("Runtime", "Page", "Log"):
             self.call(domain + ".enable")
+        # several programs run at once; another one that comes to the front must not take the cursor out of a box
+        self.call("Emulation.setFocusEmulationEnabled", enabled=True)
         # the page may still be on its way when the connection stands
         self.until("document.readyState === 'complete' && location.host.startsWith('statracers')", 20)
         if wait:
             self.until(wait, 20)
+            # with many programs starting at once, opening a file can take long enough for the question whether to stop it
+            self.until("!document.querySelector('dialog[open]')?.innerText.startsWith('Opening ')", 20)
         if size:
             self.size(*size)
         self.started_in = time.time() - self.began
@@ -189,7 +208,9 @@ class App:
         """Middle of an element (CSS selector, or `text=Label`), scrolled into view. Waits until it can be seen and stands still."""
         seen = "e.checkVisibility({visibilityProperty:true})&&!e.closest('[inert]')"
         find = f"[...document.querySelectorAll('button,[role],label,summary,a')].find(e=>{seen}&&(e.getAttribute('aria-label')??e.textContent).trim()==={json.dumps(target[5:])})" if target.startswith("text=") else f"[...document.querySelectorAll({json.dumps(target)})].find(e=>{seen})"
-        code = f"(()=>{{const e={find};if(!e)return null;e.scrollIntoView({{block:'nearest',behavior:'instant'}});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()"
+        # on a busy PC a sliding section stands still between two pictures; a click then lands on the row beside it
+        moving = "document.getAnimations().some(a=>a.playState==='running'&&a.effect.getComputedTiming().iterations!==Infinity)"
+        code = f"(()=>{{const e={find};if(!e||{moving})return null;e.scrollIntoView({{block:'nearest',behavior:'instant'}});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()"
         before, end = None, time.time() + 6
         while time.time() < end:
             now = self.js(code)
@@ -209,6 +230,16 @@ class App:
         for n in range(1, times + 1):
             self.mouse("mousePressed", x, y, button="left", clickCount=n, buttons=1)
             self.mouse("mouseReleased", x, y, button="left", clickCount=n)
+
+    def twice(self, target):
+        """Removes or clears something: the second click counts only after a short moment."""
+        at = self.spot(target)
+        self.click(at)
+        time.sleep(0.55)
+        # the red X must be where the bin was, or a person could not hit it either
+        if not self.js(f"!!document.elementFromPoint({at[0]}, {at[1]})?.closest('.armed')"):
+            raise AssertionError(f"nothing waits for a second click at {target}")
+        self.click(at)
 
     def look(self, target):
         """Where an element is on the screen: x, y, width, height."""
@@ -246,6 +277,18 @@ class App:
         self.call("Input.dispatchKeyEvent", type="keyDown" if "text" in p else "rawKeyDown", **p)
         p.pop("text", None)
         self.call("Input.dispatchKeyEvent", type="keyUp", **p)
+
+    def hold(self, name, seconds):
+        """A key that is held down: Windows repeats it after half a second, about thirty times a second."""
+        code, text = self.KEYS[name]
+        p = dict(type="keyDown", key=name, code=name, windowsVirtualKeyCode=code, text=text)
+        self.call("Input.dispatchKeyEvent", **p)
+        time.sleep(0.5)
+        end = time.time() + seconds - 0.5
+        while time.time() < end:
+            self.call("Input.dispatchKeyEvent", **p, autoRepeat=True)
+            time.sleep(0.033)
+        self.call("Input.dispatchKeyEvent", type="keyUp", key=name, code=name, windowsVirtualKeyCode=code)
 
     def size(self, w, h, scale=1):
         self.call("Emulation.setDeviceMetricsOverride", width=w, height=h, deviceScaleFactor=scale, mobile=False)

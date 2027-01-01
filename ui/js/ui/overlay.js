@@ -1,10 +1,12 @@
 // Everything on top of the card that is not part of it: places to click, hints, + and -, and the boxes typed in.
+import { band, byGames, sourceWords, TOP } from "../core/nine.js";
 import { colour, css } from "../core/colour.js";
 import { cardTitle, fields, setCell, whyRefused } from "../core/rules.js";
-import { BAR, BIO, NUMBER_BOX } from "../card/info.js";
+import { BAR, BIO, gameLine, NUMBER_BOX } from "../card/info.js";
 import { fitSize, Pen } from "../card/pen.js";
 import { button, held } from "./controls.js";
 import { el, write } from "./dom.js";
+import { about, locked, Sign } from "./sign.js";
 import { limit } from "./typing.js";
 
 const READABLE = 14, STEPS = 0.62;
@@ -69,6 +71,7 @@ export class Overlay {
     if (id === "portrait" || id === "logo") return this.store.profile[id] ? this.actions.placePicture(id) : this.actions.choosePicture(id);
     if (id === "nationality") return this.actions.pickNationality();
     if (id === "traits") return this.actions.pickTraits(Math.min(this.store.profile.traits.length, 4));
+    if (id === "statistics" && this.store.onCard(true)) return this.actions.onCards();
     this.actions.reveal(id, true);
   }
 
@@ -84,30 +87,54 @@ export class Overlay {
 
   // ---- statistics and morale
 
-  #level(i, v) { this.store.change(`change ${this.store.catalog.stats[i].name}`, (p) => { p.level[i] = Math.min(20, Math.max(0, v)); }, `level-${i}`); }
+  #level(i, v) { this.store.change(`change ${this.store.catalog.stats[i].name}`, (p) => { p.level[i] = v === null ? null : Math.min(TOP, Math.max(0, v)); }, `level-${i}`); }
+  /** Whether a statistic can be moved by hand. If not, the reason is shown. */
+  #free(i) { if (!byGames(this.store, i)) return true; locked(this.store, this.actions, i); return false; }
+
+  /** Plus and minus go by 1, faster while they are held; Page Up and Page Down go by 10; Delete takes the rating away. */
+  #press(e, i) {
+    const way = this.games ? 0 : { "+": 1, "=": 1, "-": -1, PageUp: 10, PageDown: -10 }[e.key], gone = !this.games && e.key === "Delete", now = this.store.profile.level[i];
+    if (!way && !gone) return;
+    e.preventDefault();
+    this.presses = e.repeat ? this.presses + 1 : 0;
+    if ((e.repeat && byGames(this.store, i)) || !this.#free(i)) return;
+    if (gone || (now === null && way < 0)) return this.#level(i, gone ? null : now);
+    this.#level(i, (now ?? 0) + way * (Math.abs(way) > 1 || this.presses < 10 ? 1 : this.presses < 25 ? 2 : 5));
+  }
 
   #statistics() {
-    this.steps = []; this.bars = [];
+    this.steps = []; this.bars = []; this.signs = [];
     return this.store.catalog.stats.map((stat, i) => {
-      const y = 525 + 36.5 * i, now = () => this.store.profile.level[i], settle = () => this.store.settle();
-      const row = frame(el("button.spot.stat", { type: "button", tabIndex: -1, "data-part": `stat-${i}`, onfocus: () => { this.#visit(`stat-${i}`); this.#lift(i); }, onclick: (e) => { if (e.detail) this.actions.reveal("statistics"); },
-        onkeydown: (e) => { const by = { "+": 1, "=": 1, "-": -1 }[e.key]; if (by) { e.preventDefault(); this.#level(i, now() + by); } }, onkeyup: settle, onblur: () => this.#drop(), onpointerenter: () => this.#lift(i), onpointerleave: () => this.#drop() }), [518, y - 17, 670, 34]);
-      const bar = frame(el("i.bar", { title: `${stat.name}: drag to set`, onpointerenter: () => this.#lift(i), onpointerleave: () => this.#drop() }), [BAR.x - 2, y - 15, 0, 30]);
+      const y = 525 + 36.5 * i, now = () => this.store.profile.level[i] ?? 0, settle = () => this.store.settle();
+      const row = frame(el("button.spot.stat", { type: "button", tabIndex: -1, "data-part": `stat-${i}`, onfocus: () => { this.#visit(`stat-${i}`); this.#lift(i); }, onclick: (e) => { if (this.games) this.actions.onCards(); else if (e.detail) this.actions.reveal("statistics"); },
+        onkeydown: (e) => this.#press(e, i), onkeyup: settle, onblur: () => this.#drop(), onpointerenter: () => this.#lift(i), onpointerleave: () => this.#drop() }), [518, y - 17, 670, 34]);
+      const bar = frame(el("i.bar", { onpointerenter: () => this.#lift(i), onpointerleave: () => this.#drop() }), [BAR.x - 2, y - 15, 0, 30]);
       this.bars.push(bar);
-      this.#drag(bar, (x) => this.#level(i, Math.round(((x - BAR.x) / this.#bar) * 20)));
-      const step = (by, x) => held(frame(button("", { kind: "step", icon: by > 0 ? "plus" : "minus", name: `${stat.name} ${by > 0 ? "up" : "down"}`, tabIndex: -1 }), [x, y - 14, 29, 28]), () => this.#level(i, now() + by), settle);
-      const pair = [step(-1, 1135), step(1, 1167)];
-      this.steps.push(...pair);
+      this.#drag(bar, (x) => this.#level(i, Math.round(((x - BAR.x) / this.#bar) * TOP)), 0, () => this.#free(i));
+      const step = (way, x) => held(frame(button("", { kind: "step", icon: way > 0 ? "plus" : "minus", name: `${stat.name} ${way > 0 ? "up" : "down"}`, tabIndex: -1 }), [x, y - 14, 29, 28]), (n) => this.#level(i, now() + way * n), settle);
+      const pair = [step(-1, 1135), step(1, 1167)], sign = new Sign(this.store, this.actions, i, { kind: "step sign", tabIndex: -1 });
+      this.steps.push(pair); this.signs.push(sign);
+      frame(sign.turn, [1135, y - 14, 61, 28]);
       this.spots.set(`stat-${i}`, row);
-      return [row, bar, ...pair];
+      return [row, bar, ...pair, sign.turn];
     }).flat();
   }
 
-  /** Follows the pointer along a part, in card units. */
-  #drag(e, move, far = 0) {
+  /** Where the games set a statistic, a sign of the same size stands in the place of + and -. */
+  #pairs() {
+    this.steps.forEach((pair, i) => {
+      const off = this.k < STEPS || !!this.games, on = byGames(this.store, i), v = this.store.profile.level[i], sign = this.signs[i];
+      sign.update();
+      sign.turn.hidden = off || !on;
+      pair.forEach((b, n) => { b.hidden = off || on; b.disabled = on || (n ? v === TOP : !v); });
+    });
+  }
+
+  /** Follows the pointer along a part, in card units. `may` is asked before anything moves. */
+  #drag(e, move, far = 0, may = () => true) {
     let start = null;
     const at = (ev) => { const r = this.info.getBoundingClientRect(), k = r.width / 1224; return [(ev.clientX - r.left) / k, (ev.clientY - r.top) / k]; };
-    e.addEventListener("pointerdown", (ev) => { if (ev.button) return; start = [ev.clientX, ev.clientY]; this.dragged = false; e.setPointerCapture(ev.pointerId); if (!far) move(...at(ev)); });
+    e.addEventListener("pointerdown", (ev) => { if (ev.button || !may()) return; start = [ev.clientX, ev.clientY]; this.dragged = false; e.setPointerCapture(ev.pointerId); if (!far) move(...at(ev)); });
     e.addEventListener("pointermove", (ev) => {
       if (!start || (!this.dragged && Math.hypot(ev.clientX - start[0], ev.clientY - start[1]) < far)) return;
       this.dragged = true; move(...at(ev));
@@ -133,21 +160,31 @@ export class Overlay {
 
   /** On small cards a bigger pair of buttons appears on the row being pointed at. */
   #big() {
-    const step = (by) => held(button("", { kind: "step", icon: by > 0 ? "plus" : "minus", name: by > 0 ? "Up" : "Down", tabIndex: -1 }), () => this.#level(this.lifted, this.store.profile.level[this.lifted] + by), () => this.store.settle());
-    this.lift = el("div.lift", { hidden: true, onpointerenter: () => clearTimeout(this.falling), onpointerleave: () => this.#drop() }, step(-1), this.liftValue = el("b"), step(1));
+    const step = (way) => held(button("", { kind: "step", icon: way > 0 ? "plus" : "minus", name: way > 0 ? "Up" : "Down", tabIndex: -1 }), (n) => this.#level(this.lifted, (this.store.profile.level[this.lifted] ?? 0) + way * n), () => this.store.settle());
+    this.liftSign = new Sign(this.store, this.actions, 0, { kind: "step sign", tabIndex: -1 });
+    this.liftPair = [step(-1), step(1)];
+    this.lift = el("div.lift", { hidden: true, onpointerenter: () => clearTimeout(this.falling), onpointerleave: () => this.#drop() }, this.liftPair[0], this.liftValue = el("b"), this.liftPair[1], this.liftSign.turn);
     this.layer.append(this.lift);
   }
   #lift(i) {
-    if (this.k >= STEPS || this.stage.trading) return;
+    if (this.k >= STEPS || this.stage.trading || this.games) return;
     clearTimeout(this.falling);
     this.lifted = i;
-    write(this.liftValue, String(this.store.profile.level[i]));
+    this.#lifting();
     this.lift.hidden = false;
     // beside the bar, which stays free for dragging
     const { room, box } = this.stage, left = box.x + (BAR.x + this.#bar + 3) * this.k;
     this.lift.classList.toggle("narrow", left + 100 > room.w);
     this.lift.style.left = `${left}px`;
     this.lift.style.top = `${this.stage.box.y + (525 + 36.5 * i) * this.k - 17}px`;
+  }
+
+  /** What stands on the bigger pair: the rating, and + and - or the sign that the games set it. */
+  #lifting() {
+    const { store, lifted: i, liftPair, liftSign } = this, on = byGames(store, i), v = store.profile.level[i];
+    write(this.liftValue, String(v ?? "–"));
+    liftSign.i = i; liftSign.update(); liftSign.turn.hidden = !on;
+    liftPair.forEach((b, n) => { b.hidden = on; b.disabled = n ? v === TOP : !v; });
   }
 
   /** The pointer has left the row; it may be on its way to the buttons. */
@@ -251,7 +288,7 @@ export class Overlay {
     const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!by) return;
     e.preventDefault();
-    const order = [...this.info.querySelectorAll("[data-part]")].map((s) => s.dataset.part), next = order[(order.indexOf(this.#active) + by + order.length) % order.length];
+    const order = [...this.info.querySelectorAll("[data-part]:not([hidden])")].map((s) => s.dataset.part), next = order[(order.indexOf(this.#active) + by + order.length) % order.length];
     this.#visit(next);
     this.spots.get(next).focus();
   }
@@ -263,7 +300,7 @@ export class Overlay {
     this.info.style.scale = k;
     this.info.style.setProperty("--dot", `${1 / k}px`);
     for (const g of [this.front, this.back]) { g.style.scale = trading; g.style.setProperty("--dot", `${1 / trading}px`); }
-    for (const s of this.steps) s.hidden = k < STEPS;
+    this.#pairs();
     for (const b of this.bars) b.style.width = `${this.#bar + 4}px`;
     this.lift.hidden = true;
     this.#open?.refresh();
@@ -272,6 +309,11 @@ export class Overlay {
   update() {
     const { stage, store: { profile: p, catalog }, art } = this;
     this.info.hidden = stage.trading;
+    // game statistics are not changed on the card, so there is nothing to press or drag
+    this.games = this.store.onCard(false);
+    this.#pairs();
+    this.bars.forEach((b, i) => { const on = byGames(this.store, i); b.hidden = !!this.games; b.title = `${catalog.stats[i].name}: ${on ? sourceWords(this.store, i).toLowerCase() : "drag to set"}`; b.classList.toggle("fixed", on); });
+    if (this.games) this.lift.hidden = true;
     if (stage.trading) this.lift.hidden = true;
     this.front.hidden = !stage.trading || stage.back;
     this.back.hidden = !stage.trading || !stage.back;
@@ -285,8 +327,18 @@ export class Overlay {
       e.classList.toggle("empty", !v && first && !this.hidden.has(s.field ?? s.id));
       e.setAttribute("aria-label", `${s.name}, ${v || "empty"}`);
     }
-    catalog.stats.forEach((stat, i) => this.spots.get(`stat-${i}`).setAttribute("aria-label", `${stat.name}, ${p.level[i]} of 20. Plus and minus change it.`));
-    if (!this.lift.hidden) write(this.liftValue, String(p.level[this.lifted]));
+    catalog.stats.forEach((stat, i) => {
+      const e = this.spots.get(`stat-${i}`), l = this.games?.lines[i];
+      const v = p.level[i], on = byGames(this.store, i);
+      e.setAttribute("aria-label", l ? `${l.name}, ${l.game}: ${l.value}` : `${stat.name}, ${v === null ? "no rating" : `${v} of ${TOP}, ${band(this.store, v)}`}. ${on ? `${sourceWords(this.store, i)}. Your games set it.` : "Plus and minus change it."}`);
+      e.title = this.games ? "" : about(this.store, i);
+      e.hidden = !!this.games && !l;
+      const [y, high] = l ? gameLine(i, this.games.lines.length) : [525 + 36.5 * i, 36];
+      e.style.top = `${y - high / 2 + 1}px`; e.style.height = `${high - 2}px`;
+    });
+    // the way in with the Tab key must not lead to a part that is gone
+    if (this.spots.get(this.#active)?.hidden) this.#visit("number");
+    if (!this.lift.hidden) this.#lifting();
     this.#open?.refresh();
   }
 

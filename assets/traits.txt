@@ -1,126 +1,126 @@
-%Location Name% Expert	I know it like the back of my hand. All Driver Stats +2 only applies in a specific location.	Driver Stats +2 only applies in a specific location.	Knows this track well	Race Day
-Action Averse	I like a nice clear track. Overtaking -2	Overtaking -2	Avoids the busy pack	Driving
-Aggressive	How can a crash be my fault when the guy in front is so slow?! Overtaking +2	Overtaking +2	Forces every move	Driving
-Ambitious	My talent has no limits! Driver wants to win trophies before retirement.	Driver wants to win trophies before retirement.	Hungry for trophies	Career
-Annoying Other Half	She spilt her coffee on the front wing again… Mechanic Relationship -10	Mechanic Relationship -10	Home life distracts crew	Team
-Poor at Feedback	I dunno! Just make it faster! Feedback -2	Feedback -2	Vague with engineers	Team
-Born Leader	The front is where I belong. All Driver Stats +2 Modifier applies when in first place in the race	Driver Stats +2 Modifier applies when in first place in the race	Flies when out in front	Race Day
-Broadened Horizons	My single seater career isn't going anywhere anyway Desired Earnings -$100000 This driver can now be hired into the Endurance and GT series, if he is already in World Motorsports Championships.	My single seater career isn't going anywhere anyway Desired Earnings -$100000 This driver can now be hired into the Endurance and GT series, if he is already in World Motorsports Championships.	Open to GT and endurance	Career
-Chaser	I've got them in my sights… All Driver Stats +2 Modifier applies when in second place in the race	Driver Stats +2 Modifier applies when in second place in the race	Hunts down the leader	Race Day
-Chatty	I could have been a hairdresser. Feedback +2	Feedback +2	Talks through every detail	Team
-Chubby	What? No. It's glandular. Fitness -1	Fitness -1	A little extra weight	Health and Life
-Committed to Faith	It's very important to my life. Focus Morale +2 +20	Focus +2, Morale +20	Faith keeps them upbeat	Health and Life
-Content	I'm happy where I am. Morale Desired Earnings +30 -$100,000 Driver doesn't care about winning trophies before retirement.	Morale +30, Desired Earnings -$100,000. Driver doesn't care about winning trophies before retirement.	Happy where they are	Career
-Big Crash at %Location Name%	I wake up having nightmares about that corner… All Driver Stats -2 Modifier only applies in a specific location.	Driver Stats -2 Modifier only applies in a specific location.	Haunted by a crash here	Race Day
-Crash Happy	I prefer the term 'racing incident'. Focus -2	Focus -2	Prone to incidents	Driving
-Crazy	Lizard men! They run EVERYTHING! You're denying it?! Then you're one of them, I knew it! Mechanic Relationship -100	Mechanic Relationship -100	Wild theories upset crew	Health and Life
-Cycling Champion	I can keep going for hours. Fitness Marketability +2 +5	Fitness +2, Marketability +5	Cyclist's stamina	Career
-Dedicated	I was thinking about the front wing aero over the winter break, and I had an idea… Mechanic Relationship +10	Mechanic Relationship +10	Works through the winter	Team
-Drift Champion	It turns out that driving sideways is way more fun! Cornering Marketability +2 +5	Cornering +2, Marketability +5	Superb car control	Career
-Duel Master	I live for a great duel on track. All Driver Stats +1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Driver Stats +1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Thrives in close duels	Race Day
-Dumb	Well nobody told me not to juggle the brake discs. Adaptability Feedback -1 -1	Adaptability -1, Feedback -1	Slow to learn	Health and Life
-Early Braker	I prefer to make sure I'm going to get around the corner… Braking -2	Braking -2	Brakes too soon	Driving
-Easy on Fuel	Saving the world, one lap at a time. Burns less fuel than usual.	Burns less fuel than usual.	Saves fuel on a stint	Driving
-Endurance Champion	You can never let your level drop too low. Consistency Marketability +2 +5	Consistency +2, Marketability +5	Strong over long runs	Race Day
-Erratic	I do have slight problems with… consistency. Consistency -2	Consistency -2	Pace swings lap to lap	Driving
-Famous Father	Don't worry… daddy will sort it out. Marketability Chairman's Happiness +10 +10	Marketability +10, Chairman's Happiness +10	A big name opens doors	Media
-Fearless	I laugh in the face of danger. Braking Overtaking +1 +1	Braking +1, Overtaking +1	Brakes late, goes for it	Driving
-First Lap Hero	I live for the run down to Turn 1! All Driver Stats +4 Modifier applies when in first lap of the race	Driver Stats +4 Modifier applies when in first lap of the race	Gains places on lap one	Race Day
-First Lap Panic	There are too many cars all over the place! All Driver Stats -4 Modifier applies when in first lap of the race	Driver Stats -4 Modifier applies when in first lap of the race	Flustered on lap one	Race Day
-Flat Spotter	The tires look like 50p pieces again… Smoothness -2	Smoothness -2	Locks up and ruins tires	Driving
-Fuel Hungry	It's there to be used! Burns more fuel than usual.	Burns more fuel than usual.	Burns fuel quickly	Driving
-Good at Feedback	Take the rear wing down a couple of degrees… Feedback +2	Feedback +2	Gives precise setup notes	Team
-Grounded	Just off down the pub with the mechanics! Mechanic Relationship +15	Mechanic Relationship +15	Bonds with the mechanics	Team
-Handles Complex Steering Wheels	Ah, it's just like my favourite video game! Adaptability +2	Adaptability +2	Masters every dial	Driving
-Hard Worker	See you at 6am for the pre-morning meeting! Fitness Mechanic Relationship +1 +15	Fitness +1, Mechanic Relationship +15	First in, fit and keen	Team
-Hates Chasing	Why can't they just all get out of my way?! All Driver Stats -2	Driver Stats -2	Struggles stuck behind	Race Day
-Hates Dueling	The pressure of a one on one fight is too much for me! All Driver Stats -1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Driver Stats -1 Only applies when there is exactly 1 other car within 1 second of the driver on track.	Wilts in close duels	Race Day
-Hates Leading	I'm like a fighter pilot… I need a target! All Driver Stats -2 Modifier applies when in first place in the race	Driver Stats -2 Modifier applies when in first place in the race	Needs a target ahead	Race Day
-Home Race Hero	There's nothing better than hearing the home fans chant your name! All Driver Stats +2	Driver Stats +2	Lifted by the home crowd	Race Day
-Ice Man	Butter wouldn't melt. Focus Marketability +1 -50	Focus +1, Marketability -50	Cool head, cold with fans	Health and Life
-Keep It Simple, Stupid	I prefer my buttons to be made of chocolate. Adaptability -2	Adaptability -2	Lost in complex controls	Driving
-Late Braker	I like to scare myself a little on every corner. Braking +2	Braking +2	Brakes deep for time	Driving
-Lightning Reactions	Like a cat that was bitten by a radioactive spider. Focus +2	Focus +2	Catches trouble instantly	Driving
-Likes Changeable Conditions	I thrive on the unknown. Adaptability +2	Adaptability +2	Adapts to mixed weather	Driving
-Mentor	I live to teach! The driver's teammates will improve faster	I live to teach! The drivers teammates will improve faster	Teammates improve faster	Team
-Media Shy	An interview? Uh-oh… Marketability -30	Marketability -30	Avoids interviews	Media
-Media Trained	That's a great question! Which I'm afraid I can't answer. Marketability Chairman's Happiness +15 +5	Marketability +15, Chairman's Happiness +5	Polished with the press	Media
-Motorbike Champion	The road holds no mystery to me. Smoothness Marketability +2 +5	Smoothness +2, Marketability +5	Silky two-wheel skills	Career
-Narcissist	Don't touch my hair! Marketability +30	Marketability +30	Image comes first	Media
-Nice Guy or Girl	Hey guys! I bought everyone cupcakes! There are some gluten free ones if you have allergies! Mechanic Relationship Teammate Morale Chairman's Happiness +5 +5 +5	Mechanic Relationship +5, Teammate Morale +5, Chairman's Happiness +5	Lifts the team's mood	Team
-Veteran Age	Ooh, my hip! All Driver Stats -2	Driver Stats -2	Age is slowing them down	Health and Life
-Overtaking Specialist	If you no longer go for a gap that exists, you are no longer a racing driver… Overtaking +2	Overtaking +2	Always finds a way past	Driving
-Passionate	To race is to live! To exist on the ragged edge! Desired Earnings -$100,000 Driver wants to win trophies before retirement.	Desired Earnings -$100,000. Driver wants to win trophies before retirement.	Lives to race and win	Career
-Passive	I just… y'know… let things happen out there, dude. Overtaking -2	Overtaking -2	Waits rather than attacks	Driving
-Pet Dog	That thing just bit one of the mechanics! Mechanic Relationship -20	Mechanic Relationship -20	Dog upsets the mechanics	Health and Life
-Racer	Fighting it out in a pack of 20 cars… how wonderful!All Driver Stats +2 Modifier applies during the race only.	Driver Stats +2 Modifier applies during the race only.	Comes alive on race day	Race Day
-Radio Shy	Leave me alone, I know what I'm doing! Feedback -5	Feedback -5	Quiet on the radio	Team
-Rally Champion	There are no hiding places when you're on a mountainside. Cornering Marketability +2 +5	Cornering +2, Marketability +5	Precise cornering	Career
-Rock Solid	I've not crashed in years! Focus +2	Focus +2	Rarely makes a mistake	Driving
-Scaredy Cat	Have you double-checked the safety equipment? Braking Overtaking -1 -1	Braking -1, Overtaking -1	Cautious in close combat	Driving
-Setup Whizz	A bad car never wins. Feedback +2 Only applies during practice.	Feedback +2. Only applies during practice.	Dials in the car quickly	Team
-Shy and Retiring	Nothing beats a night in with a good book. Feedback Marketability +1 -30	Feedback +1, Marketability -30	Keeps a low profile	Media
-Sim Racing Champion	These sim moves are really helping! Overtaking Marketability +2 +5	Overtaking +2, Marketability +5	Sim-honed passing	Career
-Skinny	Celery is a life choice. Fitness +1	Fitness +1	Light in the cockpit	Health and Life
-Slacker	Meh, I'll do it this afternoon… Fitness Mechanic Relationship -1 -15	Fitness -1, Mechanic Relationship -15	Skips training	Team
-Smart	As Voltaire once said, 'a witty saying proves nothing'. Adaptability Feedback +1 +1	Adaptability +1, Feedback +1	Sharp and clear-headed	Health and Life
-Smooth Braker	The only thing smoother than my braking… is my dating. Smoothness +2	Smoothness +2	Gentle, tidy braking	Driving
-Stable	Move to beige alert! Consistency +2	Consistency +2	Same pace every lap	Driving
-Stock Car Champion	Okay, that was much harder than I expected. Braking Marketability +2 +5	Braking +2, Marketability +5	Stock car braking skill	Career
-Struggles Under Pressure	I don't like the sponsors breathing down my neck! All Driver Stats -1 Only applies when the sponsor bonus objective is 3rd or above.	Driver Stats -1 Only applies when the sponsor bonus objective is 3rd or above.	Tightens up under targets	Race Day
-Team Player	The team comes first. Mechanic Relationship Chairman's Happiness Teammate Morale +10 +10 +10	Mechanic Relationship +10, Chairman's Happiness +10, Teammate Morale +10	Puts the team first	Team
-Timesheet Hero	It's all about putting in the perfect lap, free from distractions. All Driver Stats +2 Modifier applies during qualifying and practice sessions only.	Driver Stats +2 Modifier applies during qualifying and practice sessions only.	Quickest in qualifying	Race Day
-Touring Car Champion	I've learnt a few new moves… Overtaking Marketability +2 +5	Overtaking +2, Marketability +5	Elbows-out passing	Career
-Triple Crown Winner	I truly AM the Greatest of All Time Marketability Desired Earnings +100 +$500,000 Gain the permanent trait after winning a title in GT Championship, IE Cup AND World Motorsport Championship	Marketability +100, Desired Earnings +$500,000. Gain the permanent trait after winning a title in GT Championship, IE Cup AND World Motorsport Championship	A living legend	Career
-Truck Racing Champion	Whoa, these things are beasts! Overtaking Marketability +2 +5	Overtaking +2, Marketability +5	Brave truck-race passing	Career
-Wet Weather Pro	I'm siiiinging in the raiiiin! All Driver Stats +2 Modifier applies when the circuit is wet.	Driver Stats +2 Modifier applies when the circuit is wet.	Shines in the rain	Race Day
-Wet Weather Struggler	Can't we just call it off? It's pouring! All Driver Stats -2 Modifier applies when the circuit is wet.	Driver Stats -2 Modifier applies when the circuit is wet.	Loses nerve in the rain	Race Day
-Wilts at Home	I hate the home race spotlight! All Driver Stats -2	Driver Stats -2	Nervous at the home race	Race Day
-Wise Old Hand	Now listen here, sonny boy… Mechanic Relationship Teammate Morale +10 +10	Mechanic Relationship +10, Teammate Morale +10	Veteran calms the garage	Team
-Wonderkid	The sky's the limit! Potential +50	Potential +50	Huge room to grow	Career
-Auditioning for Films	My agent knocked on a few doors… Marketability +20	Marketability +20	Chasing screen roles	Media
-Back Problems	Ow! I think I slept funny... Smoothness Consistency Adaptability Fitness -3 -3 -3 -3	Smoothness -3, Consistency -3, Adaptability -3, Fitness -3	Back pain limits them	Health and Life
-Boring Winner	Again? *yawn* Marketability -20	Marketability -20	Fans tire of them winning	Media
-Broke Up with Teammate	Well, that was the worst idea ever.	Well, that was the worst idea ever.	Awkward garage split	Team
-Caught Speeding	Hey, if anyone should be allowed to drive at speed, it's me. Marketability +5	Marketability +5	Road ticket makes news	Media
-Clubgoer	Why, yes! I do like to rock the party! Marketability +5	Marketability +5	Seen out on the town	Media
-Cracked Rib	The X-Rays revealed a bit of a crack… Fitness -8	Fitness -8	Painful rib saps stamina	Health and Life
-Racing Bicycles	My lung capacity is through the roof! Fitness Marketability +1 +5	Fitness +1, Marketability +5	Building stamina by bike	Career
-Dating Teammate	We actually make a pretty good couple! Morale +15	Morale +15	Garage romance lifts mood	Team
-Dodgy Neck	The driving position can't be helping… Fitness -10	Fitness -10	Neck strain limits them	Health and Life
-Racing Drift Cars	This should make my parade laps more exciting… Cornering Marketability +1 +5	Cornering +1, Marketability +5	Drifting sharpens corners	Career
-Failed Actor	Man, those critics don't hold back… All Driver Stats Morale -2 30	Driver Stats Morale -2 30	Bad reviews hit morale	Media
-Fashionista	That jacket is so last season, darling! Marketability +10	Marketability +10	Style grabs attention	Media
-Feeling Blue	Just feeling a little down, I guess. Morale -30	Morale -30	Low mood weighs them down	Health and Life
-Fight with a Mechanic	He's an idiot! Mechanic Relationship -50	Mechanic Relationship -50	Bad blood with the crew	Team
-Filming Documentary	I've always felt that my story deserved to be on the silver screen… Marketability +25	Marketability +25	Cameras follow their story	Media
-Taking Fitness Courses	Time to dust off the dumbbells! Fitness Improvability +2 +5	Fitness +2, Improvability +5	Training hard, improving	Health and Life
-Found Religion	It's myself that I've found really. Focus Morale +1 +10	Focus +1, Morale +10	New faith brings calm	Health and Life
-Fun Runner	It's all for charity! Marketability +10	Marketability +10	Charity runs win support	Media
-Gym Enthusiast	I think my biceps are getting too big for the cockpit… Fitness Improvability +4 +10 Only unlocks after driver had Fitness Course trait.	Fitness +4, Improvability +10. Only unlocks after driver had Fitness Course trait.	Peak strength from the gym	Health and Life
-Happy	This is the best. Team. Ever! Morale +30	Morale +30	Loving life in this team	Health and Life
-Home Race Winner	Nothing beats winning in front of the home fans! Morale +25	Morale +25	Buzzing from a home win	Race Day
-Joined a Modeling Agency	Apparently my walk is 'interesting'. Not bad. Marketability +20	Marketability +20	Modelling lifts profile	Media
-Just Married	Life is wonderful! Marketability Morale +5 +20	Marketability +5, Morale +20	Newlywed glow	Health and Life
-Learning Fast	Being here is so eye-opening... Improvability +5	Improvability +5	Improving quickly	Health and Life
-Thrives on Intermediates	I thrive on the unknown Adaptability +2 Applies when driver is on intermediate tires	Adaptability +2. Applies when driver is on intermediate tyres	Thrives on inters	Driving
-Meditates	I'm so much calmer now… Focus +2	Focus +2	Calm mind, steady focus	Health and Life
-Midlife Crisis	Ordinarily you'd buy a sportscar, but I already have a few… All Driver Stats -1	Driver Stats -1	Restless and off the pace	Health and Life
-New Haircut	Did you notice? Marketability +5 The driver's new haircut has been spotted by the media.	Marketability +5. The driver's new haircut has been spotted by the media.	Fresh look, media notices	Media
-Party Animal	24/7, baby! My life is the best! Fitness Focus Marketability -2 -2 +15	Fitness -2, Focus -2, Marketability +15	Parties cost fitness	Media
-Podium	You can't say you've tasted champagne until you've tasted Morale +5	Morale +5	Still toasting a podium	Race Day
-Publicity Pawn	I must remember to smile when talking to press... Marketability Morale +25 -10	Marketability +25, Morale -10	Tired of PR duties	Media
-Racing Motorbike	I understand grip so much better now… Smoothness Marketability +1 +5	Smoothness +1, Marketability +5	Bikes improve their touch	Career
-Racing Snowmobiles	It's such a different challenge! Adaptability Marketability +1 +5	Adaptability +1, Marketability +5	Snow racing adds range	Career
-Racing Stock Cars	Driving in circles? How hard can it be? Braking Marketability +1 +5	Braking +1, Marketability +5	Ovals sharpen braking	Career
-Racing Touring Cars	Uh, these guys are pretty aggressive… Overtaking Marketability +1 +5	Overtaking +1, Marketability +5	Touring sharpens passing	Career
-Racing Trucks	Yee-haw! Out of my way, suckers! Overtaking Marketability +1 +5	Overtaking +1, Marketability +5	Trucks sharpen passing	Career
-Refocused	I'm getting my head back in the game… All Driver Stats +1	Driver Stats +1	Head back in the game	Health and Life
-Reigning %series name% Champion	It's just nice to have the confirmation that I'm the best! Marketability Morale Mechanic Relationship Chairman's Happiness +30 +50 +10 +10	Marketability +30, Morale +50, Mechanic Relationship +10, Chairman's Happiness +10	Current champion	Career
-Renewed Passion	Racing is the answer. All Driver Stats +1	Driver Stats +1	In love with racing again	Career
-Rival with a Driver	I would never have that idiot %driver name% as a teammate! The driver will not join a team with their rival, %driver name%	The driver will not join a team with their rival, %driver name%	Won't join a rival	Team
-Sim Racing Enthusiast	I can try moves in the sim I never would in the race. Overtaking Marketability +1 +5	Overtaking +1, Marketability +5	Practises moves in the sim	Career
-Taking Acting Lessons	I've always longed for the stage, the lights… the adulation! Marketability +10	Marketability +10	Lessons raise profile	Media
-Top of the World	It doesn't get much better than this All Driver Stats Morale +1 +15	Driver Stats Morale +1 +15	Everything going their way	Health and Life
-Training for a Pilot's License	Ahh… so that's why it's called aerodynamics! Focus Marketability -2 +5	Focus -2, Marketability +5	Flying splits their focus	Health and Life
-Volunteering	I just want to give something back. Marketability +15	Marketability +15	Giving back to others	Media
+%Location Name% Expert	I know every bump here by its first name. The third curb and I exchange holiday cards.	Knows every bump here	Race Day
+Action Averse	Wheel to wheel? I'd rather have wheel to nobody. Overtaking can wait until the track is clear.	Prefers an empty track	Driving
+Aggressive	That gap was mine the moment I looked at it. For me, overtaking is a conversation held with elbows.	Elbows out, lights out	Driving
+Ambitious	There is still room on the trophy shelf. I measured it, and then I ordered a bigger shelf.	Wants every trophy going	Career
+Annoying Other Half	My better half has notes on every pit stop. The mechanics have started hiding the coffee.	Partner runs the garage	Team
+Poor at Feedback	The engineer asked what the car is doing. I said "car things". We are both still thinking about it.	Says the car feels car-ish	Team
+Born Leader	The air just smells better in first place. Put me there and I make myself comfortable.	At home in first place	Race Day
+Broadened Horizons	Single-seaters, GT, endurance: if it has four wheels and a start line, I'm asking for the keys.	Any series, any seat	Career
+Chaser	Second place has the best view: I can see exactly who I'm about to annoy.	Loves a car to hunt	Race Day
+Chatty	My radio messages come in chapters. The feedback is excellent, once the engineers get to the end.	Radio never goes quiet	Team
+Chubby	Knows every team kitchen in the paddock by name. A good race starts with a good breakfast.	Never misses breakfast	Health and Life
+Committed to Faith	My faith travels to every race with me. It keeps me calm when the lights go out.	Faith keeps them steady	Health and Life
+Content	Good car, good people, decent sandwiches. Other teams may call, but I won't hear the phone.	Not going anywhere	Career
+Big Crash at %Location Name%	That wall and I have met. I still lift a little there, and it still looks smug.	That wall remembers them	Race Day
+Crash Happy	I always bring the car back, sometimes in several deliveries. The repair crew sends birthday cards.	Returns the car in parts	Driving
+Crazy	The curbs are listening and the cones are in on it. The mechanics just nod and keep the tires warm.	Has theories about cones	Health and Life
+Cycling Champion	I won titles without an engine. Now I have one, and my legs feel a bit unemployed.	Won titles by leg power	Career
+Dedicated	It's winter, the season is over, and I'm asleep under a front wing. Please don't turn off the light.	Lives at the factory	Team
+Drift Champion	I've won trophies while looking out of the side window. Straight ahead is only a suggestion.	Titles won going sideways	Career
+Duel Master	One rival, one second apart, ten laps to go. Other people call that pressure, I call it dinner.	Lives for one on one	Race Day
+Dumb	I read a manual once. It was for the toaster, but I stand by everything I learned.	Skipped the manual	Health and Life
+Early Braker	The board says brake at 100 meters. I say 300, and I've always been around for the corner.	Brakes a zip code early	Driving
+Easy on Fuel	I treat the throttle like a sleeping cat. The fuel light and I have never met.	Sips fuel like fine tea	Driving
+Endurance Champion	Long races are where I wake up. Anything under six hours is a warm-up with a podium.	Still fresh at sunrise	Race Day
+Erratic	One lap genius, the next lap gravel. Consistency is a lovely word, I should look it up.	Every lap is a surprise	Driving
+Famous Father	Dad knows everyone, and everyone knows Dad. The name opens the door, the lap times are up to me.	The surname opens doors	Media
+Fearless	I brake when I see the gravel and overtake when I see the gap. Sometimes in that order.	Fear missed the flight	Driving
+First Lap Hero	All those cars, one corner, no plan: my favorite part of the day. I collect places like stamps.	Turn 1 is their playground	Race Day
+First Lap Panic	The first lap is a shopping cart race with lawyers. I open my eyes again on lap two.	Eyes shut until lap two	Race Day
+Flat Spotter	I lock up so often that my tires have more corners than the track. You can hear me coming.	Makes round tires square	Driving
+Fuel Hungry	The fuel gauge drops like a stone, and so does the strategist's face. But listen to that engine!	Full throttle, empty tank	Driving
+Good at Feedback	Half a click of rear wing, two clicks of roll bar and a better sandwich. In exactly that order.	Speaks fluent engineer	Team
+Grounded	I carry my own tires and lose to the mechanics at cards. Fame can wait in the truck.	One of the crew	Team
+Handles Complex Steering Wheels	Forty buttons, nine dials, one mystery switch. I know them all, except the one that beeps.	Plays the wheel like piano	Driving
+Hard Worker	First one in, last one out. The night guard asks me for directions.	Owns a factory key	Team
+Hates Chasing	Staring at somebody's gearbox for twenty laps is not why I got up this morning.	Tired of rear wings	Race Day
+Hates Dueling	Side by side into the corner? After you. No, please, after you.	Too polite for a duel	Race Day
+Hates Leading	First place is lonely. There's nobody to follow and nobody to blame.	Lost without a target	Race Day
+Home Race Hero	Grandma is in the home grandstand with a flag the size of a truck. Losing is not an option.	Runs on home cheers	Race Day
+Ice Man	I felt something once, but it was a draft. My pulse and my fan mail are both very low.	Pulse like a parked car	Health and Life
+Keep It Simple, Stupid	Go, stop, left, right. If it needs a fifth button, it needs a different driver.	Two pedals, one plan	Driving
+Late Braker	My braking point is where the photographers start to run. It's worth a tenth and some screaming.	Brakes? Maybe later	Driving
+Lightning Reactions	The lights went out and I was already gone. I also catch the cup before anyone knocks it over.	Reacts before it happens	Driving
+Likes Changeable Conditions	Sun, drizzle, sun again. While everyone argues about the weather, I'm three places up.	Loves a bad forecast	Driving
+Mentor	I teach my teammates everything I know. Well, everything except that one corner.	Makes teammates faster	Team
+Media Shy	I saw a microphone once. I left through the back of the garage, over the fence and into a hedge.	Allergic to microphones	Media
+Media Trained	Great question! I can fill a two-minute interview without saying anything at all. It's an art.	Says nothing, beautifully	Media
+Motorbike Champion	On two wheels, being smooth is how you stay off the grass. Four wheels feel like a sofa.	Smooth since two wheels	Career
+Narcissist	I'd like to thank the one person who made this possible: me. Please photograph my good side.	Carries a spare mirror	Media
+Nice Guy or Girl	I say thank you on the radio and send a card after every bump. The stewards collect them.	Waves when you pass them	Team
+Veteran Age	I've seen this track resurfaced four times. I may need a nap, but I know where the grip is.	Has seen it all, twice	Health and Life
+Overtaking Specialist	Others see a queue, I see a menu. Overtaking is just shopping at high speed.	Turns gaps into places	Driving
+Passionate	I cried at the start, at the finish and at the parade. Racing isn't my job, it's my weather.	Heart on the rev limiter	Career
+Passive	Overtaking sounds like effort. If I wait long enough, somebody will retire.	Lets the race come to them	Driving
+Pet Dog	My dog has a paddock pass and better manners than most drivers. The mechanics guard their lunch.	Dog has a paddock pass	Health and Life
+Racer	Practice is homework and qualifying is the exam. Then the race starts, and it's finally recess.	Saves it all for Sunday	Race Day
+Radio Shy	The radio works, I just like the quiet. One click means yes, two clicks mean leave me alone.	Answers with one click	Team
+Rally Champion	I learned cornering between trees, at night, while somebody read to me. This place has runoff!	Corners by pace notes	Career
+Rock Solid	No spins, no crashes, no drama. The spare front wing has been gathering dust since spring.	Spare wing still in foil	Driving
+Scaredy Cat	I checked my belts three times and left a gap you could park a truck in. Better safe than sideways.	Leaves room for a truck	Driving
+Setup Whizz	Give me one practice session and a small wrench. A quarter turn here, and the car starts to hum.	Finds pace with a wrench	Team
+Shy and Retiring	Not that kind of retiring. I'd just rather read in the truck than wave at a crowd.	Waves from behind a book	Media
+Sim Racing Champion	I won my first title in socks. The real car shakes more, but my passing moves still work.	Learned to pass in socks	Career
+Skinny	The engineers love me: there's room left in the car for ballast, lunch and a small library.	Brings their own ballast	Health and Life
+Slacker	I'll learn the track on the way to the first corner. Is there a chair in here?	Will train tomorrow	Team
+Smart	I did the tire math on a napkin, and then the tax return of the whole pit wall.	Strategist with a helmet	Health and Life
+Smooth Braker	I brake as if there were a wedding cake on the back seat. Not one crumb so far.	Brakes without spilling	Driving
+Stable	Consistent? Same line, same lap time, same breakfast. My stopwatch has fallen asleep.	Lap times like a metronome	Driving
+Stock Car Champion	Ovals taught me patience, close company and how to turn left with great conviction.	Champion of turning left	Career
+Struggles Under Pressure	The sponsor said "no pressure", and my gloves started to sweat. Please don't set goals near me.	Sweats at every target	Race Day
+Team Player	If my teammate needs the place, it's theirs. I'll take the group photo and the bill for lunch.	Would share the podium	Team
+Timesheet Hero	One lap, no traffic, no tomorrow. Qualifying is the only hour of the weekend that makes sense.	Saves magic for one lap	Race Day
+Touring Car Champion	Door to door isn't an expression, it's a measurement. I still fold my mirrors in for luck.	Folds in mirrors to pass	Career
+Triple Crown Winner	Three crowns, one head. I had to buy a wider door and hire a trophy polisher.	Three crowns, one helmet	Career
+Truck Racing Champion	Five tons teach you one thing: the gap opens if you look like you mean it.	Passes with five tons	Career
+Wet Weather Pro	When it rains, they reach for umbrellas and I reach for the lead. Puddles are just shiny racing lines.	Faster with wet socks	Race Day
+Wet Weather Struggler	One drop of rain and my car becomes a very expensive sled. Wake me when it's dry.	Steers by hope in the rain	Race Day
+Wilts at Home	My whole town came to watch, including my math teacher. I've never braked so carefully.	Home crowd, cold feet	Race Day
+Wise Old Hand	I've made every mistake on this track so the youngsters don't have to. They make them anyway.	Calm voice in the garage	Team
+Wonderkid	I can't rent a car yet, but I can hold a track record. My homework is due on Monday.	Record holder, no license	Career
+Auditioning for Films	I can look into the distance for minutes and cry on lap two. My agent says to keep driving.	Waiting for a callback	Media
+Back Problems	Every curb sends my back a personal letter. The seat is now forty percent pillow.	Feels every single curb	Health and Life
+Boring Winner	Pole, win, handshake, home by six. The fans have started to bring crosswords.	Wins again. And again	Media
+Broke Up with Teammate	We share a garage, a data sheet and a very long silence. The engineers pass our notes.	Shares garage, not words	Team
+Caught Speeding	I got a speeding ticket on the way home and asked for the sector times. That did not help.	Too fast for the freeway	Media
+Clubgoer	The DJ knows my car number and my trainer knows my excuses. Is Sunday morning always this early?	Best line: the dance floor	Media
+Cracked Rib	It only hurts when I laugh, brake, turn or breathe. Apart from that, I feel perfect.	Don't make them laugh	Health and Life
+Racing Bicycles	No engine, no roof, no mercy. My lungs sent a complaint first and a thank-you note later.	Trains on thin tires	Career
+Dating Teammate	We compare data over dinner and argue about tire pressures under the stars. It's very romantic.	Candlelight and telemetry	Team
+Dodgy Neck	Right turns are fine. In left turns I send the helmet ahead and follow later.	Prefers short corners	Health and Life
+Racing Drift Cars	My lap times are terrible and my tire smoke is excellent. It does teach you car control.	Scored for style, not time	Career
+Failed Actor	One critic called my best scene "a brave attempt at standing". The stopwatch is kinder.	The stopwatch is kinder	Media
+Fashionista	The suit is tailored, the gloves match the brake calipers, and the helmet has a summer collection.	Dressed for the podium	Media
+Feeling Blue	Some weekends are just gray. A hug, a hot chocolate and one clean lap would help a lot.	Could use a good Sunday	Health and Life
+Fight with a Mechanic	We disagree about who broke the gearbox. My seat has been bolted in backwards since Friday.	At war over a gearbox	Team
+Filming Documentary	I had to walk into the garage four times until it looked natural. The camera loves the third one.	Walks in slow motion	Media
+Taking Fitness Courses	The instructor calls it a warm-up. I call it the reason people invented sitting in cars.	Sore, but getting fitter	Health and Life
+Found Religion	I found something bigger than winning. It keeps me quiet inside when the grid gets loud.	Found peace off the track	Health and Life
+Fun Runner	Five kilometers dressed as a traffic cone, all for charity. My slowest race, and my best one.	Ran for charity as a cone	Media
+Gym Enthusiast	I asked for a bigger cockpit. They asked me to put down the dumbbell.	Arms like roll bars	Health and Life
+Happy	Nothing is wrong, I checked twice. The car is good, the team is lovely, and there's cake.	Smiles inside the helmet	Health and Life
+Home Race Winner	I won at home! The bakery named a bun after me, and I haven't paid for coffee since.	Has a bun named after them	Race Day
+Joined a Modeling Agency	Chin up, visor up, look past the camera as if you'd missed your braking point. I'm a natural.	Smolders for sponsors	Media
+Just Married	There's still rice in my helmet, and I keep smiling at the other drivers. It worries them.	Rice still in the helmet	Health and Life
+Learning Fast	Yesterday I asked where the pit lane was. Today I'm asking why yours is so slow.	A new trick every lap	Health and Life
+Thrives on Intermediates	Too wet for slicks, too dry for full wets, just right for me. I want these tires on my car at home.	Happy on a damp track	Driving
+Meditates	I breathe in at the hairpin and out on the straight. My engineer does the same, but at my lap times.	Breathes through chicanes	Health and Life
+Midlife Crisis	I already have the fast car, so I had to buy a sensible sofa. It hasn't helped.	Thinking about a ponytail	Health and Life
+New Haircut	It took two hours, and nobody will see it under the helmet. Please notice.	Keeps taking the helmet off	Media
+Party Animal	I finished tenth and celebrated like a champion. I recommend it, I just can't remember it.	Last to leave any podium	Media
+Podium	Third place, first-class mood. My suit smells of champagne, and I'm not washing it.	Still smells of champagne	Race Day
+Publicity Pawn	Smile, wave, hold the yogurt. I've opened four supermarkets this month and driven two laps.	Opens more shops than gaps	Media
+Racing Motorbike	On a motorbike you feel every crumb of grip. In the car I now notice coins on the track.	Reads grip like a menu	Career
+Racing Snowmobiles	No grip, no road, no feeling in my fingers. After that, a cold track in March is a holiday.	Practices on pure snow	Career
+Racing Stock Cars	They told me it's only left turns. They forgot the forty others turning left with me.	Getting good at left	Career
+Racing Touring Cars	In touring cars you don't overtake, you negotiate with your doors. I'm learning the language.	Has touched every bumper	Career
+Racing Trucks	Zero to sixty takes a while, and so does stopping. But nobody argues when I want to pass.	Fills other people's mirror	Career
+Refocused	Phone off, door closed, eyes on the apex. I even remembered my own car number.	Phone off, visor down	Health and Life
+Reigning %series name% Champion	The number one on the car isn't decoration. I also answer to "champ" and "your trophy, please".	Wears the number one	Career
+Renewed Passion	I heard an engine start and got goosebumps again. Somebody cancel my golf lessons.	Sold the golf clubs	Career
+Rival with a Driver	There are twenty drivers I respect and one whose mirrors I'd like to redecorate. Never as a teammate.	Keeps one name on a list	Team
+Sim Racing Enthusiast	I crash all evening for free, then do it right on Sunday. The neighbors hear me argue with a chair.	Practices until midnight	Career
+Taking Acting Lessons	I can now look angry, heartbroken or surprised about third place. The teacher says I should blink.	Rehearses the podium cry	Media
+Top of the World	Green lights, free parking and the last donut in the box. This week everything goes my way.	Everything is green lights	Health and Life
+Training for a Pilot's License	Apparently "up" is a direction too. Now I check the wind before the parade lap.	Head is in the clouds	Health and Life
+Volunteering	On Saturdays I race, on Mondays I serve soup. The soup has the better fans.	Gives back on Mondays	Media

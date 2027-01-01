@@ -16,6 +16,7 @@ pub fn get(path: &str) -> Option<(Cow<'static, [u8]>, &'static str)> {
         "css" => "text/css; charset=utf-8",
         "js" => "text/javascript; charset=utf-8",
         "svg" => "image/svg+xml",
+        "txt" => "text/plain; charset=utf-8",
         "png" => "image/png",
         "otf" => "font/otf",
         _ => "application/octet-stream",
@@ -27,7 +28,7 @@ pub fn get(path: &str) -> Option<(Cow<'static, [u8]>, &'static str)> {
 mod tests {
     #[test]
     fn the_program_carries_its_files() {
-        for f in ["/", "/index.html", "assets/fonts/pro-racing_slant.otf", "assets/flags/jp.png", "assets/placeholders/helmet.png"] { assert!(super::get(f).is_some_and(|b| !b.0.is_empty()), "{f}"); }
+        for f in ["/", "/index.html", "assets/fonts/pro-racing_slant.otf", "assets/flags/jp.png", "assets/placeholders/helmet.png", "assets/licences/licences.txt"] { assert!(super::get(f).is_some_and(|b| !b.0.is_empty()), "{f}"); }
         assert!(super::get("/../Cargo.toml").is_none());
     }
 }

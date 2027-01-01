@@ -1,0 +1,21 @@
+{
+  "name": "Assetto Corsa Rally",
+  "short": "AC Rally",
+  "series": "Assetto Corsa",
+  "year": 2025,
+  "class": "Rally",
+  "platforms": ["PC"],
+  "steam": 3917090,
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

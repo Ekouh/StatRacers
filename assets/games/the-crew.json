@@ -1,0 +1,25 @@
+{
+  "name": "The Crew",
+  "series": "The Crew",
+  "year": 2014,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 241560,
+  "xbox": [1979014977],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "Ubisoft closed its servers on March 31, 2024, and the game does not start without them. Type what you remember or still have in pictures."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Crew_(video_game)"
+  ]
+}

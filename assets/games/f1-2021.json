@@ -1,0 +1,25 @@
+{
+  "name": "F1 2021",
+  "series": "F1",
+  "year": 2021,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 1134570,
+  "xbox": [1801537563],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

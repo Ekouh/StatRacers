@@ -1,0 +1,28 @@
+{
+  "name": "Need for Speed Rivals",
+  "short": "NFS Rivals",
+  "series": "Need for Speed",
+  "year": 2013,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 1262600,
+  "xbox": [956568979],
+  "statistics": [
+    {"id": "speed-points", "name": "Speed Points", "kind": "count"},
+    {"id": "times-busted", "name": "Times busted", "kind": "count", "say": ["busted"]},
+    {"id": "pursuits-evaded", "name": "Pursuits evaded", "kind": "count", "say": ["times evaded", "escapes"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://www.gamepressure.com/nfsrivals/spending-points-racer-career/zf5a63"
+  ]
+}

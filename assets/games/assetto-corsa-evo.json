@@ -1,0 +1,33 @@
+{
+  "name": "Assetto Corsa EVO",
+  "short": "AC EVO",
+  "series": "Assetto Corsa",
+  "year": 2025,
+  "class": "Simulation",
+  "platforms": ["PC"],
+  "steam": 3058630,
+  "statistics": [
+    {"id": "safety-rating", "name": "Safety Rating", "kind": "number", "say": ["EVO SR", "SR"], "checked": true},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "The scale of its Safety Rating is not public, so it is kept as a statistic of the game and not turned into Cleanliness.",
+    "Only results written by servers are documented so far, none for the driver."
+  ],
+  "sources": [
+    "https://www.automoto.it/news/assetto-corsa-evo-update-07-arrivano-porsche-935-e-audi-r8-gt3-effetti-rivisti-e-nuovi-strumenti-per-i-modder.html",
+    "https://simresults.net/",
+    "https://gamermatters.com/assetto-corsa-evo-0-5-update-adds-seven-new-cars-two-tracks-new-features-but-removes-single-player-progression"
+  ]
+}

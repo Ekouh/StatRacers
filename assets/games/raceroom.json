@@ -1,0 +1,31 @@
+{
+  "name": "RaceRoom Racing Experience",
+  "short": "RaceRoom",
+  "year": 2013,
+  "class": "Simulation",
+  "platforms": ["PC"],
+  "steam": 211500,
+  "statistics": [
+    {"id": "rating", "name": "Rating", "kind": "number", "note": "Starts at 1,500", "checked": true},
+    {"id": "reputation", "name": "Reputation", "kind": "number", "checked": true},
+    {"id": "activity", "name": "Activity Score", "kind": "number", "checked": true},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "RaceRoom writes a text file after each race. Its present form could not be checked, so StatRacers does not read it yet."
+  ],
+  "sources": [
+    "https://bsimracing.com/?p=86563"
+  ]
+}

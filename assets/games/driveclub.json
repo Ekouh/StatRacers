@@ -1,0 +1,22 @@
+{
+  "name": "Driveclub",
+  "year": 2014,
+  "class": "Street and arcade",
+  "platforms": ["PlayStation"],
+  "statistics": [
+    {"id": "fame", "name": "Fame", "kind": "count"},
+    {"id": "stars", "name": "Stars", "kind": "count"},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "level",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "Its servers were closed in 2020.",
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

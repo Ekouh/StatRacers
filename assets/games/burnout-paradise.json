@@ -1,0 +1,27 @@
+{
+  "name": "Burnout Paradise",
+  "series": "Burnout",
+  "year": 2008,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "steam": 1238080,
+  "xbox": [1037514907, 850917371],
+  "statistics": [
+    {"id": "completion", "name": "Game completion", "kind": "percent", "unit": "%", "say": ["game completed", "completed"]},
+    {"id": "discoveries", "name": "Discoveries", "kind": "count"},
+    {"id": "takedowns", "name": "Takedowns", "kind": "count", "say": ["total takedowns"]},
+    "wins",
+    "vehicles",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["PC", "PlayStation", "Xbox"]}
+  ],
+  "screen": "Driver Details: License and Records.",
+  "limits": [
+    "On Steam, StatRacers looks for the play time of Burnout Paradise Remastered.",
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://www.gamerevolution.com/?p=39900",
+    "https://en.wikipedia.org/wiki/Burnout_Paradise"
+  ]
+}

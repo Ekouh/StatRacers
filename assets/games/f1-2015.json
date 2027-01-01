@@ -1,0 +1,25 @@
+{
+  "name": "F1 2015",
+  "series": "F1",
+  "year": 2015,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 286570,
+  "xbox": [1198695408],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

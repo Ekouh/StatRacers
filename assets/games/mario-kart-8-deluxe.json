@@ -1,0 +1,19 @@
+{
+  "name": "Mario Kart 8 Deluxe",
+  "short": "Mario Kart 8",
+  "year": 2017,
+  "class": "Street and arcade",
+  "platforms": ["Nintendo"],
+  "statistics": [
+    {"id": "vr", "name": "VR", "kind": "count", "say": ["VS rating", "versus rating"], "note": "The online rating", "checked": true},
+    {"id": "coins", "name": "Coins", "kind": "count"},
+    "races",
+    "wins"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ],
+  "sources": [
+    "https://www.mariowiki.com/Mario_Kart_8_Deluxe"
+  ]
+}

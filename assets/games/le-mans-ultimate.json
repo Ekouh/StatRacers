@@ -1,0 +1,33 @@
+{
+  "name": "Le Mans Ultimate",
+  "short": "LMU",
+  "year": 2024,
+  "class": "Simulation",
+  "platforms": ["PC"],
+  "steam": 2399420,
+  "statistics": [
+    {"id": "driver-rank", "name": "Driver Rank", "kind": "grade", "words": ["Bronze", "Bronze 1", "Bronze 2", "Bronze 3", "Silver", "Silver 1", "Silver 2", "Silver 3", "Gold", "Gold 1", "Gold 2", "Gold 3", "Platinum", "Platinum 1", "Platinum 2", "Platinum 3"], "say": ["Driver Rating", "DR"], "checked": true},
+    {"id": "safety-rank", "name": "Safety Rank", "kind": "grade", "words": ["Bronze", "Bronze 1", "Bronze 2", "Bronze 3", "Silver", "Silver 1", "Silver 2", "Silver 3", "Gold", "Gold 1", "Gold 2", "Gold 3", "Platinum", "Platinum 1", "Platinum 2", "Platinum 3"], "say": ["Safety Rating", "SR"], "checked": true},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "screen": "The driver profile.",
+  "files": ["rfactor-xml"],
+  "limits": [
+    "Its result files follow the rFactor 2 form. StatRacers was tested with a file built from that description, not with a real one."
+  ],
+  "sources": [
+    "https://news.racecontrol.gg/competition/le-mans-ultimate-understand-the-online-competition-system",
+    "https://github.com/arminreiter/lmu-analyzer"
+  ]
+}

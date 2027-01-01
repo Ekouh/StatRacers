@@ -34,6 +34,7 @@ b, h2 { font-weight: 600; }
 ul { padding-left: 1.8rem; }
 mark { background: var(--accent-text); color: var(--ink); border-radius: 2px; }
 :focus { outline: none; }
+#heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* white means "the keyboard is here", amber means "chosen" */
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
@@ -60,8 +61,6 @@ mark { background: var(--accent-text); color: var(--ink); border-radius: 2px; }
 [data-layout="D"] .tools .button:last-child span { display: inline; }
 
 .foot { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--text-3); font-size: var(--f-micro); }
-.foot .button { justify-self: start; min-height: 0; height: 2rem; margin-left: -.8rem; font-size: inherit; }
-.foot small { justify-self: end; font-size: inherit; }
 
 .question { margin: auto; width: min(60rem, 100vw - 3.2rem); padding: 2.8rem; border: 1px solid var(--accent-lo); border-radius: 2rem; background: linear-gradient(#2b2b2b, #232323); color: var(--text-1); box-shadow: 0 16px 40px #0009; }
 .question[open] { animation: rise 180ms var(--glide); }
@@ -73,6 +72,16 @@ mark { background: var(--accent-text); color: var(--ink); border-radius: 2px; }
 .question .note { color: var(--error-text); }
 .question .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 .question > small { display: block; margin-top: 1.4rem; color: var(--text-3); font-size: var(--f-help); }
+.question.wide { display: flex; flex-direction: column; width: min(80rem, 100vw - 3.2rem); max-height: calc(100vh - 3.2rem); }
+.question.wide:not([open]) { display: none; }
+.credits, .licences { flex: 0 1 auto; min-height: 0; max-height: 72rem; margin-right: -1.4rem; padding-right: 1.4rem; overflow: auto; overscroll-behavior: contain; }
+.credits section { margin-top: 1.6rem; }
+.credits h3 { margin-bottom: .4rem; color: var(--accent-hi); font-size: var(--f-help); font-weight: 600; }
+.credits p { margin-bottom: .4rem; }
+.credits .version { color: var(--text-3); }
+.weblink { padding: 0; border: 0; background: none; color: var(--text-1); font: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .25em; cursor: pointer; }
+.weblink:hover { color: var(--accent-hi); }
+.licences { padding: 1.2rem; border: 1px solid var(--line-1); border-radius: 1rem; background: #1a1a1a; color: var(--text-2); font: var(--f-help)/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 @keyframes rise { from { opacity: 0; translate: 0 8px; } }
 
 .dropzone { position: fixed; inset: 1rem 1rem 3.4rem; z-index: 9; display: grid; place-content: center; gap: .6rem; text-align: center; font-size: var(--f-title); border: 2px dashed var(--accent-hi); border-radius: 2rem; background: #161616e6; opacity: 0; pointer-events: none; transition: opacity 120ms; }

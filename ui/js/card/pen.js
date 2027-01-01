@@ -307,11 +307,11 @@ function band() {
   return sheen;
 }
 
-/** Diagonal sheen, light in the glow colour, and darkened lower corners. `open` keeps the bottom right lighter. */
-export function cardLight(pen, w, h, accent, g, open, edges) {
+/** Diagonal sheen, light in the glow colour, and darkened lower corners. `at` is where the light stands, in shares of the card. `open` keeps the bottom right lighter. */
+export function cardLight(pen, w, h, accent, g, at, open, edges) {
   if (edges) pen.rim(0, 0, w, h, w * 0.07, faint(accent, 0.3 * g));
   pen.c.globalCompositeOperation = "lighter"; pen.c.drawImage(band(), 0, 0, w, h); pen.c.globalCompositeOperation = "source-over";
   pen.glow(0.95 * w, 0.12 * h, w * 0.55, faint(shade(accent, 0.25), 0.16 * g));
-  pen.glow(0.2 * w, 0.36 * h, w * 0.42, faint(accent, 0.4 * g));
+  pen.glow(at[0] * w, at[1] * h, w * 0.42, faint(accent, 0.4 * g));
   pen.corners(0, 0.8 * h, w, 0.2 * h, [NONE, NONE, black(open ? 30 : 90), black(150)]);
 }

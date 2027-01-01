@@ -1,41 +1,9 @@
 // Lists and tools that take the place of the Driver panel while they are open, so nothing ever covers the card.
 import { reach } from "./picturemode.js";
 import { cardTitle, findCountries, findTracks, findTraits, needsTrack, plain, traitKey, trackOf } from "../core/rules.js";
-import { button, NumberBox, Slider } from "./controls.js";
-import { calm, el, icon, marked } from "./dom.js";
-
-class Page {
-  constructor(title, actions) {
-    this.actions = actions;
-    this.back = button(title, { kind: "back", icon: "back", name: `Back from ${title}`, onclick: () => this.escape() });
-    this.head = el("header", {}, this.back, button("Done", { onclick: () => actions.closePage() }));
-    this.body = el("div.content");
-    this.root = el("section.page", { "aria-label": title, onkeydown: (e) => { if (e.key === "Escape") { e.stopPropagation(); this.escape(); } } }, this.head, this.body);
-  }
-  escape() { this.actions.closePage(); }
-  update() {}
-  /** A search box. Down leads into the list, Enter takes the first match. */
-  search(hint, changed, first) {
-    const box = el("input", { type: "text", placeholder: hint, "aria-label": hint, spellcheck: false, autocomplete: "off", oninput: () => { clear.hidden = !box.value; changed(box.value); } });
-    const clear = button("", { kind: "icon small", icon: "close", name: "Clear search", hidden: true, onclick: () => { box.value = ""; clear.hidden = true; changed(""); box.focus(); } });
-    box.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") { e.preventDefault(); this.body.querySelector(".list button")?.focus(); }
-      if (e.key === "Enter" && box.value.trim()) { e.preventDefault(); first(); }
-    });
-    this.box = box;
-    return el("div.search", {}, icon("search"), box, clear);
-  }
-  /** Arrow keys walk through the list; Up from the first row goes back to the search box. */
-  list() {
-    return el("div.list", { onkeydown: (e) => {
-      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-      const rows = [...e.currentTarget.querySelectorAll("button")], next = rows.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
-      e.preventDefault();
-      if (next < 0) this.box?.focus(); else rows[next]?.focus();
-    } });
-  }
-  none(what, search) { return el("p.none", {}, `No ${what} match “${search.trim()}”.`, button("Clear search", { onclick: () => { this.box.value = ""; this.box.dispatchEvent(new Event("input")); this.box.focus(); } })); }
-}
+import { button, NumberBox, Slider, Twice } from "./controls.js";
+import { el, icon, marked } from "./dom.js";
+import { Page, symbol } from "./page.js";
 
 export class NationalityPage extends Page {
   constructor(store, art, actions) {
@@ -80,7 +48,7 @@ export class TraitPage extends Page {
       return el(`button.slot${i === this.slot ? ".on" : ""}`, { type: "button", disabled: i > traits.length, "aria-pressed": i === this.slot, title: t ? cardTitle(t, true) : "Empty place", "aria-label": t ? cardTitle(t, true) : `Empty place ${i + 1}`, onclick: () => { this.slot = i; this.replacing = i < traits.length; this.update(); } }, pic ? symbol(pic) : icon("plus"));
     }), el("span.of", {}, `${traits.length} of ${max}`));
     const t = traits[this.slot];
-    this.chosen.replaceChildren(...(t ? [el("b", {}, cardTitle(t, true)), el("div.buttons", {}, needsTrack(traitKey(t)) && button("Change track", { icon: "pin", onclick: () => this.#where(traitKey(t)) }), button("Remove", { icon: "remove", onclick: () => this.actions.removeTrait(this.slot) }))] : [el("span", {}, "Choose a trait for the empty place.")]));
+    this.chosen.replaceChildren(...(t ? [el("b", {}, cardTitle(t, true)), el("div.buttons", {}, needsTrack(traitKey(t)) && button("Change track", { icon: "pin", onclick: () => this.#where(traitKey(t)) }), new Twice(`Remove ${cardTitle(t, true)}`, () => this.actions.removeTrait(this.slot), { kind: "", label: "Remove" }).root)] : [el("span", {}, "Choose a trait for the empty place.")]));
     if (!this.placing) this.#fill();
   }
 
@@ -92,18 +60,22 @@ export class TraitPage extends Page {
     const top = this.rows.scrollTop;
     this.rows.replaceChildren(...shown.map((t) => {
       const on = used.has(t.name), m = (x) => marked(x, this.find, plain), title = cardTitle(t.name, false);
-      // the driver's own words, or the group, are only shown when that is where the match is
-      const hit = (...texts) => texts.some((x) => plain(x).includes(s)), seen = hit(title, t.brief, t.effect), last = seen ? t.effect : hit(t.text) ? t.text : `${t.group}: ${t.effect}`;
-      return el(`button.row.trait${on ? ".on" : ""}`, { type: "button", "aria-pressed": on, onclick: () => this.#take(t.name, on, t.name === here) }, symbol(t.icon),
-        el("span.words", {}, el("b", {}, m(title)), el("span", {}, m(t.brief)), el("small", {}, m(last))), on ? icon("check") : needsTrack(t.name) && el("em", {}, "Pick a track", icon("next")));
+      // the group is only named when that is where the match is
+      const kind = !!s && ![title, t.brief, t.text].some((x) => plain(x).includes(s));
+      const line = el(`button.row.trait${on ? ".on" : ""}`, { type: "button", title: on ? "On the card already" : null, onclick: () => this.#take(t.name, on) }, symbol(t.icon),
+        el("span.words", {}, el("b", {}, m(title)), el("span", {}, m(t.brief)), el("small", {}, ...m(t.text), kind && " ", kind && el("i", {}, m(t.group)))), on ? icon("check") : needsTrack(t.name) && el("em", {}, "Pick a track", icon("next")));
+      return on ? el("div.of-row", {}, line, new Twice(`Remove ${title}`, () => { this.actions.removeTrait(this.#at(t.name)); this.box.focus({ preventScroll: true }); }).root) : line;
     }));
     if (!shown.length) this.rows.replaceChildren(this.none("traits", this.find));
     this.rows.scrollTop = this.find === this.last ? top : 0;
     this.last = this.find;
   }
 
+  #at(name) { return this.store.profile.traits.findIndex((t) => traitKey(t) === name); }
+
+  /** A trait that is on the card already is shown in its place; it goes away only with its own button. */
   #take(name, on) {
-    if (on) return this.actions.removeTrait(this.store.profile.traits.findIndex((t) => traitKey(t) === name));
+    if (on) { this.slot = this.#at(name); this.replacing = true; return this.update(); }
     if (needsTrack(name)) return this.#where(name);
     this.#put(name);
   }
@@ -170,9 +142,3 @@ export class PicturePage extends Page {
   }
   update() { for (const f of this.lines) f(); }
 }
-
-/** A trait or statistic symbol in the colour of the text around it. */
-export const symbol = (file) => el("i.symbol", { style: { "--symbol": `url("/assets/icons/${file}")` } });
-
-/** Slides a page in or out. */
-export const slide = (e, on) => e.animate({ opacity: on ? [0, 1] : [1, 0], translate: on ? ["24px 0", "0 0"] : ["0 0", "24px 0"] }, { duration: calm() ? 1 : 180, easing: "cubic-bezier(.2,0,0,1)" }).finished.catch(() => {});

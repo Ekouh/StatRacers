@@ -1,0 +1,25 @@
+{
+  "name": "Project CARS 3",
+  "series": "Project CARS",
+  "year": 2020,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 958400,
+  "xbox": [572054432],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "laps",
+    "distance",
+    "driving-time",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

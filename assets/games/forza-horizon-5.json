@@ -1,0 +1,27 @@
+{
+  "name": "Forza Horizon 5",
+  "series": "Forza Horizon",
+  "year": 2021,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 1551360,
+  "xbox": [2030093255],
+  "statistics": [
+    "driving-time",
+    "clean-laps",
+    {"id": "time-first", "name": "Time in 1st place", "kind": "duration"},
+    {"id": "ultimate-skills", "name": "Ultimate skills", "kind": "count", "say": ["total ultimate skills"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Forza Motorsport 4",
+  "short": "Forza M4",
+  "series": "Forza Motorsport",
+  "year": 2011,
+  "class": "Motorsport",
+  "platforms": ["Xbox"],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "driving-time",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

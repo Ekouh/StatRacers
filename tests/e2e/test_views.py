@@ -1,5 +1,5 @@
 """Both cards, turning in 3D, export, window sizes, and settings that live outside the interface."""
-import struct, time, unittest, zlib
+import json, re, struct, time, unittest, zlib
 from pathlib import Path
 import filewindow
 from driver import App, find_program
@@ -100,7 +100,8 @@ class Views(unittest.TestCase):
         if "Back" in pose(a):
             a.click("text=Flip Sides")
             time.sleep(0.5)
-        a.click(".panel [aria-label='Braking down']")
+        a.section("Statistics")
+        a.click(".panel [aria-label='Consistency down']")
         a.message("This is on the back.")
         a.click(".message .button:not(.icon)")
         time.sleep(0.5)
@@ -113,6 +114,9 @@ class Views(unittest.TestCase):
         if "Back" in pose(a):
             a.click("text=Flip Sides")
             time.sleep(0.5)
+        # also when its section is closed
+        a.section("Career history")
+        a.js("(()=>{const h=document.querySelector('.section[aria-label=\"Driver details\"] .head');if(h.getAttribute('aria-expanded')==='true')h.click()})()")
         a.click(".trading:not([hidden]) [data-part=team]")
         self.assertEqual(a.js("document.activeElement.closest('.field').querySelector('.label').textContent"), "Team")
 
@@ -123,6 +127,32 @@ def shoot(a, path):
     a.message("Saved " + Path(path).stem, 20)
 
 
+def pdf(path):
+    """Pages as (width, height, [(side, matrix)]) in points, and the pictures by name, read without the program's own code."""
+    b = Path(path).read_bytes()
+    assert b.startswith(b"%PDF-1.7") and b.rstrip().endswith(b"%%EOF")
+    table = int(b.rsplit(b"startxref", 1)[1].split()[0])
+    rows = b[table:].split(b"\n")
+    objects = {}
+    for n, row in enumerate(rows[2:2 + int(rows[1].split()[1])]):
+        if row.endswith(b"n "):
+            at = int(row[:10])
+            assert b[at:].startswith(b"%d 0 obj" % n), "the table of contents is wrong"
+            objects[n] = b[at:b.index(b"\nendobj", at)]
+    pages, pictures = [], {}
+    kids = next(o for o in objects.values() if b"/Type /Pages" in o)
+    for n in re.findall(rb"(\d+) 0 R", kids[kids.index(b"/Kids"):]):
+        o = objects[int(n)]
+        x0, y0, x1, y1 = map(float, re.search(rb"/MediaBox \[([^]]*)", o)[1].split())
+        for name, at in re.findall(rb"/(Front|Back) (\d+) 0 R", o):
+            p = objects[int(at)]
+            w, h = (int(re.search(rb"/%s (\d+)" % k, p)[1]) for k in (b"Width", b"Height"))
+            pictures[name.decode()] = (w, h, zlib.decompress(p[p.index(b"stream\n") + 7:p.rindex(b"\nendstream")]))
+        drawn = objects[int(re.search(rb"/Contents (\d+)", o)[1])]
+        pages.append((x1 - x0, y1 - y0, [(side.decode(), tuple(map(float, m.split()))) for m, side in re.findall(rb"q ([-\d. ]+) cm /(Front|Back) Do", drawn)]))
+    return pages, pictures
+
+
 class Export(unittest.TestCase):
     def test_every_view_at_its_fixed_size(self):
         to = folder("出 ")
@@ -131,21 +161,68 @@ class Export(unittest.TestCase):
             a.key("2", ctrl=True)
             time.sleep(0.8)
             shoot(a, to / "front.png")
+            a.click("text=Flip Sides")
+            time.sleep(0.8)
+            shoot(a, to / "back.png")
             a.click("text=Export both sides")
-            a.answer(to / "both.png")
-            a.message("Saved both-front.png and both-back.png", 20)
+            a.answer(to / "flat.pdf")
+            a.message("Saved flat.pdf", 20)
             a.key("3", ctrl=True)
             time.sleep(0.8)
             shoot(a, to / "solid.png")
+            a.click("text=Export both sides")
+            a.answer(to / "solid")
+            a.message("Saved solid.pdf", 20)
             self.assertEqual(a.errors, [])
-        for name, size in (("info", (2448, 3360)), ("front", (1500, 2100)), ("both-front", (1500, 2100)), ("both-back", (1500, 2100)), ("solid", (1800, 2400))):
+        for name, size in (("info", (2448, 3360)), ("front", (1500, 2100)), ("back", (1500, 2100)), ("solid", (1800, 2400))):
             w, h, dots, _, _ = png(to / f"{name}.png")
             self.assertEqual((w, h, dots), (*size, 23622), name)
-        front, both, back = [png(to / f"{n}.png")[3] for n in ("front", "both-front", "both-back")]
-        self.assertLess(different(front, both), 50)
-        self.assertGreater(different(front, back), 5000)
         # around the turned card the picture is see-through; the flat ones have no gaps
         self.assertEqual(png(to / "solid.png")[4], 4)
+        front, back = [png(to / f"{n}.png")[3] for n in ("front", "back")]
+        self.assertGreater(different(front, back), 5000)
+        for name in ("flat", "solid"):
+            pages, pictures = pdf(to / f"{name}.pdf")
+            # front, then back; both exactly 2.5 x 3.5 inches, filled from edge to edge and upright, 600 dots to the inch
+            self.assertEqual(pages, [(180, 252, [("Front", (180, 0, 0, 252, 0, 0))]), (180, 252, [("Back", (180, 0, 0, 252, 0, 0))])], name)
+            for side, truth in (("Front", front), ("Back", back)):
+                w, h, rows = pictures[side]
+                self.assertEqual((w, h), (1500, 2100))
+                self.assertLess(different(rows, truth), 50, f"{side} in {name}.pdf is not the flat card")
+        self.assertEqual([f.name for f in to.iterdir() if f.suffix == ".pdf" or "both" in f.name].__len__(), 2)
+
+
+class Printing(unittest.TestCase):
+    def test_options_are_kept_and_used(self):
+        to = folder()
+        with App(write(), size=(1366, 688)) as a:
+            a.key("2", ctrl=True)
+            time.sleep(0.6)
+            a.click("text=Print options")
+            for t in ("A4", "Short edge"):
+                a.click(f"text={t}")
+            for i in range(2):
+                a.js(f"document.querySelectorAll('.page [role=switch]')[{i}].click()")
+            time.sleep(0.4)
+            a.click(".sheet-foot .primary")
+            a.answer(to / "two.pdf")
+            a.message("Saved two.pdf", 20)
+            a.click("text=Both on one")
+            time.sleep(0.2)
+            a.click(".sheet-foot .primary")
+            a.answer(to / "one.pdf")
+            a.message("Saved one.pdf", 20)
+            home = a.home
+            self.assertEqual(a.errors, [])
+            kept = json.loads(a.settings("print.json") or "{}")
+        self.assertEqual((kept.get("paper"), kept.get("together"), kept.get("bleed"), kept.get("marks"), kept.get("flip")), ("a4", True, True, True, "short"))
+        pages, pictures = pdf(to / "two.pdf")
+        self.assertEqual([p[:2] for p in pages], [(595.276, 841.89)] * 2)
+        # with bleed 2.75 x 3.75 inches; the back stands on its head, because the paper is turned over its short edge
+        self.assertEqual([[(s, m[0], m[3]) for s, m in p[2]] for p in pages], [[("Front", 198, 270)], [("Back", -198, -270)]])
+        self.assertEqual(pictures["Front"][:2], (1650, 2250))
+        pages, _ = pdf(to / "one.pdf")
+        self.assertEqual([[s for s, _ in p[2]] for p in pages], [["Front", "Back"]])
 
 
 class ExportContents(unittest.TestCase):
@@ -163,6 +240,35 @@ class ExportContents(unittest.TestCase):
         self.assertGreater(different(one, two), 5000)
         # the graphics card may round a single dot differently
         self.assertLess(different(one, three), 50)
+
+    def test_a_moved_glow_is_exported_everywhere_and_its_handle_nowhere(self):
+        to, shown = folder(), {}
+        with App(write(), size=(1920, 1000)) as a:
+            def every(name):
+                """The Info Card as PNG, and both sides of the Trading Card as they are printed."""
+                a.key("1", ctrl=True)
+                shoot(a, to / f"{name}.png")
+                a.key("2", ctrl=True)
+                a.click("text=Export both sides")
+                a.answer(to / f"{name}.pdf")
+                a.message(f"Saved {name}.pdf", 20)
+                shown[name] = {"Info": png(to / f"{name}.png")[3], **{side: rows for side, (_, _, rows) in pdf(to / f"{name}.pdf")[1].items()}}
+            every("before")
+            a.key("1", ctrl=True)
+            a.section("Glow")
+            a.click("text=Move glow")
+            x, y, w, h = a.look(".lighting")
+            a.drag((x + w * .2, y + h * .36), (x + w * .8, y + h * .9))
+            every("moving")
+            # the handle is still on the screen
+            self.assertTrue(a.js("document.querySelector('.light-handle').checkVisibility()"))
+            a.key("Escape")
+            a.until("!document.querySelector('.lighting')")
+            every("after")
+            self.assertEqual(a.errors, [])
+        for card in ("Info", "Front", "Back"):
+            self.assertGreater(different(shown["before"][card], shown["after"][card]), 20000, card)
+            self.assertLess(different(shown["moving"][card], shown["after"][card]), 100, card)
 
 
 class ExportRefused(unittest.TestCase):
@@ -215,7 +321,7 @@ class Sizes:
                         if page and ("page" in other or "page" in name):
                             continue
                         self.assertFalse(l < r2 - 1 and l2 < r - 1 and t < b2 - 1 and t2 < b - 1, f"{name} overlaps {other} at {w} x {h}")
-                wide = a.js("[...document.querySelectorAll('.bar *, .foot *, .finish *, .views *, .tabs *')].filter(e=>e.checkVisibility()&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&!e.matches('.driver-name,svg,svg *')).map(e=>e.className+' '+e.innerText)")
+                wide = a.js("[...document.querySelectorAll('.bar *, .foot *, .finish *, .views *, .tabs *, .stats *, .glow-place *, .traits-foot *')].filter(e=>e.checkVisibility()&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&!e.matches('.driver-name,svg,svg *')).map(e=>e.className+' '+e.innerText)")
                 self.assertEqual(wide, [], f"cut off at {w} x {h}")
                 views = a.js("(()=>{const c=document.querySelector('.card').getBoundingClientRect();return [...document.querySelectorAll('.views')].every(v=>{const r=v.getBoundingClientRect();return r.right<=c.left+1||r.left>=c.right-1||r.top>=c.bottom-1})})()")
                 self.assertTrue(views, f"the buttons cover the card at {w} x {h}")

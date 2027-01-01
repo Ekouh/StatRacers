@@ -1,0 +1,24 @@
+{
+  "name": "Forza Motorsport 5",
+  "short": "Forza M5",
+  "series": "Forza Motorsport",
+  "year": 2013,
+  "class": "Motorsport",
+  "platforms": ["Xbox"],
+  "xbox": [2067126551],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "driving-time",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

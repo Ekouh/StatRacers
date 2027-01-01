@@ -1,0 +1,53 @@
+/* Linked accounts: the signs under the StatRacers name, their page, and the run that brings data. */
+
+.brand > div { display: grid; justify-items: start; gap: .2rem; }
+.sights { display: flex; gap: .2rem; margin-left: -.4rem; }
+.sight { position: relative; display: grid; place-items: center; width: 3.4rem; height: 2.4rem; padding: 0 .5rem .2rem 0; border: 0; border-radius: .7rem; background: none; cursor: pointer; transition: background 120ms; }
+.sight:hover { background: var(--raised); }
+.sight:active { background: var(--raised-down); }
+.logo { width: 1.7rem; height: 1.7rem; flex: none; }
+.sight.off .logo, .row.off > .logo, .link.off .switch .logo { filter: grayscale(1); opacity: .42; }
+.sight.off:hover .logo, .row.off:hover > .logo { opacity: .7; }
+.badge { position: absolute; right: .2rem; bottom: .1rem; display: grid; place-items: center; width: 1rem; height: 1rem; border: 2px solid var(--app); border-radius: 50%; box-sizing: content-box; font: 700 .9rem/1 var(--words); font-style: normal; letter-spacing: 0; color: var(--ink); }
+.sight.off .badge { display: none; }
+.sight.here .badge { background: var(--ok); }
+.sight.here .badge .icon { width: .9rem; height: .9rem; stroke-width: 3.6; }
+/* connected, but not for this driver: a ring without a checkmark */
+.sight.away .badge { width: .8rem; height: .8rem; margin: .2rem; border: 0; background: var(--app); outline: 2px solid var(--text-2); outline-offset: -2px; }
+.sight.bad .badge { background: var(--error); }
+.sight.late .badge { background: var(--line-control); }
+.sight[aria-busy="true"] .logo { animation: asked 1s ease-in-out infinite alternate; }
+@keyframes asked { to { opacity: .35; } }
+[data-layout="D"] .sights { margin-left: 0; }
+
+.ways .row > .logo { width: 2.2rem; height: 2.2rem; }
+.choices { margin-block: .4rem 1.6rem; max-height: 40vh; overflow: auto; }
+.link .switch .logo { width: 2.4rem; height: 2.4rem; }
+.link .switch .words { flex: 1; min-width: 0; }
+.used { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.2rem; border: 1px solid var(--line-2); border-radius: 1rem; background: var(--raised); }
+.used .words { display: grid; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.used small { color: var(--text-3); font-size: var(--f-micro); }
+.used.away { border-color: var(--accent-lo); }
+.link-body .import-all { justify-self: stretch; }
+.whole-library { margin-top: .8rem; }
+.asking .run { margin-block: .4rem 0; }
+
+.outcome { display: grid; gap: .6rem; padding: 1rem 1.2rem; border: 1px solid var(--line-2); border-radius: 1rem; background: #1a1a1a; }
+.outcome .row { padding-inline: .8rem; margin-inline: -.8rem; width: calc(100% + 1.6rem); }
+.outcome .help b { color: var(--text-2); }
+.outcome .help small { display: block; color: var(--text-3); }
+.run { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem 1rem; }
+.run .wheel { width: 2rem; height: 2rem; border-width: 2px; }
+.run .words { display: grid; min-width: 0; line-height: 1.35; }
+.run .words span { color: var(--text-2); font-size: var(--f-help); overflow-wrap: anywhere; }
+.bar-of { grid-column: 1 / -1; height: .4rem; border-radius: 99px; overflow: hidden; background: var(--line-1); }
+.bar-of i { display: block; height: 100%; background: var(--accent-hi); transform-origin: left; transform: scaleX(var(--done, 0)); transition: transform 180ms var(--glide); }
+.came { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; line-height: 1.35; }
+.came > svg { width: 1.8rem; height: 1.8rem; color: var(--ok); }
+.came.short > svg { color: var(--accent-hi); }
+
+.link[aria-busy="true"] .link-body { opacity: .6; }
+.link-body .buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.me { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: .4rem; }
+.me span { min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.me b { color: var(--text-1); }

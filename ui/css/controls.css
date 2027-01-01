@@ -16,6 +16,16 @@
 .button.small .icon { width: 1.4rem; height: 1.4rem; }
 .button.icon:hover, .button.quiet:hover, .button.back:hover { background: var(--raised-hover); color: var(--text-1); }
 .button.icon:disabled, .button.quiet:disabled { color: var(--text-off); opacity: .6; background: none; }
+/* removes with its second click: a bin, then a red X */
+.twice { flex: none; }
+.twice.icon { color: var(--text-3); }
+.signs { position: relative; display: block; width: 1.8rem; height: 1.8rem; }
+.small > .signs { width: 1.4rem; height: 1.4rem; }
+.twice .icon { position: absolute; inset: 0; margin: auto; transition: opacity 160ms, rotate 160ms var(--glide), scale 160ms var(--glide); }
+.twice .icon + .icon { opacity: 0; rotate: -90deg; scale: .6; }
+.twice.armed, .twice.armed:hover { background: #ff6b5e2e; border-color: var(--error); color: var(--error); }
+.twice.armed .icon { opacity: 0; rotate: 90deg; scale: .6; }
+.twice.armed .icon + .icon { opacity: 1; rotate: 0deg; scale: 1; stroke-width: 2.6; }
 .button.quiet { min-height: 2.8rem; padding: 0 .8rem; }
 .button.primary { border: 0; background: linear-gradient(var(--accent-hi), var(--accent-lo)); color: var(--ink); box-shadow: 0 4px 16px #d6862640; }
 .button.primary:hover { background: linear-gradient(var(--accent-top), var(--accent)); }
@@ -78,6 +88,13 @@
 .field.bare .count { top: auto; bottom: .4rem; background: var(--field); padding-left: .6rem; }
 .field.hex { padding-inline: .8rem; }
 .field.hex .count, .field.short .count { display: none; }
+/* a filled box can be emptied; the X stays faint until the mouse or the keyboard is there */
+.field.clearable:not(.empty) > :is(input, textarea) { padding-right: 2.2rem; }
+.button.clear { position: absolute; right: .5rem; bottom: .5rem; width: 2.2rem; min-height: 2.2rem; height: 2.2rem; border-radius: .6rem; opacity: .45; transition: opacity 120ms, background 120ms, color 120ms; }
+.field.tall > .button.clear { top: .5rem; bottom: auto; }
+.field.empty > .button.clear { display: none; }
+:is(.field:hover, .field:focus-within) > .button.clear { opacity: .8; }
+.button.clear:is(:hover, .armed) { opacity: 1; }
 /* the label of a box comes along when the keyboard scrolls to it */
 .field > :is(input, textarea) { scroll-margin-block: 2.6rem 1rem; }
 

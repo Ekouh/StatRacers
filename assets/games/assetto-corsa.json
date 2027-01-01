@@ -1,0 +1,32 @@
+{
+  "name": "Assetto Corsa",
+  "series": "Assetto Corsa",
+  "year": 2014,
+  "class": "Simulation",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 244210,
+  "xbox": [1465674891],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "best-drift",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "files": ["ac-results", "ac-bests"],
+  "limits": [
+    "The game keeps only its latest session in a file. Content Manager keeps them all, if you use it."
+  ],
+  "sources": [
+    "https://github.com/mauserrifle/simresults",
+    "https://github.com/gro-ove/actools"
+  ]
+}

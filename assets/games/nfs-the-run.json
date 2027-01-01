@@ -1,0 +1,20 @@
+{
+  "name": "Need for Speed The Run",
+  "short": "NFS The Run",
+  "series": "Need for Speed",
+  "year": 2011,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

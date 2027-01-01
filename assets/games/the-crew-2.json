@@ -1,0 +1,28 @@
+{
+  "name": "The Crew 2",
+  "series": "The Crew",
+  "year": 2018,
+  "class": "Open world",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 646910,
+  "xbox": [504085184],
+  "statistics": [
+    {"id": "icon-level", "name": "Icon level", "kind": "level"},
+    {"id": "status", "name": "Status", "kind": "text"},
+    {"id": "followers", "name": "Followers", "kind": "count"},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://www.ubisoft.com/en-us/game/the-crew/the-crew-2/news-updates/NVtMuvabZNpu0sqeZeoek/leveling-and-progression-in-the-crew-2"
+  ]
+}

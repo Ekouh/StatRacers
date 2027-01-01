@@ -52,14 +52,14 @@ export function briefOf(t, trait) {
 /** Lower case without accents, so "aland" finds "Åland Islands". */
 export const plain = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-/** Traits whose name, description, effect or original text matches; matches in the name come first. */
+/** Traits whose name, description or group matches; matches in the name come first. */
 export function findTraits(traits, search) {
   const s = plain(search.trim());
   if (!s) return traits;
   // the start of a word counts more than the middle of one: "rain" is about rain before it is about training
   const starts = (v) => ` ${v.replace(/[^\p{L}\p{N}]+/gu, " ")}`.includes(` ${s}`);
   const rank = (t) => {
-    const title = plain(cardTitle(t.name, false)), rest = [t.brief, t.effect, t.text, t.group].map(plain);
+    const title = plain(cardTitle(t.name, false)), rest = [t.brief, t.text, t.group].map(plain);
     return starts(title) ? 0 : rest.some(starts) ? 1 : title.includes(s) ? 2 : rest.some((v) => v.includes(s)) ? 3 : 9;
   };
   return traits.map((t) => [rank(t), t]).filter(([r]) => r < 9).sort((a, b) => a[0] - b[0]).map(([, t]) => t);

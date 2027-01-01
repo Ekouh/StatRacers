@@ -1,0 +1,29 @@
+{
+  "name": "Forza Motorsport 7",
+  "short": "Forza M7",
+  "series": "Forza Motorsport",
+  "year": 2017,
+  "class": "Motorsport",
+  "platforms": ["PC", "Xbox"],
+  "xbox": [1999574456],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track",
+    "vehicles",
+    "money",
+    "level"
+  ],
+  "limits": [
+    "No longer sold. StatRacers does not read this game's save files."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "EA SPORTS WRC",
+  "short": "EA WRC",
+  "year": 2023,
+  "class": "Rally",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 1849250,
+  "xbox": [2085228810],
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "money",
+    "level"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

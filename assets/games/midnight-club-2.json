@@ -1,0 +1,17 @@
+{
+  "name": "Midnight Club II",
+  "series": "Midnight Club",
+  "year": 2003,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 12160,
+  "statistics": [
+    "races",
+    "wins",
+    "vehicles",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

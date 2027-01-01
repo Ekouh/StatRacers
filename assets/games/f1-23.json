@@ -1,0 +1,27 @@
+{
+  "name": "F1 23",
+  "series": "F1",
+  "year": 2023,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 2108330,
+  "xbox": [2097945335],
+  "statistics": [
+    {"id": "f1-world-license", "name": "F1 World License", "kind": "text"},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "The game sends live data while driving but leaves no result file on the PC."
+  ]
+}

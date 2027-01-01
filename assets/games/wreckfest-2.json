@@ -1,0 +1,26 @@
+{
+  "name": "Wreckfest 2",
+  "series": "Wreckfest",
+  "year": 2025,
+  "class": "Street and arcade",
+  "platforms": ["PC"],
+  "steam": 1203190,
+  "statistics": [
+    {"id": "wrecks", "name": "Wrecks", "kind": "count", "say": ["opponents wrecked", "total wrecks"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "Still being made (early access), and so far only for the PC.",
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Wreckfest_2"
+  ]
+}

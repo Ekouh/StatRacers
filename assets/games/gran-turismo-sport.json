@@ -1,0 +1,35 @@
+{
+  "name": "Gran Turismo Sport",
+  "short": "GT Sport",
+  "series": "Gran Turismo",
+  "year": 2017,
+  "class": "Simulation",
+  "platforms": ["PlayStation"],
+  "statistics": [
+    {"id": "driver-rating", "name": "Driver Rating", "kind": "grade", "words": ["E", "D", "C", "B", "A", "A+", "S"], "say": ["DR"], "checked": true},
+    {"id": "sportsmanship-rating", "name": "Sportsmanship Rating", "kind": "grade", "words": ["E", "D", "C", "B", "A", "S"], "say": ["SR"]},
+    "level",
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "best-drift",
+    "favourite-car",
+    "favourite-track",
+    "vehicles",
+    "money"
+  ],
+  "limits": [
+    "Its online services ended on 31 January 2024, so ratings no longer change.",
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ],
+  "sources": [
+    "https://www.gamepressure.com/gran-turismo-sport/driver-rank/z5b210"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Need for Speed ProStreet",
+  "short": "NFS ProStreet",
+  "series": "Need for Speed",
+  "year": 2007,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["Xbox"]}
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

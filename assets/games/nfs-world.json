@@ -1,0 +1,26 @@
+{
+  "name": "Need for Speed World",
+  "short": "NFS World",
+  "series": "Need for Speed",
+  "year": 2010,
+  "class": "Open world",
+  "platforms": ["PC"],
+  "statistics": [
+    {"id": "times-busted", "name": "Busted", "kind": "count", "say": ["times busted"]},
+    {"id": "pursuits-evaded", "name": "Pursuits evaded", "kind": "count", "say": ["times evaded"]},
+    "races",
+    "wins",
+    "distance",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car"
+  ],
+  "limits": [
+    "Its servers were closed on July 14, 2015. Type what you remember or still have in pictures.",
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Need_for_Speed:_World"
+  ]
+}

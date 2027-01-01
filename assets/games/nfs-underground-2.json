@@ -1,0 +1,23 @@
+{
+  "name": "Need for Speed Underground 2",
+  "short": "NFSU2",
+  "series": "Need for Speed",
+  "year": 2004,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    {"id": "reputation", "name": "Reputation points", "kind": "count", "say": ["reputation"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "F1 24",
+  "series": "F1",
+  "year": 2024,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 2488620,
+  "statistics": [
+    {"id": "experience", "name": "Experience", "kind": "number"},
+    {"id": "racecraft", "name": "Racecraft", "kind": "number"},
+    {"id": "awareness", "name": "Awareness", "kind": "number"},
+    {"id": "pace", "name": "Pace", "kind": "number"},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "The game sends live data while driving but leaves no result file on the PC."
+  ]
+}

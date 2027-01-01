@@ -2,7 +2,7 @@
 import ctypes, os, shutil, subprocess, tempfile, time, unittest
 from pathlib import Path
 import filewindow as fw
-from driver import find_program
+from driver import NOBODY, find_program, settled
 
 UPDATER = find_program().with_name("StatRacers-Updater.exe")
 OLD = Path(os.environ.get("STATRACERS_OLD") or find_program())
@@ -46,7 +46,8 @@ def wait(f, seconds=15):
 class Updater(unittest.TestCase):
     def setUp(self):
         self.folder = Path(tempfile.mkdtemp(prefix="statracers-update-")).resolve()
-        self.env = dict(os.environ, APPDATA=str(self.folder / "Roaming"), LOCALAPPDATA=str(self.folder / "Local"))
+        self.env = dict(os.environ, APPDATA=str(self.folder / "Roaming"), LOCALAPPDATA=str(self.folder / "Local"), STATRACERS_STANDIN=NOBODY)
+        settled(self.folder / "Roaming")
         shutil.copy(UPDATER, self.folder)
         self.started = []
 

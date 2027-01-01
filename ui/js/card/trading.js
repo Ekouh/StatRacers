@@ -73,8 +73,9 @@ function polished(q, s, x, y, size, ink) {
  * @param back   which side
  * @param scale  pixels per card unit, for the sheets drawn on the side
  * @param screen true in the program (shows the helmet when there is no portrait)
+ * @param games  game statistics in place of the driver statistics, as on the Info Card
  */
-export function drawTrading(c, p, art, { back = false, scale = 1, screen = false } = {}) {
+export function drawTrading(c, p, art, { back = false, scale = 1, screen = false, games = null } = {}) {
   const q = new Pen(c, p.italic, GAP);
   const main = colour(p.primary), dark = colour(p.secondary), aura = colour(p.glowColour || p.primary), g = p.glow / 50;
   // light primary colours get dark lettering
@@ -96,7 +97,7 @@ export function drawTrading(c, p, art, { back = false, scale = 1, screen = false
   q.rect(0, 0, W, H, dark);
   const ground = art.background(p);
   if (ground) c.drawImage(ground, ...cover(ground, W, H), 0, 0, W, H);
-  cardLight(q, W, H, aura, g, art.isOpen(p), false);
+  cardLight(q, W, H, aura, g, [p.glowX, p.glowY], art.isOpen(p), false);
   if (back) drawBack(); else drawFront();
   c.drawImage(border(scale), 0, 0, W, H);
   c.restore();
@@ -154,18 +155,30 @@ export function drawTrading(c, p, art, { back = false, scale = 1, screen = false
       poly(points, [25, 27, 33, 1]);
       q.outline(points, grey(62), 1.2);
       q.line(30, y, 720 - k, y, faint(shade(main, -0.1), 0.6), 1.6);
-      const tab = 20 + q.width(title, 20);
+      const size = q.fit(title, 20, 400), tab = 20 + q.width(title, size);
       poly([[30, y], [56 + tab, y], [30 + tab, y + 34], [30, y + 34]], main);
-      text(42, y + 17, LEFT, title, 20, onMain, 400);
+      text(42, y + 17, LEFT, title, size, onMain, 400);
     };
-    head(100, 338, "DRIVER STATISTICS");
+    head(100, 338, games?.title ?? "DRIVER STATISTICS");
     text(696, 118, RIGHT, `Morale ${p.morale}%`, 21, WHITE, 280);
-    art.catalog.stats.forEach((stat, i) => {
+    if (games) {
+      const step = Math.min(46, (9 * 32) / games.lines.length), high = Math.min(23, step * 0.63);
+      games.lines.forEach((l, i) => {
+        const y = 155 + (step - 32) / 2 + i * step, v = q.fit(l.value, high, games.one ? 320 : 250), wide = q.width(l.value, v);
+        if (i) q.groove(44, y - step / 2, 658);
+        text(702, y, RIGHT, l.value, v, WHITE, 320);
+        const room = 652 - wide - 22;
+        if (games.one) return text(50, y, LEFT, l.name, high, WHITE, room);
+        const g = q.fit(l.game, high * 0.75, 170);
+        text(702 - wide - 16, y, RIGHT, l.game, g, grey(211), 170);
+        text(50, y, LEFT, l.name, high, WHITE, room - q.width(l.game, g) - 14);
+      });
+    } else art.catalog.stats.forEach((stat, i) => {
       const y = 155 + i * 32;
       q.badge(art.icon(stat.icon), 54, y, 12, main, true);
       text(78, y, LEFT, stat.name, 20, WHITE, 270);
-      text(420, y, RIGHT, String(p.level[i]), 20, WHITE, 60);
-      q.bar(440, y - 8, 262, 16, p.level[i] / 20);
+      text(420, y, RIGHT, String(p.level[i] ?? "–"), 20, WHITE, 60);
+      q.bar(440, y - 8, 262, 16, (p.level[i] ?? 0) / 100);
     });
     head(448, 204, "TRAITS");
     p.traits.forEach((t, i) => {

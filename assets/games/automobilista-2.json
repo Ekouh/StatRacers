@@ -1,0 +1,31 @@
+{
+  "name": "Automobilista 2",
+  "short": "AMS2",
+  "series": "Automobilista",
+  "year": 2020,
+  "class": "Simulation",
+  "platforms": ["PC"],
+  "steam": 1066890,
+  "statistics": [
+    {"id": "safety-rating", "name": "Safety Rating", "kind": "text", "note": "A letter", "checked": true},
+    {"id": "performance-rating", "name": "Performance Rating", "kind": "number", "note": "A number", "checked": true},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "The game leaves no result file for the driver. Only servers write one."
+  ],
+  "sources": [
+    "https://steamcommunity.com/app/1066890/discussions/0/5123418933934522866"
+  ]
+}

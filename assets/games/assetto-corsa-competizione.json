@@ -1,0 +1,42 @@
+{
+  "name": "Assetto Corsa Competizione",
+  "short": "ACC",
+  "series": "Assetto Corsa",
+  "year": 2019,
+  "class": "Simulation",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 805550,
+  "xbox": [1687693597],
+  "statistics": [
+    {"id": "track-competence", "name": "Track Competence", "kind": "number", "say": ["TR"], "checked": true},
+    {"id": "consistency", "name": "Consistency", "kind": "number", "say": ["CN"], "checked": true},
+    {"id": "car-control", "name": "Car Control", "kind": "number", "say": ["CC"], "checked": true},
+    {"id": "pace", "name": "Pace", "kind": "number", "say": ["PC"], "checked": true},
+    {"id": "safety", "name": "Safety", "kind": "number", "say": ["SA"], "checked": true},
+    {"id": "racecraft", "name": "Racecraft", "kind": "number", "say": ["RC"], "checked": true},
+    {"id": "competition", "name": "Competition", "kind": "number", "say": ["CP"], "checked": true},
+    {"id": "driver-rating", "name": "Driver Rating", "kind": "number"},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "screen": "Driver statistics: the icon at the bottom left of the title screen.",
+  "files": ["acc-results"],
+  "limits": [
+    "The result files do not say which driver is you, so StatRacers asks once."
+  ],
+  "sources": [
+    "https://steamcommunity.com/app/805550/discussions/0/2946998508805161055",
+    "https://simracingsetup.com/assetto-corsa/assetto-corsa-competizione-rating-explained/",
+    "https://github.com/mauserrifle/simresults"
+  ]
+}

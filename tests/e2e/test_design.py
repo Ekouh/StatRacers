@@ -88,6 +88,129 @@ class Look(OneApp):
         self.assertEqual(now["Driver Name"], "Lily Yoshimi")
 
 
+class GlowPlace(OneApp):
+    AT = "(()=>{const h=document.querySelector('.light-handle');return h&&[parseFloat(h.style.left),parseFloat(h.style.top)]})()"
+    # how strong the green light is at a place of the card, given as shares of its width and height
+    LIGHT = "(()=>{const c=document.querySelector('canvas.flat'),d=c.getContext('2d').getImageData(Math.round(%f*c.width),Math.round(%f*c.height),1,1).data;return d[1]-d[0]})()"
+
+    def place(self):
+        now = self.a.kept()
+        return now.get("Glow X"), now.get("Glow Y")
+
+    def start(self):
+        self.a.section("Glow")
+        self.a.click("text=Move glow")
+        self.a.until("!!document.querySelector('.lighting')")
+        return self.a.look(".lighting")
+
+    def test_an_unmoved_glow_stands_where_it_always_did(self):
+        self.start()
+        self.assertEqual(self.a.js(self.AT), [20, 36])
+        self.a.key("Enter")
+        # moving nothing changes nothing, and writes nothing
+        self.assertEqual((self.place(), self.a.text(".state")), ((None, None), "Saved"))
+
+    def test_drag_keys_limits_and_undo(self):
+        a = self.a
+        x, y, w, h = self.start()
+        a.drag((x + w * .2, y + h * .36), (x + w * .6, y + h * .8), steps=30)
+        self.assertEqual(self.place(), ("0.6", "0.8"))
+        # beside the handle the light jumps to the mouse; past the edge it stays on the card
+        a.drag((x + w * .3, y + h * .3), (x - 60, y + h + 40))
+        self.assertEqual(self.place(), ("0", "1"))
+        # one step back for each drag
+        a.key("z", ctrl=True)
+        self.assertEqual(self.place(), ("0.6", "0.8"))
+        a.key("z", ctrl=True)
+        self.assertEqual(self.place(), (None, None))
+        # the arrow keys, with Shift faster
+        self.assertTrue(a.js("document.activeElement.matches('.lighting')"))
+        a.key("ArrowRight")
+        a.key("ArrowDown", shift=True)
+        self.assertEqual(self.place(), ("0.21", "0.41"))
+        for _ in range(7):
+            a.key("ArrowLeft", shift=True)
+        self.assertEqual(self.place()[0], "0")
+        a.key("Escape")
+        a.until("!document.querySelector('.lighting')")
+        self.assertTrue(a.js("[...document.querySelectorAll('button')].some(b=>b.textContent==='Move glow')"))
+
+    def test_sliders_and_reset(self):
+        a = self.a
+        self.start()
+        for name, text in (("left / right", "75"), ("up / down", "10")):
+            a.click(f"[aria-label='Glow, {name}, as a number']")
+            a.key("a", ctrl=True)
+            a.type(text)
+            a.key("Enter")
+        self.assertEqual((self.place(), a.js(self.AT)), (("0.75", "0.1"), [75, 10]))
+        a.click("text=Done")
+        a.until("!document.querySelector('.lighting')")
+        a.click("text=Reset position of the glow")
+        self.assertEqual(self.place(), (None, None))
+        self.assertTrue(a.js("[...document.querySelectorAll('button')].find(b=>b.textContent==='Reset position').disabled"))
+        a.key("z", ctrl=True)
+        self.assertEqual(self.place(), ("0.75", "0.1"))
+        # Reset look takes the light back as well
+        a.click("text=Reset look")
+        self.assertEqual(self.place(), (None, None))
+
+    def test_the_handle_is_in_nobodys_way(self):
+        a = self.a
+        # every control of the card is back when the moving has ended, by a click beside the card too
+        x, y, w, h = self.start()
+        self.assertFalse(a.js("[...document.querySelectorAll('.info .spot')].some(e=>e.checkVisibility({visibilityProperty:true}))"))
+        a.click((x + w + 30, y + 60))
+        a.until("!document.querySelector('.lighting')")
+        a.click(".info [data-part=name]")
+        a.until("!!document.querySelector('.oncard')")
+        a.key("Escape")
+        # a page takes its place, and without a glow there is nothing to move
+        self.start()
+        a.key("Escape")
+        a.click(".info [data-part=nationality]")
+        a.until("!!document.querySelector('.page')")
+        self.assertFalse(a.js("!!document.querySelector('.lighting')"))
+        a.key("Escape")
+        self.start()
+        a.click("[aria-label=Glow] .switch")
+        a.until("!document.querySelector('.lighting')")
+        self.assertTrue(a.js("[...document.querySelectorAll('button')].find(b=>b.textContent==='Move glow').disabled"))
+
+    def test_from_the_turned_card_and_back(self):
+        a = self.a
+        a.key("2", ctrl=True)
+        a.key("3", ctrl=True)
+        a.until("document.querySelector('canvas.solid').checkVisibility()")
+        try:
+            x, y, w, h = self.start()
+            a.until("!document.querySelector('canvas.solid').checkVisibility()")
+            x, y, w, h = a.look(".lighting")
+            a.drag((x + w * .2, y + h * .36), (x + w * .5, y + h * .5))
+            a.key("Enter")
+            a.until("document.querySelector('canvas.solid').checkVisibility()")
+            self.assertEqual(self.place(), ("0.5", "0.5"))
+        finally:
+            a.key("3", ctrl=True)
+            a.key("1", ctrl=True)
+
+    def test_it_is_saved_and_moves_the_light(self):
+        a, near, far = self.a, self.LIGHT % (.2, .36), self.LIGHT % (.35, .96)
+        # the card of the test before may still be on the screen for a moment
+        time.sleep(0.5)
+        before = a.js(f"[{near},{far}]")
+        x, y, w, h = self.start()
+        a.drag((x + w * .2, y + h * .36), (x + w * .35, y + h * .96))
+        a.key("Enter")
+        self.assertEqual(self.place(), ("0.35", "0.96"))
+        a.until(f"{near}<{before[0]}-15&&{far}>{before[1]}+15")
+        a.js(f"window.statracers({{type:'drop',paths:[{str(self.file)!r}],x:1,y:1}})")
+        time.sleep(0.6)
+        self.start()
+        self.assertEqual(a.js(self.AT), [35, 96])
+        a.key("Enter")
+
+
 class Remembered(unittest.TestCase):
     """The look belongs to the person, not to the profile."""
 
@@ -115,6 +238,25 @@ class Remembered(unittest.TestCase):
             self.assertEqual(b.text(".driver-name"), "New driver")
             self.assertEqual(b.js(f"document.querySelector(`{b.field('Primary')}`).value"), "#00AAFF")
             self.assertTrue(b.js("document.querySelector('canvas.solid').checkVisibility()"))
+
+    def test_credits_and_licenses(self):
+        with App(size=(1366, 688)) as a:
+            self.assertEqual(a.text(".foot > span"), "Created by Ekouh & Lily Yoshimi")
+            self.assertRegex(a.text(".running"), r"^v\d+\.\d+\.\d+$")
+            a.click("text=Credits")
+            shown = a.text(".credits")
+            for name in ("Ekouh & Lily Yoshimi", "Lorc", "Delapouite", "CC BY 3.0", "Panayiotis Lipiridis", "Sronstudio", "Garage 61", "OpenXBL", "registered trademarks of Valve"):
+                self.assertIn(name, shown)
+            a.click("text=Licenses")
+            a.until("document.querySelector('.licences').textContent.includes('Unicode-3.0')")
+            # what this very program is built from is in the list
+            for part in ("wry", "tao", "windows", "serde_json", "roxmltree", "flag-icons", "WebView2 loader"):
+                self.assertIn(part, a.js("document.querySelector('.licences').textContent"))
+            a.click("text=Back to Credits")
+            self.assertTrue(a.js("document.querySelector('.credits').checkVisibility()"))
+            a.key("Escape")
+            a.until("!document.querySelector('.credits')")
+            self.assertEqual(a.errors, [])
 
     def test_an_opened_profile_does_not_change_it(self):
         with App(write(), size=(1920, 1000)) as a:

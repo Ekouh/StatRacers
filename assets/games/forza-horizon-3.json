@@ -1,0 +1,23 @@
+{
+  "name": "Forza Horizon 3",
+  "series": "Forza Horizon",
+  "year": 2016,
+  "class": "Open world",
+  "platforms": ["PC", "Xbox"],
+  "xbox": [1289871275],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "driving-time",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

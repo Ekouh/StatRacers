@@ -1,10 +1,14 @@
 // The Driver panel: every detail of the person on the card, in the order of the card.
 import { levelInk } from "../core/colour.js";
+import { band, byGames, TOP } from "../core/nine.js";
 import { briefOf, cardTitle, clearSeason, fields, setCell, traitKey, whyRefused } from "../core/rules.js";
-import { button, held, NumberBox, Slider, TextField } from "./controls.js";
+import { button, held, NumberBox, Slider, TextField, Twice } from "./controls.js";
 import { el, icon, write } from "./dom.js";
-import { symbol } from "./pages.js";
+import { redraw } from "./games/parts.js";
+import { gamesSection } from "./games/section.js";
+import { symbol } from "./page.js";
 import { Panel, Section } from "./panels.js";
+import { about, locked, Sign } from "./sign.js";
 
 const PICTURES = { portrait: "Portrait", logo: "Team logo" };
 
@@ -16,7 +20,7 @@ export class Driver {
 
   constructor(store, art, actions) {
     Object.assign(this, { store, art, actions, rules: fields(store.catalog.limits) });
-    this.sections = { details: this.#details(), statistics: this.#statistics(), traits: this.#traits(), biography: this.#words("biography", "Biography", 7), quote: this.#words("quote", "Quote", 3), career: this.#career() };
+    this.sections = { details: this.#details(), games: gamesSection(store, actions, this.#refresh), statistics: this.#statistics(), traits: this.#traits(), biography: this.#words("biography", "Biography", 7), quote: this.#words("quote", "Quote", 3), career: this.#career() };
     this.panel = new Panel("Driver", Object.values(this.sections));
     this.root = this.panel.root;
     store.watch((_, why) => this.update(why));
@@ -43,6 +47,7 @@ export class Driver {
       changed: (v) => store.change(`edit ${label.toLowerCase()}`, (p) => { p[id] = v; }, id),
       done: () => store.settle(), refused: (why, rule) => actions.say({ text: whyRefused(why, rule), bad: true, brief: true }), undo: this.#undo,
       focus: () => actions.link(id), blur: () => actions.link(null),
+      clear: options?.clear && (() => { store.change(`clear ${label.toLowerCase()}`, (p) => { p[id] = ""; }); actions.say({ text: `Cleared ${label}.`, undo: true }); }),
     }, options);
     this.#refresh.push((p) => f.set(p[id]));
     this.#target(id, section, f.root, f.box);
@@ -102,18 +107,47 @@ export class Driver {
   }
 
   #statistics() {
-    const { store, actions } = this, settle = () => store.settle(), wrong = () => actions.say({ text: "Use a number from 0 to 20.", bad: true, brief: true });
+    const { store, actions } = this, settle = () => store.settle(), wrong = () => actions.say({ text: "Use a number from 0 to 100.", bad: true, brief: true });
     const rows = store.catalog.stats.map((stat, i) => {
-      const set = (v) => store.change(`change ${stat.name}`, (p) => { p.level[i] = Math.min(20, Math.max(0, v)); }, `level-${i}`), by = (n) => () => set(store.profile.level[i] + n);
-      const slider = new Slider(stat.name, 0, 20, set, settle, { said: (v) => `${v} of 20` }), number = new NumberBox(`${stat.name}, as a number`, 0, 20, set, { undo: this.#undo, wrong });
+      const put = (v) => store.change(`change ${stat.name}`, (p) => { p.level[i] = v; }, `level-${i}`), set = (v) => put(Math.min(TOP, Math.max(0, v))), by = (way) => (n) => set((store.profile.level[i] ?? 0) + way * n);
+      const slider = new Slider(stat.name, 0, TOP, set, settle, { said: (v) => (v === null ? "No rating" : `${v} of ${TOP}, ${band(store, v)}`) }), number = new NumberBox(`${stat.name}, as a number`, 0, TOP, set, { undo: this.#undo, wrong, clear: () => put(null) });
       number.box.addEventListener("blur", settle);
       const less = held(button("", { kind: "icon small", icon: "minus", name: `${stat.name} down` }), by(-1), settle), more = held(button("", { kind: "icon small", icon: "plus", name: `${stat.name} up` }), by(1), settle);
-      this.#refresh.push((p) => { const v = p.level[i]; slider.set(v); number.set(v); slider.box.style.setProperty("--ink", levelInk(v / 20)); less.disabled = v === 0; more.disabled = v === 20; });
-      return el("div.stat", {}, symbol(stat.icon), el("span", {}, stat.name), slider.root, less, number.root, more);
+      const word = el("small"), sign = new Sign(store, actions, i, { clears: true });
+      const line = el("div.stat", { onclick: () => { if (byGames(store, i)) locked(store, actions, i); } }, symbol(stat.icon), el("span.name", {}, el("span", {}, stat.name), word), slider.root, less, number.root, more, el("span.signs-of", { onclick: (e) => e.stopPropagation() }, sign.turn, sign.clear));
+      this.#refresh.push((p) => {
+        const v = p.level[i], on = byGames(store, i);
+        slider.set(v); number.set(v);
+        slider.box.style.setProperty("--ink", levelInk((v ?? 0) / TOP));
+        slider.box.disabled = number.box.disabled = on; less.disabled = on || !v; more.disabled = on || v === TOP;
+        write(word, v === null ? "" : band(store, v));
+        line.classList.toggle("follows", on);
+        line.title = about(store, i);
+        sign.update();
+      });
+      return line;
     });
     const bars = el("span.bars", { "aria-hidden": "true" }, store.catalog.stats.map(() => el("i")));
-    this.#refresh.push((p) => [...bars.children].forEach((b, i) => { b.style.setProperty("--v", p.level[i] / 20); b.style.setProperty("--ink", levelInk(p.level[i] / 20)); }));
-    const body = el("div.stats", {}, rows);
+    this.#refresh.push((p) => [...bars.children].forEach((b, i) => { b.style.setProperty("--v", (p.level[i] ?? 0) / TOP); b.style.setProperty("--ink", levelInk((p.level[i] ?? 0) / TOP)); }));
+    // while a card shows game statistics in this place, the levels are kept but not seen there
+    const instead = el("p.help"), notice = el("div.instead", { hidden: true }, instead, button("Change", { kind: "small-text", onclick: actions.onCards }));
+    this.#refresh.push(() => {
+      const on = [store.onCard(false) && "Info Card", store.onCard(true) && "Trading Card"].filter(Boolean);
+      notice.hidden = !on.length;
+      write(instead, `The ${on.join(" and the ")} show${on.length > 1 ? "" : "s"} game statistics in this place.`);
+    });
+    // who sets the nine: the games where they say something, or the person
+    const who = el("p.help"), turn = button("", { kind: "small-text", onclick: () => store.follow(store.racer.nine?.mode !== "games") }), games = el("div.instead", { hidden: true }, who, el("div.buttons", {}, button("How?", { kind: "small-text", title: "Shows how each value came about", onclick: actions.portfolio }), turn));
+    this.#refresh.push(() => {
+      const known = (store.totals?.ratings ?? []).filter((r) => r.value !== null).length, on = store.racer.nine?.mode === "games", mine = store.catalog.stats.filter((_, i) => byGames(store, i)).length;
+      games.hidden = !known;
+      write(who, on && mine ? `Your games set ${mine} of 9.` : `Games can set ${known} of 9.`);
+      write(turn.lastChild, on ? "Use my numbers" : "Follow my games");
+      turn.title = on ? "Brings back the nine numbers you set yourself" : "Your games set what they say something about";
+    });
+    const start = el("p.help", {}, "Ratings come from your games, or set them yourself.");
+    this.#refresh.push((p) => { start.hidden = !games.hidden || p.level.some((v) => v !== null); });
+    const body = el("div.stats", {}, notice, games, start, rows);
     this.#target("statistics", "statistics", body, rows[0].querySelector("input"));
     return new Section("Statistics", { open: true, value: bars, body });
   }
@@ -127,17 +161,21 @@ export class Driver {
       shown = now;
       const t = (name) => known.get(traitKey(name));
       small.replaceChildren(...(p.traits.length ? p.traits.map((x) => symbol(t(x)?.icon)) : [el("span.nothing", {}, NONE)]));
-      const rows = p.traits.map((x, i) => el("div.chosen-trait", {}, el("button.row.trait", { type: "button", title: t(x)?.effect, onclick: () => actions.pickTraits(i) }, symbol(t(x)?.icon), el("span.words", {}, el("b", {}, cardTitle(x, true)), el("span", {}, briefOf(x, t(x))))),
-        button("", { kind: "icon small", icon: "close", name: `Remove ${cardTitle(x, true)}`, onclick: () => actions.removeTrait(i) })));
-      if (p.traits.length < max) rows.push(button("Add a trait", { kind: "add", icon: "plus", onclick: () => actions.pickTraits(p.traits.length) }), el("p.help", {}, `${p.traits.length} of ${max} chosen`));
-      list.replaceChildren(...rows);
+      const rows = p.traits.map((x, i) => el("div.chosen-trait", {}, el("button.row.trait", { type: "button", title: t(x)?.text, onclick: () => actions.pickTraits(i) }, symbol(t(x)?.icon), el("span.words", {}, el("b", {}, cardTitle(x, true)), el("span", {}, briefOf(x, t(x))))),
+        new Twice(`Remove ${cardTitle(x, true)}`, () => actions.removeTrait(i)).root));
+      const n = p.traits.length;
+      if (n < max) rows.push(button("Add a trait", { kind: "add", icon: "plus", onclick: () => actions.pickTraits(n) }));
+      // one trait has its own bin; for several there is one click less for each of them
+      const all = n > 1 && new Twice(`Remove all ${n} traits`, () => { store.change("remove all traits", (q) => { q.traits = []; }); actions.say({ text: `Removed ${n} traits.`, undo: true }); }, { kind: "small-text", label: "Remove all", again: "Click again to remove" }).root;
+      rows.push(el("div.traits-foot", {}, all, el("p.help", {}, `${n} of ${max} chosen`)));
+      redraw(list, () => list.replaceChildren(...rows));
     });
     this.#target("traits", "traits", list);
     return new Section("Traits", { open: true, value: small, body: list });
   }
 
   #words(id, title, lines) {
-    return new Section(title, { value: this.#value((p) => p[id].replace(/\s+/g, " ") || EMPTY), body: el("div", {}, this.#field(id, title, id, { lines, kind: "bare" }), id === "biography" && el("p.help", {}, "Enter finishes. Shift + Enter starts a new line.")) });
+    return new Section(title, { value: this.#value((p) => p[id].replace(/\s+/g, " ") || EMPTY), body: el("div", {}, this.#field(id, title, id, { lines, kind: "bare", clear: true }), id === "biography" && el("p.help", {}, "Enter finishes. Shift + Enter starts a new line.")) });
   }
 
   #career() {
@@ -149,11 +187,12 @@ export class Driver {
           changed: (v) => store.change("edit career history", (p) => setCell(p.career, y, x, v), `career-${y}-${x}`),
           done: () => store.settle(), refused: (why, rule) => actions.say({ text: whyRefused(why, rule), bad: true, brief: true }), undo: this.#undo,
           focus: () => actions.link(`career-${y}`), blur: () => actions.link(null),
+          clear: () => store.change(`clear ${name.toLowerCase()}`, (p) => setCell(p.career, y, x, "")), clears: `${x ? name.toLowerCase() : "year"} of season ${y + 1}`,
         });
         this.#refresh.push((p) => f.set(p.career[y]?.[x] ?? ""));
         return f.root;
       });
-      const clear = button("Clear", { kind: "quiet", name: `Clear season ${y + 1}`, onclick: () => store.change("clear season", (p) => clearSeason(p.career, y)) });
+      const clear = new Twice(`Clear season ${y + 1}`, () => { store.change("clear season", (p) => clearSeason(p.career, y)); actions.say({ text: `Cleared season ${y + 1}.`, undo: true }); boxes[0].querySelector("input").focus({ preventScroll: true }); }).root;
       this.#refresh.push((p) => { clear.disabled = !p.career[y]?.some(Boolean); });
       const e = el("fieldset.season", {}, el("legend", {}, `Season ${y + 1}`), clear, boxes);
       if (!y) this.#target("career", "career", e, boxes[0].querySelector("input"));
@@ -161,6 +200,8 @@ export class Driver {
     });
     const more = el("p.help", { hidden: true });
     this.#refresh.push((p) => { const n = p.career.length - careerRows; more.hidden = n <= 0; write(more, `${n} more in this profile. The card shows the first ${careerRows}; the rest is kept.`); });
-    return new Section("Career history", { value: this.#value((p) => { const n = count(p); return n ? `${n} season${n > 1 ? "s" : ""}` : NONE; }), body: el("div.career", {}, rows, more) });
+    const all = new Twice("Clear Career History", () => { store.change("clear career history", (p) => { p.career = []; }); actions.say({ text: "Cleared Career History.", undo: true }); rows[0].querySelector("input").focus({ preventScroll: true }); }, { kind: "small-text", pic: "close", label: "Clear Career History", again: "Click again to clear" }).root;
+    this.#refresh.push((p) => { all.hidden = !count(p); });
+    return new Section("Career history", { value: this.#value((p) => { const n = count(p); return n ? `${n} season${n > 1 ? "s" : ""}` : NONE; }), body: el("div.career", {}, rows, more, all) });
   }
 }

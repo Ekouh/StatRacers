@@ -1,0 +1,35 @@
+{
+  "name": "Forza Motorsport (2023)",
+  "short": "Forza Motorsport",
+  "series": "Forza Motorsport",
+  "year": 2023,
+  "class": "Motorsport",
+  "platforms": ["PC", "Xbox"],
+  "steam": 2440510,
+  "xbox": [1842668909],
+  "statistics": [
+    {"id": "driver-rating", "name": "Driver Rating", "kind": "number", "checked": true},
+    {"id": "safety-rating", "name": "Safety Rating", "kind": "grade", "words": ["F", "E", "D", "C", "B", "A", "S"], "checked": true},
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track",
+    "vehicles",
+    "money"
+  ],
+  "limits": [
+    "Players reported in October 2023 that the game shows no list of race wins. Whether that changed later was not checked."
+  ],
+  "sources": [
+    "https://forza.net/news/forza-motorsport-multiplayer",
+    "https://steamcommunity.com/app/2440510/discussions/0/3881597531962759908"
+  ]
+}

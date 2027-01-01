@@ -1,0 +1,20 @@
+{
+  "name": "Gran Turismo 2",
+  "series": "Gran Turismo",
+  "year": 1999,
+  "class": "Simulation",
+  "platforms": ["PlayStation"],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "titles",
+    "vehicles",
+    "money",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

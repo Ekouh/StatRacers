@@ -1,12 +1,12 @@
 [workspace]
 members = ["updater"]
 
-# The version of the program and of its updater. The program shows it in its bottom right corner.
+# The version of the program and of its updater. The program shows it in its bottom left corner.
 [workspace.package]
-version = "2.0.1"
+version = "2.3.2"
 edition = "2021"
 rust-version = "1.101"
-authors = ["Lily Yoshimi & Ekouh"]
+authors = ["Ekouh & Lily Yoshimi"]
 
 [package]
 name = "statracers"
@@ -31,17 +31,39 @@ serde_json = "1"
 tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
 wry = { version = "0.58", default-features = false, features = ["os-webview"] }
 rfd = { version = "0.18", default-features = false }
+# reads the result files of rFactor and its relatives
+roxmltree = "0.21"
 
 [target.'cfg(windows)'.dependencies]
-# the same version wry uses; only to notice when the page has crashed
+# the same version wry uses; to notice when the page has crashed, and for services Windows 10 cannot reach by itself
 webview2-com = "0.39"
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
+    "Win32_Security_Credentials",
+    "Win32_System_Com",
     "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Time",
     "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
+] }
+# the same version wry uses; Windows' own text recognition and web requests
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Web_Http",
+    "Web_Http_Filters",
+    "Web_Http_Headers",
 ] }
 
 [build-dependencies]

@@ -84,8 +84,8 @@ export class Stage {
     if (this.solid) return this.#paintSolid();
     const { canvas, art, store: { profile } } = this, c = canvas.getContext("2d", { alpha: false }), [w, h] = this.trading ? [TRADING_W, TRADING_H] : [INFO_W, INFO_H], k = canvas.width / w;
     c.setTransform(k, 0, 0, canvas.height / h, 0, 0);
-    if (this.trading) drawTrading(c, profile, art, { back: this.back, scale: k, screen: true });
-    else drawInfo(c, profile, art, { screen: this.scales.info >= STEPS, hide: this.overlay.hidden });
+    if (this.trading) drawTrading(c, profile, art, { back: this.back, scale: k, screen: true, games: this.store.onCard(true) });
+    else drawInfo(c, profile, art, { screen: this.scales.info >= STEPS, hide: this.overlay.hidden, games: this.store.onCard(false) });
     this.card.dataset.painted = "";
   }
 
@@ -97,7 +97,7 @@ export class Stage {
       Object.assign(sheet, { width: Math.round(750 * k), height: Math.round(1050 * k) });
       const c = sheet.getContext("2d", { alpha: false });
       c.scale(sheet.width / 750, sheet.height / 1050);
-      drawTrading(c, this.store.profile, this.art, { back: !!now, scale: k, screen: true });
+      drawTrading(c, this.store.profile, this.art, { back: !!now, scale: k, screen: true, games: this.store.onCard(true) });
       this.scene.print(now, sheet);
     }
     this.scene.draw(this.yaw, this.pitch, h, [this.canvas3d.width - 16 * dots, this.canvas3d.height - 16 * dots]);

@@ -50,6 +50,8 @@ export class Panel {
     if (!room) return;
     const [newest, ...rest] = this.sections.filter((s) => s.wished).sort((a, b) => b.since - a.since), old = rest.reverse();
     if (newest) newest.open = true;
+    // decided afresh every time, or an older section would keep the place of a newer one that has become smaller
+    for (const s of old) s.open = true;
     for (const s of old) { if (this.#height() <= room) break; s.open = false; }
     for (const s of old.reverse()) if (s.wished && !s.open) { s.open = true; if (this.#height() > room) s.open = false; }
     this.apply();

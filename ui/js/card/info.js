@@ -39,14 +39,18 @@ function portraitPlace(p, picture) {
   return [252.5 + p.pan[0] - w / 2, 480 + p.pan[1] - h / 2, w, h];
 }
 
+/** Middle and height of each line of game statistics; fewer lines stand further apart. */
+export const gameLine = (i, n) => { const step = Math.min(54, (9 * 36.5) / n); return [525 + (step - 36.5) / 2 + i * step, step]; };
+
 /**
  * @param c      2D context, scaled so that one unit is one card unit
  * @param p      the profile
  * @param art    pictures from `Gallery`
  * @param screen true in the program (room for the + and - buttons), false in an exported picture
  * @param hide   names of texts that are being typed right now and are shown by their text box instead
+ * @param games  game statistics in place of the driver statistics: { title, one, lines: [{ name, game, value }] }
  */
-export function drawInfo(c, p, art, { screen = false, hide = new Set() } = {}) {
+export function drawInfo(c, p, art, { screen = false, hide = new Set(), games = null } = {}) {
   const q = new Pen(c, p.italic, GAP);
   const main = colour(p.primary), dark = colour(p.secondary), aura = colour(p.glowColour || p.primary), g = p.glow / 50;
   // titles on very light colours are dark, so they can be read
@@ -77,9 +81,9 @@ export function drawInfo(c, p, art, { screen = false, hide = new Set() } = {}) {
   };
   const panel = (x, y, w, h, title) => {
     cut(x, y, w, h, 18, INK);
-    const tab = q.width(title, 27) + 48;
+    const size = q.fit(title, 27, w - 130), tab = q.width(title, size) + 48;
     poly([[x, y], [x + tab + 36, y], [x + tab, y + 43], [x, y + 43]], main);
-    bold(x + 26, y + 22, LEFT, title, 27, onMain);
+    bold(x + 26, y + 22, LEFT, title, size, onMain);
   };
 
   // ---- ground
@@ -88,7 +92,7 @@ export function drawInfo(c, p, art, { screen = false, hide = new Set() } = {}) {
   q.rect(0, 0, W, H, dark);
   const ground = art.background(p);
   if (ground) c.drawImage(ground, ...cover(ground, W, H), 0, 0, W, H);
-  cardLight(q, W, H, aura, g, art.isOpen(p), true);
+  cardLight(q, W, H, aura, g, [p.glowX, p.glowY], art.isOpen(p), true);
   q.line(0, 0, W, 0, white(120), 3); q.line(0, 0, 0, H, white(70), 3);
   q.line(0, H, W, H, black(190), 4); q.line(W, 0, W, H, black(150), 4);
 
@@ -174,14 +178,26 @@ export function drawInfo(c, p, art, { screen = false, hide = new Set() } = {}) {
   halo(1065, 326, CENTRE, morale, size); text(1065, 326, CENTRE, morale, size, WHITE);
 
   // ---- statistics
-  panel(505, 460, 697, 386, "DRIVER STATISTICS");
-  art.catalog.stats.forEach((stat, i) => {
+  panel(505, 460, 697, 386, games?.title ?? "DRIVER STATISTICS");
+  if (games) {
+    // few lines stand further apart, so the panel stays filled
+    games.lines.forEach((l, i) => {
+      const [y, step] = gameLine(i, games.lines.length), high = Math.min(26, step * 0.6);
+      if (i) q.groove(522, y - step / 2, 662);
+      const v = q.fit(l.value, high, games.one ? 320 : 250), wide = q.width(l.value, v);
+      text(1184, y, RIGHT, l.value, v, WHITE);
+      if (games.one) return text(538, y, LEFT, l.name, q.fit(l.name, high, 646 - wide - 24), WHITE);
+      const g = q.fit(l.game, high * 0.72, 170), room = 646 - wide - 24;
+      text(1184 - wide - 18, y, RIGHT, l.game, g, LIGHT);
+      text(538, y, LEFT, l.name, q.fit(l.name, high, room - q.width(l.game, g) - 14), WHITE);
+    });
+  } else art.catalog.stats.forEach((stat, i) => {
     const y = 525 + i * 36.5;
     if (i) q.groove(522, y - 18.5, 662);
     q.badge(art.icon(stat.icon), 538, y, 16.5, main, true);
     text(562, y, LEFT, stat.name, q.fit(stat.name, 22, 270), WHITE);
-    text(958, y, RIGHT, `${p.level[i]} / 20`, 22, WHITE);
-    q.bar(BAR.x, y - 10, BAR.w[+screen], 20, p.level[i] / 20);
+    text(958, y, RIGHT, p.level[i] == null ? "–" : `${p.level[i]} / 100`, 22, WHITE);
+    q.bar(BAR.x, y - 10, BAR.w[+screen], 20, (p.level[i] ?? 0) / 100);
   });
 
   // ---- traits

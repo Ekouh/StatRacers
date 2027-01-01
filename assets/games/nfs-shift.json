@@ -1,0 +1,26 @@
+{
+  "name": "Need for Speed Shift",
+  "short": "NFS Shift",
+  "series": "Need for Speed",
+  "year": 2009,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 24870,
+  "statistics": [
+    {"id": "stars", "name": "Stars", "kind": "count"},
+    "races",
+    "wins",
+    "podiums",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "best-drift",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

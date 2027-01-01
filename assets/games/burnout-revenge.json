@@ -1,0 +1,19 @@
+{
+  "name": "Burnout Revenge",
+  "series": "Burnout",
+  "year": 2005,
+  "class": "Street and arcade",
+  "platforms": ["PlayStation", "Xbox"],
+  "xbox": [1073197878],
+  "statistics": [
+    {"id": "takedowns", "name": "Takedowns", "kind": "count", "say": ["total takedowns"]},
+    "races",
+    "wins",
+    "vehicles",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["Xbox"]}
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

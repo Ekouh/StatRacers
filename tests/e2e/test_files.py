@@ -72,6 +72,23 @@ class Saving(unittest.TestCase):
             self.assertEqual(read_profile(f)["Driver Name"], "Lily Yoshimi")
             self.assertEqual([p.name for p in f.parent.iterdir()], [f.name])
 
+    def test_an_older_card_keeps_its_numbers_and_says_what_came_along(self):
+        old = write(FULL.replace("Drifting=6", "Fitness=14"), "Old.txt")
+        before = read_profile(old)
+        with App() as a:
+            a.key("o", ctrl=True); a.answer(old)
+            a.message("Opened Old.txt. It has the statistics from before 2.2.5.")
+            self.assertEqual(a.text(".state"), "Saved")
+            a.key("s", ctrl=True, shift=True); a.answer(old.with_name("New.txt")); a.message("Saved New.txt")
+            now = read_profile(old.with_name("New.txt"))
+            # five times as much where the statistic is still the same, nothing where it is new, and the old lines as they were
+            for name in ("Consistency", "Overtaking", "Adaptability"):
+                self.assertEqual((now[name], now[name + " Rating"]), (before[name], str(int(before[name]) * 5)))
+            self.assertEqual((now["Fitness"], now["Pace Rating"]), ("14", ""))
+            a.key("o", ctrl=True); a.answer(old.with_name("New.txt")); a.message("Opened New.txt.")
+            self.assertNotIn("before 2.2.5", a.text(".message"))
+            self.assertEqual(a.errors, [])
+
     def test_open_with_the_file_window(self):
         f = write()
         with App(size=SIZE) as a:

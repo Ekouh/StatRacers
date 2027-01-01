@@ -1,0 +1,25 @@
+{
+  "name": "F1 25",
+  "series": "F1",
+  "year": 2025,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox"],
+  "steam": 3059520,
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "The game sends live data while driving but leaves no result file on the PC."
+  ]
+}

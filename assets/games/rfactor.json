@@ -1,0 +1,29 @@
+{
+  "name": "rFactor",
+  "series": "rFactor",
+  "year": 2005,
+  "class": "Simulation",
+  "platforms": ["PC"],
+  "steam": 339790,
+  "statistics": [
+    "races",
+    "wins",
+    "podiums",
+    "poles",
+    "fastest-laps",
+    "laps",
+    "clean-laps",
+    "distance",
+    "driving-time",
+    "titles",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "files": ["rfactor-xml"],
+  "limits": [
+    "The game deletes old result files. How many it keeps is set in the player file."
+  ],
+  "sources": [
+    "https://github.com/mauserrifle/simresults"
+  ]
+}

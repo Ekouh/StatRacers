@@ -1,0 +1,21 @@
+{
+  "name": "Gran Turismo 3 A-spec",
+  "short": "Gran Turismo 3",
+  "series": "Gran Turismo",
+  "year": 2001,
+  "class": "Simulation",
+  "platforms": ["PlayStation"],
+  "statistics": [
+    "races",
+    "wins",
+    "distance",
+    "titles",
+    "vehicles",
+    "money",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

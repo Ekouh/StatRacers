@@ -3,11 +3,12 @@ import { hex, parse } from "../core/colour.js";
 import { glowAgain } from "../core/rules.js";
 import { button, NumberBox, Slider, Switch, TextField } from "./controls.js";
 import { el, icon, shake, write } from "./dom.js";
+import { putGlow } from "./glowmode.js";
 import { ColourPicker } from "./picker.js";
 import { Panel, Section } from "./panels.js";
 
 const COLOURS = [["primary", "Primary"], ["secondary", "Secondary"], ["glowColour", "Glow"]];
-const LOOK = ["primary", "secondary", "glowColour", "glow", "background", "italic"];
+const LOOK = ["primary", "secondary", "glowColour", "glow", "glowX", "glowY", "background", "italic"];
 /** Colour of the glow: its own, or the primary colour. */
 const shownColour = (p, id) => (id === "glowColour" ? p.glowColour || p.primary : p[id]);
 
@@ -73,8 +74,25 @@ export class Design {
     const slider = new Slider("Glow strength", 0, 100, set, this.#settle, { said: (v) => `${v} percent` }), number = new NumberBox("Glow strength, as a number", 0, 100, set, { suffix: "%", undo: this.#undo, wrong: () => actions.say({ text: "Use a number from 0 to 100.", bad: true, brief: true }) });
     number.box.addEventListener("blur", this.#settle);
     const line = el("div.line", {}, el("span", {}, "Strength"), slider.root, number.root);
+    // the light can be dragged on the card; meanwhile two sliders show the same place
+    const { defaults } = store, moved = (p) => p.glowX !== defaults.glowX || p.glowY !== defaults.glowY;
+    const move = button("", { kind: "small-text", icon: "move", onclick: () => { if (!this.moving) this.panel.touch(section); actions.moveGlow(!this.moving); } });
+    const word = el("span"), back = button("Reset position", { name: "Reset position of the glow", kind: "small-text", icon: "reset", title: "Back to where the glow stands on a new card", onclick: () => { store.change("reset glow position", (p) => { p.glowX = defaults.glowX; p.glowY = defaults.glowY; }); } });
+    move.append(word);
+    const place = (label, k, put) => {
+      const change = (v) => put(store.profile, v / 100), s = new Slider(`Glow, ${label.toLowerCase()}`, 0, 100, change, this.#settle, { said: (v) => `${v} percent` }), n = new NumberBox(`Glow, ${label.toLowerCase()}, as a number`, 0, 100, change, { suffix: "%", undo: this.#undo });
+      n.box.addEventListener("blur", this.#settle);
+      this.#refresh.push((p) => { const v = Math.round(p[k] * 100); s.set(v); n.set(v); });
+      return el("div.line", { hidden: true }, el("span", {}, label), s.root, n.root);
+    };
+    const places = [place("Left / right", "glowX", (p, v) => putGlow(store, v, p.glowY)), place("Up / down", "glowY", (p, v) => putGlow(store, p.glowX, v))];
+    /** Called when moving begins and ends. */
+    this.follow = (on) => { this.moving = on; write(word, on ? "Done" : "Move glow"); move.setAttribute("aria-pressed", on); move.classList.toggle("on", on); for (const e of places) e.hidden = !on; };
+    this.follow(false);
+    this.#refresh.push((p) => { move.disabled = !p.glow; move.title = p.glow ? "Drag the light to any place on the card" : "Switch the glow on first"; back.disabled = !moved(p); });
     this.#refresh.push((p) => { on.set(p.glow > 0); slider.set(p.glow); number.set(p.glow); write(value, p.glow ? `${p.glow}%` : "Off"); if (p.glow) this.#lastGlow = p.glow; });
-    return new Section("Glow", { open: true, value, body: el("div", {}, on.root, line) });
+    const section = new Section("Glow", { open: true, value, body: el("div", {}, on.root, line, el("div.line.glow-place", {}, el("span", {}, "Position"), el("div.buttons", {}, move, back)), places) });
+    return section;
   }
 
   #background() {

@@ -1,0 +1,18 @@
+{
+  "name": "Burnout 3: Takedown",
+  "short": "Burnout 3",
+  "series": "Burnout",
+  "year": 2004,
+  "class": "Street and arcade",
+  "platforms": ["PlayStation", "Xbox"],
+  "statistics": [
+    {"id": "takedowns", "name": "Takedowns", "kind": "count", "say": ["total takedowns"]},
+    "races",
+    "wins",
+    "vehicles",
+    "favourite-car"
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}

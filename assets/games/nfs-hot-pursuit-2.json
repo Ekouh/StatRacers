@@ -1,0 +1,18 @@
+{
+  "name": "Need for Speed Hot Pursuit 2",
+  "short": "NFS HP2",
+  "series": "Need for Speed",
+  "year": 2002,
+  "class": "Street and arcade",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "statistics": [
+    "races",
+    "wins",
+    "top-speed",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ]
+}

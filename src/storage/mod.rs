@@ -1,6 +1,12 @@
 //! Reading and writing files so that nothing is ever half written or silently lost.
+pub mod clock;
+pub mod folders;
+pub mod mark;
+pub mod pc;
 pub mod place;
-use std::{fs, hash::Hasher, io::{self, Write}, path::{Component, Path, PathBuf}};
+pub mod profiles;
+pub mod program;
+use std::{fs, hash::Hasher, io::{self, Write}, path::{Component, Path, PathBuf}, sync::atomic::{AtomicU32, Ordering}};
 
 /// `%APPDATA%\<app>\<name>`. Settings live away from the program, so updates never touch them.
 fn settings(app: &str, name: &str) -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join(app).join(name)) }
@@ -19,8 +25,10 @@ pub fn cache_dir() -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("LOC
 
 /// Writes beside the target, checks it, then swaps it in: a failed save never damages an older file.
 pub fn write_safely(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    // a name of its own for each writing, so that two at the same moment do not take each other's file
+    static NUMBER: AtomicU32 = AtomicU32::new(0);
     let mut part = path.as_os_str().to_owned();
-    part.push(format!(".{}.part", std::process::id()));
+    part.push(format!(".{}-{}.part", std::process::id(), NUMBER.fetch_add(1, Ordering::Relaxed)));
     let part = PathBuf::from(part);
     let run = || -> io::Result<bool> {
         let mut f = fs::File::create(&part)?;
@@ -43,14 +51,26 @@ pub fn write_settings(name: &str, text: &str) -> bool {
 }
 
 /// Text in any form Notepad saves it: UTF-8, "Unicode" (UTF-16) or the older ANSI.
-pub fn read_text(path: &Path) -> Result<String, String> {
-    let b = fs::read(path).map_err(|e| plain(&e))?;
+pub fn read_text(path: &Path) -> Result<String, String> { Ok(text_of(fs::read(path).map_err(|e| plain(&e))?)) }
+
+fn text_of(b: Vec<u8>) -> String {
     let wide = |f: fn([u8; 2]) -> u16| String::from_utf16_lossy(&b[2..].as_chunks::<2>().0.iter().map(|c| f(*c)).collect::<Vec<_>>());
-    Ok(match &b[..] {
+    match &b[..] {
         [0xFF, 0xFE, ..] => wide(u16::from_le_bytes),
         [0xFE, 0xFF, ..] => wide(u16::from_be_bytes),
         _ => String::from_utf8(b).unwrap_or_else(|e| e.into_bytes().iter().map(|&c| c as char).collect()),
-    })
+    }
+}
+
+/// A file that need not be there: its contents, nothing when there is no such file, or why it cannot be read.
+pub fn read_if_there(path: &Path) -> Result<Option<Vec<u8>>, String> {
+    match fs::read(path) { Ok(b) => Ok(Some(b)), Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None), Err(e) => Err(plain(&e)) }
+}
+
+/// The text of a file StatRacers wrote itself. Damaged letters are an error here, not something to guess.
+pub fn own_text(b: Vec<u8>) -> Result<String, String> {
+    if b.starts_with(&[0xFF, 0xFE]) || b.starts_with(&[0xFE, 0xFF]) { return Ok(text_of(b)); }
+    String::from_utf8(b).map_err(|_| "it is damaged".into())
 }
 
 /// What went wrong, in words for someone who does not program.

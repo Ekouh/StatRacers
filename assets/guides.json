@@ -1,0 +1,157 @@
+{
+  "general": [
+    "Look for a page called Profile, Career, Statistics or Records. It is often in the main menu or the pause menu.",
+    "The menus of this game were not checked for StatRacers, so this is only a hint."
+  ],
+  "readable": [
+    "Take the whole screen, not a photo of the TV or monitor.",
+    "Set the language of the game to English. The names are looked up in English.",
+    "One page in each picture. Take several pictures when a page goes on below, and import them together."
+  ],
+  "platforms": {
+    "PC": {
+      "take": [
+        "Press Windows+PrtScn. Windows saves the whole screen in your Pictures folder, under Screenshots.",
+        "Or press Windows+Shift+S and choose the area. On Windows 11 the Snipping Tool saves it in the same folder; on Windows 10 you save it yourself.",
+        "In a game started through Steam, F12 takes a picture too. The Steam overlay must be switched on for it."
+      ],
+      "bring": ["Steam's pictures: open the game in your Steam library, choose Recordings and Screenshots, right-click a picture and choose Show on disk."],
+      "sources": [
+        "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+        "https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots",
+        "https://help.steampowered.com/en/faqs/view/3978-072C-18DF-FBF9",
+        "https://store.steampowered.com/news/app/1941540/view/496087542571991724"
+      ]
+    },
+    "PlayStation": {
+      "take": [
+        "PlayStation 5: press the Create button and choose Take Screenshot.",
+        "PlayStation 4: press and hold the SHARE button."
+      ],
+      "bring": [
+        "With a USB drive: on the PlayStation 5 open the Media Gallery, choose the picture, then More, Copy to USB Drive. On the PlayStation 4 open the Capture Gallery, press OPTIONS and choose Copy to USB Storage Device.",
+        "Or with the PlayStation App on your phone: on the PlayStation 5 a picture can be uploaded to the app and saved from there.",
+        "An older console has no such button. Typing the values always works."
+      ],
+      "sources": [
+        "https://www.playstation.com/en-us/support/games/capture-ps5-gameplay-screenshots/",
+        "https://www.playstation.com/en-us/support/games/ps5-media-gallery-view-screenshots/",
+        "https://www.playstation.com/en-us/support/games/ps5-game-captures-ps-app/",
+        "https://www.playstation.com/en-us/support/games/ps4-capture-gameplay-screenshots/"
+      ]
+    },
+    "Xbox": {
+      "take": ["Press the Share button on the controller once."],
+      "bring": [
+        "Press the Xbox button, then My games & apps, See all, Apps, Captures, Manage. Choose the pictures and Upload to OneDrive. On this PC they are on OneDrive.com, under Pictures, XBOX Screenshots.",
+        "Or choose Copy to external storage there and carry them on a USB drive.",
+        "An older console or controller has no such button. Typing the values always works."
+      ],
+      "sources": [
+        "https://support.xbox.com/en-US/help/hardware-network/accessories/controller-share-button",
+        "https://support.xbox.com/en-US/help/games-apps/my-games-apps/back-up-game-clips"
+      ]
+    },
+    "Nintendo": {
+      "take": ["Nintendo Switch: press the Capture Button, the square one on the left controller. The picture goes to the Album."],
+      "bring": [
+        "With a USB cable from the console itself, not from the dock: System Settings, Data Management, Manage Screenshots and Videos, then Copy to a Computer via USB Connection. On the Switch 2 it is called Copy to PC over USB.",
+        "An older console has no such button. Typing the values always works."
+      ],
+      "sources": [
+        "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22343",
+        "https://en-americas-support.nintendo.com/app/answers/detail/a_id/53664",
+        "https://en-americas-support.nintendo.com/app/answers/detail/a_id/68343"
+      ]
+    },
+    "Other": {
+      "take": ["Take a picture of the whole screen the way your device does it."],
+      "bring": ["Bring the picture to this PC, for example with a cable, a USB drive or your own cloud folder. Without a picture, typing the values always works."],
+      "sources": []
+    }
+  },
+  "games": {
+    "test-drive-unlimited-solar-crown": {
+      "where": [
+        "Open Profile & Stats.",
+        "The numbers are on the tabs Profile, General, Race and Driving. Take one picture of each tab."
+      ],
+      "sources": ["Screenshots of the game's own Profile & Stats pages, December 30, 2026"]
+    },
+    "iracing": {
+      "where": [
+        "In the iRacing window, click your helmet to open your profile. Safety Rating is shown there, and the Licenses tab has each license.",
+        "Seasons: Results & Stats in the left sidebar, then Season Stats & Standings."
+      ],
+      "sources": ["https://support.iracing.com/support/solutions/articles/31000156960", "https://www.iracing.com/?p=270314"]
+    },
+    "assetto-corsa-competizione": {
+      "where": ["On the title screen, choose the icon at the bottom left. It leads to your driver statistics with the ratings TR, CN, CC, PC, SA, RC and CP."],
+      "sources": ["https://steamcommunity.com/app/805550/discussions/0/2946998508805161055", "https://simracingsetup.com/assetto-corsa/assetto-corsa-competizione-rating-explained/"]
+    },
+    "assetto-corsa-evo": {
+      "where": [
+        "Your Safety Rating is not in the game but on its website for daily races, the Daily Racing Portal. The race history there shows it for each race.",
+        "Which numbers the game itself shows was not checked. Look for a page called Profile, Career or Statistics."
+      ],
+      "sources": ["https://steamcommunity.com/app/3058630/discussions/0/565911724530892852"]
+    },
+    "le-mans-ultimate": {
+      "where": [
+        "Open your profile from the home screen. It shows your driver rank, your safety rank and your career statistics.",
+        "Your event history is there too, with races, pole positions, wins and finishes."
+      ],
+      "sources": ["https://news.racecontrol.gg/general-tips/le-mans-ultimate-starter-guide/", "https://news.racecontrol.gg/competition/le-mans-ultimate-understand-the-online-competition-system"]
+    },
+    "raceroom": {
+      "where": [
+        "The multiplayer menu shows your rating and reputation.",
+        "The website of the game shows them too, with your number of races: Leaderboards, then Multiplayer Rankings."
+      ],
+      "sources": ["https://steamcommunity.com/app/211500/discussions/1/2953753908245980788/", "https://game.raceroomracing.com/multiplayer-rankings"]
+    },
+    "automobilista-2": {
+      "where": [
+        "Click your profile name in the upper right corner, or your name in a multiplayer lobby. Your rating is there: the letter stands for safety, the number for performance.",
+        "The page that describes this is from 2021. Your version may look different."
+      ],
+      "sources": ["https://forum.reizastudios.com/threads/multiplayer-ranking-system-ams2.22415/", "https://steamcommunity.com/app/1066890/discussions/0/5123418933934522866"]
+    },
+    "f1-25": {
+      "where": ["In Driver Career, open the Standings page. It has the standings and results of the season, your trophies and your driver statistics."],
+      "sources": ["https://clutchpoints.com/gaming/f1-25-driver-career-guide"]
+    },
+    "gran-turismo-7": {
+      "where": [
+        "Open the GT Menu with the Gran Turismo logo at the top left or the Options button, then My Page, Profile.",
+        "It shows Driver Rating, Sportsmanship Rating, Collector Level, distance and time driven. The part called Sport has races, victories, pole positions, fastest laps and clean races."
+      ],
+      "sources": ["https://www.gran-turismo.com/us/gt7/manual/myprofile/01", "https://www.gran-turismo.com/us/gt7/manual/option/01"]
+    },
+    "gran-turismo-sport": {
+      "where": [
+        "Press the OPTIONS button and choose My Profile.",
+        "The tab Stats has Driver Rating, Sportsmanship Rating, level and distance. The tab Achievements has races finished, wins, pole positions, fastest laps and clean races."
+      ],
+      "sources": ["https://www.gran-turismo.com/us/gtsport/manual/#!/mymenu/content01", "https://www.gran-turismo.com/us/gtsport/manual/#!/mymenu/content03"]
+    },
+    "gran-turismo-6": {
+      "where": ["In the main menu, open Stats. It shows the number of races and wins, total distance, driving time and top speed."],
+      "sources": ["https://www.gran-turismo.com/us/gt6/manual/myhome/userstatus.html"]
+    },
+    "the-crew-motorfest": {
+      "where": [
+        "Open the pause menu and choose Profile. Your driver and your vehicles are there.",
+        "Which numbers it shows was not checked. Look for a page called Statistics or Records as well."
+      ],
+      "sources": ["https://www.ubisoft.com/en-us/help/the-crew-motorfest/gameplay/article/customising-your-vehicle-in-the-crew-motorfest/000105253"]
+    },
+    "ea-sports-wrc": {
+      "where": [
+        "Racenet, the website that belongs to the game (racenet.com), shows your career progress, favorite cars and multiplayer results.",
+        "Where the game itself shows them was not checked. Look for a page called Profile, Career or Statistics."
+      ],
+      "sources": ["https://www.ea.com/en-au/games/ea-sports-wrc/wrc-24/news/racenet"]
+    }
+  }
+}

@@ -1,22 +1,33 @@
 // New, Open, Save, Export and closing: everything that touches files, and the questions that protect unsaved work.
-import { flat, plan, png, solid } from "../card/export.js";
+import { bothSides, flat, plan, png, solid } from "../card/export.js";
 import { ask } from "../core/bridge.js";
 import { question } from "./messages.js";
+import { typed } from "./typing.js";
 
 const fileName = (path) => path.split(/[\\/]/).pop();
+/** A card from before 2.2.5 has other statistics. What still means the same came along, and games that were in charge set theirs; the rest starts empty. */
+function carried(r) {
+  if (r.carried == null) return "";
+  const list = r.carried.map(([name, v]) => `${name} (${v})`).join(", ").replace(/, ([^,]*)$/, " and $1"), n = r.byGames;
+  const came = [list && `${list} came along`, n && `your games set ${n}${list ? " more" : " of 9"}`, r.carried.length + n < 9 && "the others start empty"].filter(Boolean).join(", ");
+  return ` It has the statistics from before 2.2.5. ${list || n ? came[0].toUpperCase() + came.slice(1) : "The nine new ones start empty"}. The old numbers stay in the file.`;
+}
 const folder = (path) => path.split(/[\\/]/).at(-2) ?? "";
 
 export class Files {
   #asking = false; #reading = false; #exporting = false;
 
-  constructor(store, art, stage, say, graphics) { Object.assign(this, { store, art, stage, say, graphics }); }
+  /** `page` is the one that is open over the Driver panel: { mayLeave, close }. */
+  constructor(store, art, stage, say, graphics, page) { Object.assign(this, { store, art, stage, say, graphics, page }); }
 
-  /** Saves to the open file; asks where when there is none, or when `as` is set. Resolves to true when it is on disk. */
+  /** Saves to the open file; asks where when there is none, or when `as` is set. Resolves to the answer when it is on disk, otherwise to false. */
   async save(as = false) {
     const { store } = this;
+    if (!(await typed())) return false;
     this.stage.overlay.close(); store.settle();
+    await store.counting;
     const slow = !as && store.file ? setTimeout(() => this.say({ text: `Saving ${fileName(store.file)}…` }), 700) : 0;
-    const send = (how) => ask("save", { profile: store.profile, view: store.view, ...how });
+    const send = (how) => ask("save", { ...store.shown, ...how });
     let r = await send({ ask: as }).finally(() => clearTimeout(slow));
     if (r.changed) {
       const answer = await question({ title: `${fileName(r.changed)} was changed by another program`, text: ["The file is no longer as it was when you opened or saved it here. Replacing it loses those other changes."], buttons: [{ label: "Save as…", value: { ask: true } }, { label: "Replace it", value: { replace: true } }, { label: "Cancel", value: null }] });
@@ -24,19 +35,27 @@ export class Files {
       r = await send(answer);
     }
     if (r.cancelled) return false;
-    store.saved(r);
-    return true;
+    // another card came on screen meanwhile; it has a file of its own
+    if (!r.gone) store.saved(r);
+    if (r.notes?.length) await question({ title: "Saved. Please note:", list: r.notes, buttons: [{ label: "OK", value: true }] });
+    return r;
   }
 
   async saveNow(as) {
     this.say(null);
-    try { if (await this.save(as)) this.say({ text: `Saved ${fileName(this.store.file)}.`, good: true }); }
+    try { const r = await this.save(as); if (r) this.say({ text: `Saved ${fileName(r.file)}.${r.together ? ` The games are in ${r.together} beside it. Keep both files together.` : ""}`, good: true }); }
     catch (e) { this.store.flush(); this.say({ text: `${e.message} Your changes are still here.`, bad: true, action: { label: "Save as…", run: () => this.saveNow(true) } }); }
   }
 
   /** Before unsaved work would be lost: true when it is safe to go on. */
   async #mayLeave(texts) {
     this.stage.overlay.close();
+    const may = this.page.mayLeave();
+    // the page has a question of its own first
+    if (may !== true) ask("window", { action: "asking" });
+    if (!(await may) || !(await typed())) return false;
+    // who types into a window, such as the bug report, goes on there after Cancel
+    const at = document.activeElement?.closest("dialog[open]") ? document.activeElement : null;
     document.activeElement?.blur?.();
     await this.store.flush();
     if (!this.store.dirty) return true;
@@ -45,11 +64,15 @@ export class Files {
     ask("window", { action: "asking" });
     for (;;) {
       const answer = await question({ ...texts, note, buttons: [{ label: texts.save, value: "save" }, { label: texts.lose, value: "lose" }, { label: "Cancel", value: "cancel" }] });
+      if (answer === "cancel") at?.focus();
       if (answer !== "save") return answer === "lose";
       try { if (await this.save(elsewhere)) return true; note = "Your profile has not been saved yet."; }
       catch (e) { elsewhere = true; note = `${e.message} StatRacers is still open. Try again to choose another place.`; }
     }
   }
+
+  /** Puts another card on screen. The page that is open belongs to the driver from before, so it goes first. */
+  async #replace(shown) { this.page.close(); await typed(); this.store.replace(shown); }
 
   /** One question at a time. */
   async #once(work) {
@@ -61,7 +84,7 @@ export class Files {
 
   newCard = () => this.#once(async () => {
     if (!(await this.#mayLeave({ title: "Save this driver before starting a new one?", text: ["Your latest changes are not saved. A new card clears the driver's details and keeps your chosen look."], save: "Save and start new", lose: "Start new without saving" }))) return;
-    this.store.replace(await ask("new"));
+    await this.#replace(await ask("new"));
     this.say({ text: "New card. Your chosen look is kept.", brief: true });
   });
 
@@ -70,12 +93,12 @@ export class Files {
     path ??= (await ask("pick-profile")).path;
     const r = path && (await this.#read(path));
     if (!r) return;
-    this.say({ text: `Opened ${fileName(r.file)}.`, good: true });
+    this.say({ text: `Opened ${fileName(r.file)}.${carried(r)}`, good: true });
     await this.explain(r.notes);
   });
 
   /** Opens the file the program was started with. Resolves as soon as it is on the card. */
-  openFirst = (path) => this.#once(async () => { const r = await this.#read(path); if (r) this.explain(r.notes); });
+  openFirst = (path) => this.#once(async () => { const r = await this.#read(path); if (!r) return; if (carried(r)) this.say({ text: carried(r).trim(), good: true }); this.explain(r.notes); });
 
   /** Puts a profile on the card, or returns nothing when the person stops it because it takes too long. */
   async #read(path) {
@@ -91,7 +114,7 @@ export class Files {
       r = await this.#ask(path, visit);
     }
     if (!r || r.cancelled) return null;
-    this.store.replace(r);
+    await this.#replace(r);
     return r;
   }
 
@@ -123,13 +146,16 @@ export class Files {
     });
   };
 
-  /** Exports what is on the stage, or both sides of the Trading Card. */
+  /** Exports what is on the stage as a PNG, or both sides of the Trading Card as one PDF. The PDF is always made of the flat card, also while it is shown in 3D. */
   async export(both, busy) {
     if (this.#exporting) return;
     const { store, art, stage } = this, again = () => this.export(both, busy);
     try {
+      if (!(await typed())) return;
       stage.overlay.close(); store.settle();
+      await store.counting;
       const pose = stage.pose, driver = store.profile.name.trim() || "Driver";
+      if (both) await store.printing;
       const r = await ask("export", { name: `${driver} - ${both ? "Trading Card" : plan(pose).name}`, sides: both ? 2 : 1 });
       if (r.cancelled) return;
       this.#exporting = true;
@@ -137,14 +163,14 @@ export class Files {
       const { profile } = store;
       await art.settled(profile);
       await new Promise((next) => setTimeout(next, 30));
-      for (const [i] of r.files.entries()) {
-        const sheet = !both && pose.threeD ? solid(profile, art, pose.yaw, pose.pitch) : flat(profile, art, both ? { trading: true, back: i === 1 } : pose);
+      const games = store.onCard(pose.trading), sheets = both ? bothSides(store, art, undefined, r.print.bleed) : [pose.threeD ? solid(profile, art, pose.yaw, pose.pitch, games) : flat(profile, art, { ...pose, games })];
+      for (const [i, sheet] of sheets.entries()) {
         const file = await png(sheet);
         if (this.graphics.broken) throw new Error("The graphics card had a fault, so the picture was not exported. Please export it again.");
         await ask(`export/${i}`, file);
       }
-      const [first, second] = r.files;
-      this.say({ text: `Saved ${fileName(first)}${second ? ` and ${fileName(second)}` : ""} in ${folder(first)}.`, good: true, action: { label: "Show in folder", run: () => ask("reveal", { path: first }) } });
+      const [first] = r.files;
+      this.say({ text: `Saved ${fileName(first)} in ${folder(first)}.`, good: true, action: { label: "Show in folder", run: () => ask("reveal", { path: first }) } });
     } catch (e) {
       this.say({ text: e.message, bad: true, action: { label: "Try again", run: again } });
     } finally { this.#exporting = false; busy(false); }

@@ -2,6 +2,27 @@
 import { insertText } from "../core/rules.js";
 import { shake } from "./dom.js";
 
+// ---- typed, but not taken over yet
+
+let inUse = null;
+const lines = new Set(), works = new Set();
+
+/** A box whose text only counts when it is left says so here while it is in use. `take()` takes the text over; false: not understood. */
+export function using(box) { inUse = box; }
+export function leaving(box) { if (inUse === box) inUse = null; }
+/** A line that still has to be added, as a function that adds it. */
+export const waiting = { add: (put) => lines.add(put), drop: (put) => lines.delete(put) };
+/** Keeps count of work that has not reached the card yet. */
+export function working(work) { works.add(work); work.finally(() => works.delete(work)).catch(() => {}); return work; }
+
+/** Takes over everything that is still being typed. To be awaited before the card is saved, exported or replaced. False when something was not understood. */
+export async function typed() {
+  const fine = (await inUse?.take()) !== false;
+  for (const put of [...lines]) await put();
+  const rest = await Promise.allSettled([...works]);
+  return fine && !rest.some((r) => r.value === false);
+}
+
 const INSERTS = new Set(["insertText", "insertFromPaste", "insertFromDrop", "insertReplacementText", "insertLineBreak", "insertParagraph", "insertFromYank"]);
 
 /**

@@ -55,6 +55,6 @@ fn main() {
         }
     };
     let note = if done.renamed { "\n\nThe program has a new name. If you open it from a shortcut or a pinned icon, make a new one from this file." } else { "" };
-    say(&format!("Updated to StatRacers {}.\n\nThis is the program:\n{}{note}\n\nIt opens now. The version is shown in its bottom right corner.", env!("CARGO_PKG_VERSION"), done.program.display()));
+    say(&format!("Updated to StatRacers {}.\n\nThis is the program:\n{}{note}\n\nIt opens now. The version is shown in its bottom left corner.", env!("CARGO_PKG_VERSION"), done.program.display()));
     let _ = Command::new(&done.program).current_dir(done.program.parent().unwrap_or(&folder)).spawn();
 }

@@ -1,0 +1,31 @@
+{
+  "name": "CarX Drift Racing Online",
+  "short": "CarX Drift",
+  "series": "CarX Drift Racing Online",
+  "year": 2017,
+  "class": "Motorsport",
+  "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"],
+  "steam": 635260,
+  "xbox": [2068980019],
+  "statistics": [
+    "drift-points",
+    "best-drift",
+    "races",
+    "wins",
+    "podiums",
+    "titles",
+    "distance",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    "favourite-track"
+  ],
+  "limits": [
+    "StatRacers does not read this game's save files."
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/635260",
+    "https://www.nintendo.com/us/store/products/carx-drift-racing-online-switch/"
+  ]
+}

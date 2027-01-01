@@ -1,0 +1,24 @@
+{
+  "name": "Midnight Club: Los Angeles",
+  "short": "MCLA",
+  "series": "Midnight Club",
+  "year": 2008,
+  "class": "Open world",
+  "platforms": ["PlayStation", "Xbox"],
+  "xbox": [233904820],
+  "statistics": [
+    {"id": "reputation", "name": "Reputation points", "kind": "count", "say": ["rep points", "rep"]},
+    "races",
+    "wins",
+    "distance",
+    "top-speed",
+    "vehicles",
+    "money",
+    "level",
+    "favourite-car",
+    {"id": "achievements", "common": "achievements", "platforms": ["PlayStation", "Xbox"]}
+  ],
+  "limits": [
+    "Nothing can be read from the console directly. Type the values, or try a picture of the screen that shows them."
+  ]
+}
