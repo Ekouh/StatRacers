@@ -3,7 +3,7 @@ members = ["updater"]
 
 # The version of the program and of its updater. The program shows it in its bottom left corner.
 [workspace.package]
-version = "2.3.2"
+version = "2.4.0"
 edition = "2021"
 rust-version = "1.101"
 authors = ["Ekouh & Lily Yoshimi"]
@@ -42,6 +42,7 @@ windows-sys = { version = "0.61", features = [
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
     "Win32_Security_Credentials",
+    "Win32_Security_Cryptography",
     "Win32_System_Com",
     "Win32_System_LibraryLoader",
     "Win32_System_Registry",

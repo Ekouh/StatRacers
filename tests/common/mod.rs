@@ -27,6 +27,8 @@ impl Desktop for Pretend {
     fn window(&self, _: WindowAction) {}
     fn reveal(&self, _: &Path) {}
     fn browse(&self, page: &str) { self.0.lock().unwrap().asked.push(page.into()); }
+    /// Never the program that runs the tests: an update would put itself in its place.
+    fn program(&self) -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).with_file_name("program").join("StatRacers.exe")) }
 }
 
 pub struct Room { pub api: Api<Pretend>, pub person: Pretend, pub folder: PathBuf, _one_at_a_time: MutexGuard<'static, ()> }
@@ -57,6 +59,8 @@ impl Room {
         assert_eq!(r.status == 200, v.get("error").is_none(), "{v}");
         v
     }
+    /// For a request that has to be refused: what is said about it.
+    pub fn ask_bad(&self, call: &str) -> String { let r = self.api.handle(call, b"{}"); assert_ne!(r.status, 200); serde_json::from_slice::<Value>(&r.body).unwrap()["error"].as_str().unwrap().into() }
     /// Sends the card with some values changed, as the interface does after every edit.
     pub fn edit(&self, card: &Value, changes: Value) -> Value {
         let mut card = card.clone();

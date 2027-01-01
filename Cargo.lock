@@ -1793,7 +1793,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
 name = "statracers"
-version = "2.3.2"
+version = "2.4.0"
 dependencies = [
  "rfd",
  "roxmltree",
@@ -2115,7 +2115,7 @@ checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
 
 [[package]]
 name = "updater"
-version = "2.3.2"
+version = "2.4.0"
 dependencies = [
  "rfd",
  "windows-sys 0.61.2",

@@ -1,5 +1,7 @@
 //! StatRacers-Updater.exe: put it beside StatRacers and start it. It carries the new program inside itself.
 #![windows_subsystem = "windows"]
+#[path = "../../src/exe.rs"]
+mod exe;
 mod update;
 
 use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};

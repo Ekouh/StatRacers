@@ -96,8 +96,8 @@ class App:
     KEYS = {"Enter": (13, "\r"), "Escape": (27, None), "Tab": (9, None), "Backspace": (8, None), "Delete": (46, None), "ArrowLeft": (37, None), "ArrowUp": (38, None),
             "ArrowRight": (39, None), "ArrowDown": (40, None), "Home": (36, None), "End": (35, None), " ": (32, " "), "PageUp": (33, None), "PageDown": (34, None), "F6": (117, None)}
 
-    def __init__(self, *args, home=None, size=None, wait="!!document.querySelector('[data-ready]')", tutorial=False, updates=False):
-        """`tutorial` and `updates`: whether the program may show its tutorial and look for a new version, as it does for a real person."""
+    def __init__(self, *args, home=None, size=None, wait="!!document.querySelector('[data-ready]')", tutorial=False, updates=False, program=None, beside=()):
+        """`program`: another one than the newest build. `beside`: open programs that share `home`, and with it the web view. `tutorial` and `updates`: whether the program may show its tutorial and look for a new version, as it does for a real person."""
         self.own = home is None
         self.home = Path(home or tempfile.mkdtemp(prefix="statracers-"))
         if self.own:
@@ -106,31 +106,40 @@ class App:
         for d in ("Roaming", "Local"):
             (self.home / d).mkdir(parents=True, exist_ok=True)
         settled(self.home / "Roaming", tutorial, updates)
-        port = self.port = free_port()
+        port = self.port = beside[0].port if beside else free_port()
         env = dict(os.environ, APPDATA=str(self.home / "Roaming"), LOCALAPPDATA=str(self.home / "Local"),
                    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=f"--remote-debugging-port={port} --remote-allow-origins=*")
         self.began = time.time()
         env.setdefault("STATRACERS_STANDIN", NOBODY)
-        self.process = subprocess.Popen([str(find_program()), *map(str, args)], env=env)
+        self.process = subprocess.Popen([str(program or find_program()), *map(str, args)], env=env)
         self.id, self.events, self.errors = 0, [], []
         try:
-            self._connect(port, size, wait)
+            self._connect(port, size, wait, {a.page for a in beside})
         except BaseException:
             # a start that failed must not leave a program behind
             self.process.kill()
             raise
 
-    def _connect(self, port, size, wait):
+    def follower(self, process, seconds=30):
+        """The StatRacers that this one has started in its place, as a program of its own. `process` has `pid`, `poll`, `kill` and `wait`."""
+        b = App.__new__(App)
+        b.own, b.home, b.port, b.process, b.began = False, self.home, self.port, process, time.time() + seconds - 30
+        b.id, b.events, b.errors = 0, [], []
+        b._connect(self.port, None, "!!document.querySelector('[data-ready]')", {self.page})
+        return b
+
+    def _connect(self, port, size, wait, others):
         page = None
         while not page:
             if time.time() - self.began > 30:
                 raise TimeoutError("the program did not open its page")
             try:
                 pages = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json", timeout=2))
-                page = next((p for p in pages if p["type"] == "page" and "statracers" in p["url"]), None)
+                page = next((p for p in pages if p["type"] == "page" and "statracers" in p["url"] and p["id"] not in others), None)
             except OSError:
                 pass
             time.sleep(0.05)
+        self.page = page["id"]
         self.socket = Socket(page["webSocketDebuggerUrl"])
         for domain in ("Runtime", "Page", "Log"):
             self.call(domain + ".enable")

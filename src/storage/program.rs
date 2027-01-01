@@ -7,7 +7,6 @@ use serde_json::{Map, Value};
 use std::sync::Mutex;
 
 const FILE: &str = "program.json";
-const DAY: u64 = 24 * 60 * 60;
 
 /// Everything in the file, also what only a newer version understands. An entry that makes no sense counts as missing.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -48,8 +47,11 @@ impl Program {
     /// Whether StatRacers may look for a new version by itself.
     pub fn updates(&self) -> bool { self.0.get("updates").and_then(Value::as_bool).unwrap_or(true) }
 
-    /// Whether the last look was long enough ago. A clock that was put back must not stop it for years.
-    pub fn due(&self, now: u64) -> bool { let last = self.0.get("checked").and_then(Value::as_u64).unwrap_or(0); now < last || now - last >= DAY }
+    /// An update on its way: from which version to which. It is noted when the new file is in place, and goes when that has come up.
+    pub fn updating(&self) -> Option<(String, String)> {
+        let u = self.0.get("updating")?;
+        Some((u.get("from")?.as_str()?.into(), u.get("to")?.as_str()?.into()))
+    }
 
     /// The newer version that was found, and the name of its page. Nothing once it is the one that is running.
     pub fn found(&self) -> Option<(Version, String, String)> {
@@ -75,8 +77,8 @@ mod tests {
 
     #[test]
     fn missing_and_senseless_entries_mean_the_usual() {
-        for p in [Program::default(), of(json!({ "tutorial": 5, "updates": "maybe", "checked": -3, "found": [1], "told": null })), of(json!({ "tutorial": "soon", "found": { "version": 3 } }))] {
-            assert_eq!((p.guide(), p.updates(), p.due(1_800_000_000), p.found(), p.text("told")), ("news", true, true, None, ""), "{p:?}");
+        for p in [Program::default(), of(json!({ "tutorial": 5, "updates": "maybe", "updating": 7, "found": [1], "told": null })), of(json!({ "tutorial": "soon", "found": { "version": 3 }, "updating": { "from": "2.0" } }))] {
+            assert_eq!((p.guide(), p.updates(), p.updating(), p.found(), p.text("told")), ("news", true, None, None, ""), "{p:?}");
         }
         for t in ["", "{", "[]", "null", "\"x\"", "{\"updates\":fal"] { assert_eq!(Program::from_text(t), None, "{t}"); }
         assert!(!Program::from_text("\u{feff}{\"updates\":false}").unwrap().updates());
@@ -89,12 +91,6 @@ mod tests {
         assert_eq!(of(json!({ "since": now, "tutorial": now })).guide(), "");
         assert_eq!(of(json!({ "since": "", "tutorial": "2.0.1" })).guide(), "news");
         assert_eq!(of(json!({ "since": "2.0.1", "tutorial": "999.1" })).guide(), "", "going back to an older version is not news");
-    }
-
-    #[test]
-    fn at_most_one_look_a_day() {
-        let p = of(json!({ "checked": 1_000_000 }));
-        assert_eq!((p.due(1_000_000), p.due(1_000_000 + DAY - 1), p.due(1_000_000 + DAY), p.due(999_999)), (false, false, true, true));
     }
 
     #[test]

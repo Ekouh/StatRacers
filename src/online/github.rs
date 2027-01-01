@@ -1,5 +1,5 @@
 //! New versions of StatRacers and bug reports. The list of releases is public: asking for it needs no account and sends nothing
-//! about the person. Nothing is downloaded or replaced here; the pages open in the person's own browser.
+//! about the person. `src/update.rs` loads and installs what was found here.
 use super::{base, http, Trouble};
 use crate::{storage::clock, version::{self, Version}};
 use serde::Deserialize;
@@ -12,7 +12,15 @@ const NOTES: usize = 6000;
 const LONGEST: usize = 2000;
 
 #[derive(Clone, Debug, Default, PartialEq)]
-pub struct Release { pub version: Version, pub tag: String, /** 2027-01-10 */ pub date: String, pub notes: String }
+pub struct Release { pub version: Version, pub tag: String, /** 2027-01-10 */ pub date: String, pub notes: String, /** The program, if GitHub says what its contents have to be. */ pub file: Option<File> }
+
+/// The program of a release: its size, and its SHA-256 in small letters.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct File { pub size: u64, pub sha256: String }
+
+const PROGRAM: &str = "StatRacers.exe";
+/// No StatRacers is larger than this.
+const LARGEST: u64 = 80 << 20;
 
 /// Why nothing is known, in words for the person. `until`: when GitHub answers again, in seconds since 1970.
 #[derive(Clone, Debug, PartialEq)]
@@ -41,7 +49,18 @@ fn understand(a: &http::Answer, now: u64) -> Result<Option<Release>, Problem> {
 
 #[derive(Default, Deserialize)]
 #[serde(default)]
-struct Listed { tag_name: Option<String>, name: Option<String>, body: Option<String>, published_at: Option<String>, draft: bool, prerelease: bool }
+struct Listed { tag_name: Option<String>, name: Option<String>, body: Option<String>, published_at: Option<String>, assets: Vec<Value>, draft: bool, prerelease: bool }
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Asset { name: String, state: Option<String>, size: u64, digest: Option<String> }
+
+/// Only a file that was loaded up completely and whose SHA-256 is known can be installed.
+fn program_of(assets: Vec<Value>) -> Option<File> {
+    let a = assets.into_iter().filter_map(|a| serde_json::from_value::<Asset>(a).ok()).find(|a| a.name == PROGRAM)?;
+    let sha256 = a.digest?.strip_prefix("sha256:")?.to_lowercase();
+    (a.state.is_none_or(|s| s == "uploaded") && (1..=LARGEST).contains(&a.size) && sha256.len() == 64 && sha256.bytes().all(|b| b.is_ascii_hexdigit())).then_some(File { size: a.size, sha256 })
+}
 
 /// The release with the highest version. Tag and name do not always agree ("2.0" and "v2.0.1"), so the higher of the two counts.
 fn choose(list: Vec<Value>) -> Result<Option<Release>, Problem> {
@@ -59,7 +78,7 @@ fn choose(list: Vec<Value>) -> Result<Option<Release>, Problem> {
         // of two with the same number the first is the newer one
         if best.as_ref().is_some_and(|b| b.version >= version) { continue; }
         let date = r.published_at.as_deref().and_then(clock::read).map(clock::day_of).unwrap_or_default();
-        best = Some(Release { version, tag: r.tag_name.unwrap_or_default(), date, notes: plain(&r.body.unwrap_or_default()) });
+        best = Some(Release { version, tag: r.tag_name.unwrap_or_default(), date, notes: plain(&r.body.unwrap_or_default()), file: program_of(r.assets) });
     }
     if best.is_none() && some && !unfinished { return Err(problem("The releases on GitHub have no version number that StatRacers understands.")); }
     Ok(best)
@@ -105,6 +124,17 @@ fn links(s: &str) -> String {
 /// The page of a release. The tag comes from the internet, so it can only ever be the last part of our own address.
 pub fn release_page(tag: &str) -> String { if tag.is_empty() || tag.len() > 200 { format!("{HOME}/releases") } else { format!("{HOME}/releases/tag/{}", http::escape(tag)) } }
 
+/// Where the program of a release lies. Put together here, like the page.
+pub fn program_file(tag: &str) -> String { format!("{}/Ekouh/StatRacers/releases/download/{}/{PROGRAM}", base("files", "https://github.com"), http::escape(tag)) }
+
+/// GitHub leads from there to the place where it keeps its files. Nobody else may be the one who sends the program.
+pub fn may_load_from(url: &str) -> bool {
+    let own = base("files", "");
+    if !own.is_empty() { return url.starts_with(&own); }
+    let host = url.strip_prefix("https://").and_then(|u| u.split(['/', '?', '#']).next()).unwrap_or_default();
+    host == "github.com" || (host.ends_with(".githubusercontent.com") && !host.contains(['@', ':', '\\']))
+}
+
 /// The page for a new report with title and text filled in, or nothing when that makes the address too long.
 pub fn report_page(title: &str, body: &str) -> Option<String> {
     let part = |s: &str| http::escape(s).replace("%20", "+");
@@ -136,6 +166,28 @@ mod tests {
         assert!(found(json!([1, 2])).is_err());
         let two = choose(vec![json!({ "tag_name": "v3", "body": "first" }), json!({ "tag_name": "3.0.0", "body": "second" })]).unwrap().unwrap();
         assert_eq!((two.tag.as_str(), two.notes.as_str(), two.date.as_str()), ("v3", "first", ""));
+    }
+
+    #[test]
+    fn only_a_program_that_can_be_checked_is_offered() {
+        let sum = "AB".repeat(32);
+        let of = |assets: Value| choose(vec![json!({ "tag_name": "v3.0.0", "assets": assets })]).unwrap().unwrap().file;
+        let good = json!({ "name": "StatRacers.exe", "state": "uploaded", "size": 5, "digest": format!("sha256:{sum}") });
+        assert_eq!(of(json!([{ "name": "StatRacers-Updater.exe", "size": 9 }, 7, good])), Some(File { size: 5, sha256: sum.to_lowercase() }));
+        for (what, v) in [("state", json!("starter")), ("size", json!(0)), ("size", json!(LARGEST + 1)), ("digest", json!(null)), ("digest", json!("sha256:12")), ("digest", json!(format!("md5:{sum}"))), ("digest", json!(format!("sha256:{}", "xy".repeat(32)))), ("name", json!("statracers.zip"))] {
+            let mut bad = good.clone();
+            bad[what] = v;
+            assert_eq!(of(json!([bad])), None, "{bad}");
+        }
+        assert_eq!((of(json!([])), choose(vec![json!({ "tag_name": "v3" })]).unwrap().unwrap().file), (None, None));
+    }
+
+    #[test]
+    fn the_program_only_comes_from_github() {
+        assert_eq!(program_file("v2.4.0"), "https://github.com/Ekouh/StatRacers/releases/download/v2.4.0/StatRacers.exe");
+        assert_eq!(program_file("../x?"), "https://github.com/Ekouh/StatRacers/releases/download/..%2Fx%3F/StatRacers.exe");
+        for good in [program_file("v3").as_str(), "https://release-assets.githubusercontent.com/a?b=c", "https://objects.githubusercontent.com/x"] { assert!(may_load_from(good), "{good}"); }
+        for bad in ["http://github.com/x", "https://github.com.evil.example/", "https://evil.example/github.com", "https://evilgithubusercontent.com/", "https://a@x.githubusercontent.com/", "https://x.githubusercontent.com:444/", "", "https://"] { assert!(!may_load_from(bad), "{bad}"); }
     }
 
     #[test]

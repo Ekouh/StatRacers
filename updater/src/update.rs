@@ -1,4 +1,5 @@
 //! Swapping the program file. Nothing here talks to the person, so all of it can be tested.
+use crate::exe::{mentions, updater, version};
 use std::{fs, io, path::{Path, PathBuf}};
 
 /// The last two are the names used before the program was called StatRacers.
@@ -19,22 +20,6 @@ pub enum Refusal {
 /// StatRacers in the updater's own folder.
 pub fn find(folder: &Path) -> Option<PathBuf> { NAMES.iter().map(|n| folder.join(n)).find(|p| p.is_file()) }
 
-fn mentions(file: &[u8], name: &str) -> bool {
-    // file details are stored with two bytes for each letter
-    [name.as_bytes(), &wide(name)].iter().any(|n| file.windows(n.len()).any(|w| w == *n))
-}
-
-fn wide(s: &str) -> Vec<u8> { s.encode_utf16().flat_map(u16::to_le_bytes).collect() }
-
-/// The version in a program's file details, such as 2.0.0.
-fn version(file: &[u8]) -> Option<String> {
-    let name = wide("FileVersion\0");
-    let at = file.windows(name.len()).rposition(|w| w == name)? + name.len();
-    let letters = file[at..].as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).skip_while(|c| *c == 0).take(24).take_while(|c| *c != 0);
-    let found = String::from_utf16_lossy(&letters.collect::<Vec<_>>());
-    (!found.is_empty() && found.split('.').all(|n| n.parse::<u32>().is_ok())).then_some(found)
-}
-
 /// Whether version `a` came out after version `b`.
 fn after(a: &str, b: &str) -> bool {
     let parts = |v: &str| { let mut n: Vec<u32> = v.split('.').map(|n| n.parse().unwrap_or(0)).collect(); n.resize(4, 0); n };
@@ -45,7 +30,7 @@ fn after(a: &str, b: &str) -> bool {
 fn check(old: &Path) -> Result<(), Refusal> {
     let bytes = fs::read(old).map_err(|e| failed(&e))?;
     if !bytes.starts_with(b"MZ") { return Err(Refusal::NotStatRacers); }
-    if mentions(&bytes, "StatRacers Updater") { return Err(Refusal::TheUpdater); }
+    if updater(&bytes) { return Err(Refusal::TheUpdater); }
     if !["StatRacers", "Driver Card Creator", "driver-card"].iter().any(|n| mentions(&bytes, n)) { return Err(Refusal::NotStatRacers); }
     match version(&bytes) { Some(v) if after(&v, env!("CARGO_PKG_VERSION")) => Err(Refusal::Newer(v)), _ => Ok(()) }
 }
@@ -80,6 +65,7 @@ pub fn replace(old: &Path, new: &[u8]) -> Result<Updated, Refusal> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::exe::wide;
 
     fn folder(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("statracers-updater-{name}-{}", std::process::id()));
@@ -147,7 +133,9 @@ mod tests {
     #[test]
     fn other_files_are_never_touched() {
         let d = folder("others");
-        for (text, why) in [(&b"MZ some game"[..], Refusal::NotStatRacers), (b"StatRacers, but a text", Refusal::NotStatRacers), (b"MZ StatRacers StatRacers Updater", Refusal::TheUpdater)] {
+        // the updater is known by its file details
+        let updater = [&b"MZ StatRacers "[..], &wide("StatRacers Updater")].concat();
+        for (text, why) in [(&b"MZ some game"[..], Refusal::NotStatRacers), (b"StatRacers, but a text", Refusal::NotStatRacers), (&updater, Refusal::TheUpdater)] {
             let f = d.join("chosen.exe");
             fs::write(&f, text).unwrap();
             assert_eq!(replace(&f, b"MZ new").err(), Some(why));

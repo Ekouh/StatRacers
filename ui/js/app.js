@@ -40,7 +40,11 @@ class App {
     store.onCard = (trading) => cardGames(store.registry, store.racer, trading, store.totals);
     this.art = new Gallery(start.catalog, picture, () => { this.stage?.redraw(); });
     this.start = start;
-    this.updates = new Updates(start);
+    this.updates = new Updates(start, {
+      say: (m) => this.say(m), leave: (go) => this.files.restart(go),
+      reading: () => !!document.querySelector("dialog[open]:not(.update)") || !!this.page,
+      working: () => !!document.querySelector("dialog[open]:not(.update)") || !!this.page?.touched || !!this.actions.linked?.run || this.files.working,
+    });
     guard(store);
   }
 
@@ -113,14 +117,16 @@ class App {
 
   // ---- the first moments, and help
 
-  /** The tutorial at the first start of each version, then the quiet look for a newer one. A file that asked something goes first; then the tutorial comes at the next start. */
+  /** The tutorial at the first start of each version, then the look for a newer one. A file that asked something goes first; then the tutorial comes at the next start. */
   async #greet() {
     const { again, program } = this.start, busy = () => !!document.querySelector("dialog[open]") || !this.finish.note.hidden;
     if (program.guide && !again && !question.asked && !document.querySelector("dialog[open]")) {
       ask("guide-seen").catch(() => {});
       await new Promise((closed) => this.showGuide(program.guide, closed));
     }
-    if (!again) this.updates.start((m) => this.say(m), busy);
+    if (again) return this.updates.resume();
+    if (program.updated) this.say({ text: `StatRacers was updated from ${program.updated} to ${this.start.version}.`, good: true });
+    this.updates.start(busy);
   }
 
   /** A message that was there before is told again afterwards, because nobody could read it behind the tutorial. */

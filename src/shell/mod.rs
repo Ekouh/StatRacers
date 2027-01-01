@@ -108,9 +108,9 @@ pub fn run(file: Option<PathBuf>) {
     window.set_min_inner_size(Some(smallest()));
     let api = Arc::new(Api::new(Native { window: Owner(window.hwnd()), events: events.create_proxy() }, file.as_deref()));
 
-    let mut context = WebContext::new(storage::cache_dir());
-    let (answers, drops) = (api.clone(), events.create_proxy());
-    let view = WebViewBuilder::new_with_web_context(&mut context)
+    let mut contexts = ["", "Beside"].map(|more| WebContext::new(storage::cache_dir().map(|d| if more.is_empty() { d } else { d.join(more) })));
+    let [usual, beside] = &mut contexts;
+    let make = |context| { let (answers, drops) = (api.clone(), events.create_proxy()); WebViewBuilder::new_with_web_context(context)
         .with_asynchronous_custom_protocol("statracers".into(), move |_, request, to| answer(&answers, request, to))
         .with_drag_drop_handler(move |e| {
             let _ = drops.send_event(match e { DragDropEvent::Enter { .. } => Event::Dragging(true), DragDropEvent::Drop { paths, position } => Event::Dropped(paths, position), DragDropEvent::Leave => Event::Dragging(false), _ => return true });
@@ -125,8 +125,10 @@ pub fn run(file: Option<PathBuf>) {
         .with_devtools(cfg!(debug_assertions))
         .with_initialization_script(if cfg!(debug_assertions) { "" } else { NO_BROWSER_KEYS })
         .with_url(HOME)
-        .build(&window);
-    let view = match view {
+        .build(&window) };
+    // WebView2 shares a folder only among programs that start it in the same way. While an update is going on, the version before this
+    // one is still there and may do it differently; then this one takes a folder of its own
+    let view = match make(usual).or_else(|e| if e.to_string().to_uppercase().contains("8007139F") { make(beside) } else { Err(e) }) {
         Ok(v) => v,
         Err(e) => return explain_missing(&e.to_string()),
     };

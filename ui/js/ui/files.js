@@ -146,6 +146,16 @@ export class Files {
     });
   };
 
+  /** An export or an opened file is on its way. */
+  get working() { return this.#exporting || this.#reading || this.#asking; }
+
+  /** For an update: `go` starts the new version, which opens the same driver again. */
+  restart = (go) => this.#once(async () => {
+    if (!(await this.#mayLeave({ title: "Save this driver before StatRacers restarts?", text: ["Your latest changes are not saved. Without saving, the restart loses them."], save: "Save and restart", lose: "Restart without saving" }))) return;
+    await this.store.flush();
+    await go();
+  });
+
   /** Exports what is on the stage as a PNG, or both sides of the Trading Card as one PDF. The PDF is always made of the flat card, also while it is shown in 3D. */
   async export(both, busy) {
     if (this.#exporting) return;

@@ -6,15 +6,22 @@ Created by Ekouh & Lily Yoshimi
 
 ## Start it
 
-Double-click `StatRacers.exe`. You are running the new version when the **bottom left** corner says **v2.3.2**, beside *Credits* in orange. The first start of each version shows a short tutorial; *Skip* or `Esc` closes it.
+Double-click `StatRacers.exe`. You are running the new version when the **bottom left** corner says **v2.4.0**, beside *Credits* in orange. The first start of each version shows a short tutorial; *Skip* or `Esc` closes it.
 
 Windows may say "Windows protected your PC", because the program is not signed. Choose *More info*, then *Run anyway*.
 
-Coming from an older version? Either use the new `StatRacers.exe` as it is, or close StatRacers, put `StatRacers-Updater.exe` beside the old one and start it: it replaces the old program and keeps it as `StatRacers.old.exe`. Your profiles, chosen look and window size carry over.
+**Updates.** From 2.4.0 on, StatRacers updates itself: when a green light and *Version … - Update Ready* stand at the bottom left, click there. Your profiles, chosen look and window size carry over.
+
+Coming from 2.3.2 or older? That version cannot do it yet. Either use the new `StatRacers.exe` as it is, or, one last time, close StatRacers, put `StatRacers-Updater.exe` beside the old one and start it: it replaces the old program and keeps it as `StatRacers.old.exe`.
 
 Needs Windows 10 or 11 with Microsoft Edge WebView2. Windows 11 always has it; on a PC without it, StatRacers says so and offers Microsoft's download page.
 
-## What is new in 2.3.2
+## What is new in 2.4.0
+
+- **Updates with one click:** *Update Ready* at the bottom left, or *Quick Update* in the window about the new version. StatRacers downloads it, checks it, and restarts with the same driver open.
+- **A new version is noticed at every start.** Before, it was looked for only once a day.
+
+New in 2.3.2:
 
 - **Xbox on Windows 10:** linking failed there with the code 0x80072F7D. It works in a second way now.
 
@@ -51,7 +58,9 @@ Each goes from 0 to 100. Your games set those they say something about; you set 
 
 ## Updates and bug reports
 
-**Updates.** At the start, at most once a day and never before the window is there, StatRacers asks GitHub whether there is a newer version. It sends nothing about you or your cards; GitHub sees the internet address of your PC, as with every web page. The switch is under *Credits* and in the window of *Help*, *Check for updates*. A new version is mentioned once. StatRacers never replaces itself: it opens the release page, where you download `StatRacers-Updater.exe`.
+**Updates.** At every start, never before the window is there, StatRacers asks GitHub whether there is a newer version. It sends nothing about you or your cards; GitHub sees the internet address of your PC, as with every web page. The switch is under *Credits* and in the window of *Help*, *Check for updates*. Without internet nothing is said, and StatRacers asks again a little later.
+
+When there is one, *Version … - Update Ready* stands beside the version at the bottom left. Nothing is installed before you click it, or *Quick Update* in the window about the new version. Then StatRacers downloads `StatRacers.exe` from this repository, compares its size and SHA-256 with what GitHub says about it, puts it in the place of the old one and starts it with the same driver open. If your card is not saved, it asks first. The old program stays beside the new one as `StatRacers.old.exe`; only the last one is kept. If the download is damaged or cut off, nothing is changed, and if the new version does not start, the old one goes back to its place. No administrator rights are needed. In a folder that Windows protects, StatRacers says so, and one click opens the release page.
 
 **Bug reports.** Click the version at the bottom left. Information about your PC is added only if you switch it on, and you see and can change every word of it. *Open on GitHub* opens your browser with the text filled in; nothing is sent before you press the button there. GitHub needs an account, and everyone can read the reports. *Copy report* works without one.
 
@@ -126,24 +135,25 @@ This is the complete source of the program. What it does on a PC, and where to r
 | What | Details | Where |
 |---|---|---|
 | Rights | Runs as a normal user, never asks for administrator rights, does not start with Windows | `assets/brand/StatRacers.manifest` |
-| Internet | By itself only one thing: at most once a day it asks `api.github.com` for the list of StatRacers versions. It sends nothing but the name and version of the program, and you can switch it off. Everything else only after you connect it yourself: Garage 61, Steam, Xbox (through OpenXBL, a private company), or an AI for reading screenshots. Then it contacts just that service, when you click. Besides: links to web pages, opened in your browser when you click them, Microsoft's download page if WebView2 is missing, and pictures that a profile keeps on another computer, after a question | `src/online/`, `src/shell/mod.rs`, `src/storage/mod.rs` |
+| Internet | By itself only one thing: at every start it asks `api.github.com` for the list of StatRacers versions. It sends nothing but the name and version of the program, and you can switch it off. When you click *Update Ready* or *Quick Update*, it downloads the new `StatRacers.exe` from `github.com`, which leads to `githubusercontent.com`; every other address is refused. Everything else only after you connect it yourself: Garage 61, Steam, Xbox (through OpenXBL, a private company), or an AI for reading screenshots. Then it contacts just that service, when you click. Besides: links to web pages, opened in your browser when you click them, Microsoft's download page if WebView2 is missing, and pictures that a profile keeps on another computer, after a question | `src/online/`, `src/update.rs`, `src/shell/mod.rs`, `src/storage/mod.rs` |
 | A second way | OpenXBL only accepts an encryption that Windows 10 does not have. Then a WebView2 that nobody sees asks in its place: the same address and the same key, no scripts, nothing else loaded, no redirects followed, neither key nor answer kept on the disk, only WebView2's own working files in `%LOCALAPPDATA%\StatRacers\WebView2-Services` | `src/online/second.rs` |
 | Keys | Kept by Windows' Credential Manager, sent only to the service they belong to | `src/online/keys.rs`, `src/online/http.rs` |
 | Files of games | Read only, only in the places the page names, only when you click. Never changed | `src/import/readers.rs` |
 | Steam on this PC | The number and the shown name of the accounts that are signed in there, so that you can choose yours. The name used for signing in is not looked at | `src/storage/folders.rs` (`steam_users`) |
-| Files | Writes only the profiles, pictures and PDFs you save, and the two folders named above | `src/storage/mod.rs` (`write_safely`) |
+| Files | Writes only the profiles, pictures and PDFs you save, and the two folders named above. An update writes beside `StatRacers.exe`: the new program, and the old one as `StatRacers.old.exe` | `src/storage/mod.rs` (`write_safely`), `src/update.rs` |
 | Registry | Never written. The program reads where Steam is installed, and for a bug report, if you switch that on, the version of Windows. The updater reads whether WebView2 is there | `src/storage/folders.rs`, `src/storage/pc.rs`, `updater/src/main.rs` |
-| Other programs | Opens the Explorer for *Show in folder*, and your browser for a web page: only addresses that are written down in the program. The updater starts the new StatRacers | `src/shell/desktop.rs`, `updater/src/main.rs` |
-| Updater | Contains the finished `StatRacers.exe` and swaps it in; downloads nothing | `updater/src/update.rs` |
+| Other programs | Opens the Explorer for *Show in folder*, and your browser for a web page: only addresses that are written down in the program. After an update the new StatRacers is started | `src/shell/desktop.rs`, `src/update.rs`, `updater/src/main.rs` |
+| Updates | The downloaded program has to have the size and the SHA-256 that GitHub names, and has to say that it is StatRacers in that version. This finds damaged and wrong files. It is no proof against somebody who could put files into this repository, because the program is not signed | `src/update.rs` (`check`), `src/online/github.rs` |
+| `StatRacers-Updater.exe` | For StatRacers 2.3.2 and older, or for repairing by hand. Contains the finished `StatRacers.exe` and swaps it in; downloads nothing | `updater/src/update.rs` |
 
 Everything the interface can ask the program to do is in one folder: `src/api`. WebView2, the part of Windows that draws the interface, is made and updated by Microsoft.
 
-SHA-256 of the released version 2.3.2:
+SHA-256 of the released version 2.4.0:
 
 | File | SHA-256 |
 |---|---|
-| `StatRacers.exe` | `d41fd34fa0168144a678ec9d3ac5cc6562f8a98644c2198742339813f7238c26` |
-| `StatRacers-Updater.exe` | `58b68ecbc8626b315de84eac66a106fa26c44b0d66e2782653c8a3402e842ceb` |
+| `StatRacers.exe` | `a1cdfef5b8fdc0ebee14bbdd288097c6d59825633247a4cf43e37b9edeb6a19a` |
+| `StatRacers-Updater.exe` | `a3d55c24318326e60a1bbc086fe7e7f5eccb0bb8129cea17d05bb1036fabfc59` |
 
 To see it for a file, run `Get-FileHash StatRacers.exe` in PowerShell.
 

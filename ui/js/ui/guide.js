@@ -7,9 +7,9 @@ import { logo, ORDER } from "./games/logos.js";
 import { symbol } from "./page.js";
 
 /** What the first step says after an update. Belongs to the version in Cargo.toml; tests/system.rs notices when it was forgotten. */
-const NEWS = { version: "2.3.2", lines: [
-  "Fixed: Xbox can be linked on Windows 10 too.",
-  "Fixed: a typed Steam name could link a stranger's account. StatRacers now shows the Steam account of this PC and asks if it is not sure.",
+const NEWS = { version: "2.4.0", lines: [
+  "Updates with one click: when a green light and Update Ready stand at the bottom left, click there. StatRacers does the rest.",
+  "StatRacers now looks for a new version at every start and tells you about it.",
   "Your accounts are at the top left now: the logos of Steam, Garage 61 and Xbox under the StatRacers name.",
   "Each account belongs to one driver, so nothing lands on the wrong card.",
   "Import all racing games: everything an account has in one go, and later only what is new.",
@@ -72,7 +72,7 @@ export class Guide {
   #welcome() {
     return { title: "Welcome to StatRacers", art: () => this.#fan(), text: [
       el("p", {}, "Make a driver card, keep your results from any racing game, and share the card as a picture or in print. It works without an account."),
-      el("p.help", {}, "Once a day StatRacers asks GitHub whether there is a new version. You can switch that off under Help, Check for updates.")] };
+      el("p.help", {}, "At every start StatRacers asks GitHub whether there is a new version. You can switch that off under Help, Check for updates.")] };
   }
   #news() { return { title: `What is new in ${this.version}`, art: () => this.#fan(), text: [el("ul", {}, NEWS.lines.map((t) => el("li", {}, t)))] }; }
 

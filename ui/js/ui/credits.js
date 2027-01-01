@@ -25,7 +25,7 @@ const PARTS = [
     ["Screenshots are read on this PC by the text recognition that is part of Windows."],
     ["Reading with AI is off until you connect it: Claude by Anthropic, or a service of your own choice."],
   ]],
-  ["Online services", [["All of them are optional and off until you connect them: Garage 61, Steam, and Xbox through OpenXBL. OpenXBL is a private company, not Microsoft."], ["GitHub is asked for new versions at most once a day, and only while the switch above is on. Nothing about you or your cards is sent."]]],
+  ["Online services", [["All of them are optional and off until you connect them: Garage 61, Steam, and Xbox through OpenXBL. OpenXBL is a private company, not Microsoft."], ["GitHub is asked for new versions at every start, and only while the switch above is on. A new version is downloaded from there when you say so. Nothing about you or your cards is sent."]]],
   ["Built with", [["Rust, Microsoft Edge WebView2, tao, wry, rfd, webview2-com, windows, windows-sys, serde, serde_json and roxmltree. ", el("b", {}, "Licenses"), " below shows the full list with every text."]]],
   ["Trademarks", [["Names of games and companies belong to their owners, who have nothing to do with StatRacers. Valve, Steam, the Valve logo and the Steam logo are registered trademarks of Valve Corporation. Xbox is a trademark of Microsoft, PlayStation one of Sony Interactive Entertainment. The logos of Steam, Xbox and Garage 61 only show which account is meant."]]],
 ];

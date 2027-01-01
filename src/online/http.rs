@@ -1,6 +1,7 @@
 //! Web requests through Windows, and through `second.rs` where Windows lacks the encryption a service demands. Only encrypted
 //! addresses are used, except for a program on this very PC.
-//! Redirects are not followed, so a key never travels anywhere but to the address it was meant for.
+//! Redirects are not followed, so a key never travels anywhere but to the address it was meant for. Only `download`, which
+//! fetches a new StatRacers and knows no key, follows GitHub to where it keeps its files.
 use super::Trouble;
 
 /// No service has a reason to send more than this.
@@ -111,6 +112,67 @@ fn send(url: &str, headers: &[(&str, &str)], json: Option<&str>, seconds: u64) -
     }
 }
 
+/// Loads a file of exactly `size` bytes. Unlike `send` it follows redirects, but only to addresses that `may` allows, and no key
+/// travels here. `told` hears how much has come. Twenty seconds without another piece count as interrupted.
+#[cfg(windows)]
+pub fn download(url: &str, to: &mut impl std::io::Write, size: u64, may: &dyn Fn(&str) -> bool, told: &mut dyn FnMut(u64)) -> Result<(), Trouble> {
+    use std::time::{Duration, Instant};
+    use windows::{core::{Result as Win, HSTRING}, Foundation::Uri, Storage::Streams::DataReader, Web::Http::{Filters::{HttpBaseProtocolFilter, HttpCacheReadBehavior, HttpCacheWriteBehavior, HttpCookieUsageBehavior}, HttpClient, HttpCompletionOption, HttpMethod, HttpRequestMessage}};
+    const SILENCE: Duration = Duration::from_secs(if cfg!(test) { 2 } else { 20 });
+    let stopped = || Trouble::Offline("The download was interrupted. Is this PC online?".into());
+    /// Waits for one answer of Windows, or returns from the function when none comes.
+    macro_rules! wait { ($what:expr) => {{ let (w, since) = ($what, Instant::now()); while w.Status()?.0 == 0 { if since.elapsed() > SILENCE { w.Cancel()?; return Ok(Err(stopped())); } std::thread::sleep(Duration::from_millis(5)); } w.GetResults()? }}; }
+    let mut run = || -> Win<Result<(), Trouble>> {
+        let filter = HttpBaseProtocolFilter::new()?;
+        filter.SetAllowAutoRedirect(false)?;
+        filter.SetAllowUI(false)?;
+        filter.SetCookieUsageBehavior(HttpCookieUsageBehavior::NoCookies)?;
+        let cache = filter.CacheControl()?;
+        cache.SetReadBehavior(HttpCacheReadBehavior::NoCache)?;
+        cache.SetWriteBehavior(HttpCacheWriteBehavior::NoCache)?;
+        let client = HttpClient::Create(&filter)?;
+        let mut at = url.to_string();
+        let answer = 'found: {
+            for _ in 0..5 {
+                if !allowed(&at) || !may(&at) { return Ok(Err(Trouble::Other("The download led to an address that does not belong to GitHub. Nothing was loaded.".into()))); }
+                let request = HttpRequestMessage::Create(&HttpMethod::Get()?, &Uri::CreateUri(&HSTRING::from(&*at))?)?;
+                request.Headers()?.TryAppendWithoutValidation(&HSTRING::from("User-Agent"), &HSTRING::from(NAME))?;
+                let answer = wait!(client.SendRequestWithOptionAsync(&request, HttpCompletionOption::ResponseHeadersRead)?);
+                match answer.StatusCode()?.0 {
+                    200 => break 'found answer,
+                    301 | 302 | 303 | 307 | 308 => at = answer.Headers()?.Location()?.AbsoluteUri()?.to_string(),
+                    404 => return Ok(Err(Trouble::Other("GitHub does not have the file of this version any more.".into()))),
+                    s @ 500..=599 => return Ok(Err(Trouble::Offline(format!("GitHub has a problem of its own ({s}). Try again later.")))),
+                    s => return Ok(Err(Trouble::Other(format!("GitHub did not give the file ({s}).")))),
+                }
+            }
+            return Ok(Err(Trouble::Other("The download led from one address to the next without an end.".into())));
+        };
+        let wrong = || Ok(Err(Trouble::Other("The file on GitHub has another size than it should have. Nothing was changed.".into())));
+        let content = answer.Content()?;
+        if content.Headers()?.ContentLength().and_then(|n| n.Value()).is_ok_and(|n| n != size) { return wrong(); }
+        let reader = DataReader::CreateDataReader(&wait!(content.ReadAsInputStreamAsync()?))?;
+        // Windows waits until a piece is complete. Taking what is there at once would mean thousands of tiny ones, and a slow download
+        const PIECE: u32 = 1 << 16;
+        let (mut done, mut piece) = (0u64, vec![0; PIECE as usize]);
+        loop {
+            let n = wait!(reader.LoadAsync(PIECE)?) as usize;
+            if n == 0 { break; }
+            reader.ReadBytes(&mut piece[..n])?;
+            done += n as u64;
+            if done > size { return wrong(); }
+            if let Err(e) = to.write_all(&piece[..n]) { return Ok(Err(Trouble::Other(format!("The new version could not be written: {}. Nothing was changed.", crate::storage::plain(&e))))); }
+            told(done);
+        }
+        if done < size { return Ok(Err(stopped())); }
+        if let Err(e) = to.flush() { return Ok(Err(Trouble::Other(format!("The new version could not be written: {}. Nothing was changed.", crate::storage::plain(&e))))); }
+        Ok(Ok(()))
+    };
+    run().unwrap_or_else(|e| Err(Trouble::Offline(format!("The download was interrupted (0x{:08X}). Is this PC online?", e.code().0))))
+}
+#[cfg(not(windows))]
+pub fn download(_: &str, _: &mut impl std::io::Write, _: u64, _: &dyn Fn(&str) -> bool, _: &mut dyn FnMut(u64)) -> Result<(), Trouble> { Err(Trouble::Offline("Updates need Windows.".into())) }
+
 #[cfg(not(windows))]
 fn send(_: &str, _: &[(&str, &str)], _: Option<&str>, _: u64) -> Result<Answer, Trouble> { Err(Trouble::Offline("Online services need Windows.".into())) }
 
@@ -145,6 +207,48 @@ mod tests {
         let Err(Trouble::Offline(t)) = get(&address, &[("X-Authorization", "my-key")]) else { panic!("no answer can come from there") };
         assert!(t.contains("No secure connection") && t.contains("0x80072F7D") && !t.contains("127.0.0.1") && !t.contains("my-key"), "{t}");
         assert!(asked.load(Ordering::Relaxed) >= 2, "{t}");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_file_comes_whole_or_not_at_all() {
+        use std::{io::{Read, Write}, net::TcpListener};
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let at = format!("http://{}", server.local_addr().unwrap());
+        std::thread::spawn(move || for s in server.incoming() {
+            let mut s = s.unwrap();
+            std::thread::spawn(move || {
+                let (mut ask, body) = ([0; 4096], vec![7u8; 300_000]);
+                let n = s.read(&mut ask).unwrap_or(0);
+                let path = String::from_utf8_lossy(&ask[..n]).split(' ').nth(1).unwrap_or_default().to_string();
+                let head = |more: &str| format!("HTTP/1.1 200 OK\r\nConnection: close\r\n{more}\r\n");
+                let _ = match path.as_str() {
+                    "/away" => s.write_all(b"HTTP/1.1 302 Found\r\nLocation: /whole\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"),
+                    "/stranger" => s.write_all(b"HTTP/1.1 302 Found\r\nLocation: https://evil.example/x\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"),
+                    "/circle" => s.write_all(b"HTTP/1.1 302 Found\r\nLocation: /circle\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"),
+                    "/gone" => s.write_all(b"HTTP/1.1 404 No\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"),
+                    "/half" => s.write_all(head("Content-Length: 300000\r\n").as_bytes()).and_then(|()| s.write_all(&body[..100_000])),
+                    "/silent" => s.write_all(head("Content-Length: 300000\r\n").as_bytes()).and_then(|()| s.write_all(&body[..100_000])).map(|()| std::thread::sleep(std::time::Duration::from_secs(5))),
+                    "/endless" => s.write_all(head("").as_bytes()).and_then(|()| (0..9).try_for_each(|_| s.write_all(&body))),
+                    _ => s.write_all(head("Content-Length: 300000\r\n").as_bytes()).and_then(|()| s.write_all(&body)),
+                };
+            });
+        });
+        let get = |path: &str, size: u64| {
+            let (mut to, mut steps) = (Vec::new(), vec![]);
+            let r = download(&format!("{at}{path}"), &mut to, size, &|u| u.starts_with(&at), &mut |n| steps.push(n));
+            (r, to.len(), steps)
+        };
+        for path in ["/whole", "/away"] {
+            let (r, n, steps) = get(path, 300_000);
+            assert_eq!((r, n, steps.last(), steps.is_sorted()), (Ok(()), 300_000, Some(&300_000), true), "{path}");
+        }
+        for (path, size, why) in [("/stranger", 300_000, "does not belong to GitHub"), ("/circle", 300_000, "without an end"), ("/gone", 300_000, "any more"), ("/whole", 299_999, "another size"), ("/endless", 300_000, "another size")] {
+            let Err(Trouble::Other(t)) = get(path, size).0 else { panic!("{path}") };
+            assert!(t.contains(why) && !t.contains("127.0.0.1"), "{path}: {t}");
+        }
+        for path in ["/half", "/silent"] { assert!(matches!(get(path, 300_000).0, Err(Trouble::Offline(t)) if t.contains("interrupted")), "{path}"); }
+        assert!(matches!(download("http://127.0.0.1:9/x", &mut Vec::new(), 5, &|_| true, &mut |_| {}), Err(Trouble::Offline(_))));
     }
 
     #[cfg(windows)]

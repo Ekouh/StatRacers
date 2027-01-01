@@ -59,6 +59,8 @@ impl Desktop for Native {
         let _ = std::process::Command::new("explorer.exe").raw_arg(format!("/select,\"{}\"", file.display())).spawn();
     }
 
+    fn program(&self) -> Option<PathBuf> { std::env::current_exe().ok() }
+
     /// Windows itself starts the browser. The Explorer would take the = and & of a longer address for signs of its own.
     fn browse(&self, page: &str) {
         use windows_sys::Win32::{System::Com::{CoInitializeEx, CoUninitialize, COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE}, UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL}};

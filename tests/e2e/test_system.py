@@ -18,12 +18,15 @@ def release(tag, name="", notes="", **more):
 
 
 class GitHub:
-    """Answers like GitHub with `status`, `answer` and `headers`, after `wait` seconds. `pages` are the addresses a browser would have opened."""
+    """Answers like GitHub with `status`, `answer` and `headers`, after `wait` seconds. `pages` are the addresses a browser would have opened.
+    `files` are programs by their tag. A download sends `pace` pieces of a twentieth each second, or all at once, and ends early after
+    as many bytes as `cut` says for it."""
     def __enter__(self):
         if b"STATRACERS_STANDIN" not in find_program().read_bytes():
             raise unittest.SkipTest("only a test build knows the stand-in: cargo build, then set STATRACERS_EXE")
         self.status, self.answer, self.headers, self.wait = 200, [], {}, 0
         self.asked, self.pages = [], []
+        self.files, self.pace, self.cut, self.loads = {}, 0, [], []
         me = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -36,6 +39,11 @@ class GitHub:
                     time.sleep(me.wait)
                     status, headers = me.status, me.headers
                     data = me.answer if isinstance(me.answer, bytes) else json.dumps(me.answer).encode()
+                elif self.path.startswith("/files/Ekouh/"):
+                    # like GitHub: first to the place where the files are
+                    status, headers = 302, {"Location": "/files/store" + self.path.removeprefix("/files")}
+                elif self.path.startswith("/files/store/"):
+                    return self.load(self.path.split("/download/", 1)[1].split("/")[0])
                 elif self.path.startswith("/steam/"):
                     data = json.dumps({"response": {"success": 1, "steamid": "76561190000000001", "players": [{"personaname": "Secret Zoë"}]}}).encode()
                 else:
@@ -48,6 +56,23 @@ class GitHub:
                     self.wfile.write(data)
                 except OSError:
                     pass  # the program was closed meanwhile
+
+            def load(self, tag):
+                me.loads.append(tag)
+                data = me.files.get(tag)
+                end = me.cut.pop(0) if me.cut else None
+                try:
+                    self.send_response(200 if data else 404)
+                    self.send_header("Content-Length", str(len(data or b"")))
+                    self.end_headers()
+                    step = len(data or b"") // 20 + 1
+                    for at in range(0, len((data or b"")[:end]), step):
+                        self.wfile.write(data[:end][at:at + step])
+                        if me.pace:
+                            time.sleep(1 / me.pace)
+                except OSError:
+                    pass
+                self.close_connection = True
 
             def log_message(self, *_):
                 pass
@@ -182,31 +207,33 @@ class Credits(unittest.TestCase):
             self.assertEqual(a.errors, [])
 
 
+def by_hand(a):
+    a.click("text=Help")
+    a.click(".item:nth-child(2)")
+
+
+def said(a, title):
+    a.until(f"document.querySelector('.update h2')?.innerText === {json.dumps(title)}")
+    return a.text(".update")
+
+
 class Updates(unittest.TestCase):
     """What GitHub can say, and what the person reads."""
-
-    def by_hand(self, a):
-        a.click("text=Help")
-        a.click(".item:nth-child(2)")
-
-    def said(self, a, title):
-        a.until(f"document.querySelector('.update h2')?.innerText === {json.dumps(title)}")
-        return a.text(".update")
 
     def test_every_answer_by_hand(self):
         with GitHub() as g, App(size=SIZE) as a:
             newest = "StatRacers is up to date"
             for answer in ([release("2.0", "v2.0.1")], [release("v" + VERSION, VERSION)], [], [release("99.0", "99.0", prerelease=True), release("98.0", "", draft=True), release("v97.0-beta", "97.0 beta")]):
                 g.answer = answer
-                self.by_hand(a)
-                self.said(a, newest)
+                by_hand(a)
+                said(a, newest)
                 a.key("Escape")
             major, minor, patch = map(int, VERSION.split("."))
             # the tag is older than the name, the number has two digits, and the notes try to be a page
             g.answer = [release("2.0", f"v{major}.{minor}.{patch + 10}", "## New\n- **Fast** <img src=x onerror=alert(1)>\n" + "\n".join(f"- Line {i}" for i in range(80)))]
-            self.by_hand(a)
-            text = self.said(a, f"StatRacers {major}.{minor}.{patch + 10} is available")
-            for words in ("Released on 10 Jan 2027", f"You have {VERSION}", "• Fast <img src=x onerror=alert(1)>", "StatRacers-Updater.exe", "Close StatRacers", "StatRacers.old.exe"):
+            by_hand(a)
+            text = said(a, f"StatRacers {major}.{minor}.{patch + 10} is available")
+            for words in ("Released on 10 Jan 2027", f"You have {VERSION}", "• Fast <img src=x onerror=alert(1)>", "How to update", "download StatRacers.exe", "Close StatRacers", "Your cards and settings stay"):
                 self.assertIn(words, text)
             self.assertFalse(a.js("!!document.querySelector('.notes img')"))
             self.assertTrue(a.js("(()=>{const n=document.querySelector('.notes');return n.scrollHeight>n.clientHeight+20})()"))
@@ -214,7 +241,12 @@ class Updates(unittest.TestCase):
                 a.size(w, h)
                 fits(self, a, ".update", w, h)
             a.size(*SIZE)
-            a.click(".update .primary")
+            # without a file that can be checked there is only the page, and the sign leads to this window too
+            self.assertFalse(a.js("[...document.querySelectorAll('.update .button')].some(b=>b.checkVisibility()&&b.innerText.includes('Quick'))"))
+            a.key("Escape")
+            a.click(".ready")
+            said(a, f"StatRacers {major}.{minor}.{patch + 10} is available")
+            a.click(".update .primary:not([hidden])")
             # never the address that came with the answer
             self.assertEqual(g.page(a), f"{HOME}/releases/tag/2.0")
             a.key("Escape")
@@ -224,13 +256,13 @@ class Updates(unittest.TestCase):
                 (403, {}, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": str(reset)}, "Try again after " + time.strftime("%I:%M %p", time.localtime(reset)).lstrip("0")),
                 (429, {}, {}, "Try again in an hour"), (500, b"oops", {}, "a problem of its own"), (200, b"<html>Hotel login</html>", {}, "does not understand"), (200, {"message": "?"}, {}, "does not understand"), (301, b"", {"Location": "https://evil.example"}, "301"), (200, [release("latest", "Now even better")], {}, "no version number")):
                 g.status, g.answer, g.headers = status, answer, headers
-                self.by_hand(a)
-                self.assertIn(words, self.said(a, bad))
+                by_hand(a)
+                self.assertIn(words, said(a, bad))
                 self.assertTrue(a.js("document.querySelector('.update .button').checkVisibility()"))
                 a.key("Escape")
             g.server.shutdown(); g.server.server_close()
-            self.by_hand(a)
-            self.assertIn("GitHub", self.said(a, bad))
+            by_hand(a)
+            self.assertIn("GitHub", said(a, bad))
             # nothing about the person or the card travels along
             for path, headers in g.asked:
                 self.assertEqual(path, "/github/repos/Ekouh/StatRacers/releases?per_page=30")
@@ -238,50 +270,61 @@ class Updates(unittest.TestCase):
                 self.assertLessEqual({k.lower() for k in headers}, {"host", "user-agent", "accept", "accept-encoding", "connection", "cache-control", "pragma"})
             self.assertEqual(a.errors, [])
 
-    def test_told_once_and_once_a_day(self):
+
+class EveryStart(unittest.TestCase):
+    """The look at the start of the program, and how it tells about a new version."""
+
+    def test_every_start_asks_and_tells(self):
+        ready = "document.querySelector('.ready').checkVisibility() && document.querySelector('.ready').innerText.trim()"
+        quiet = "!document.querySelector('.message').checkVisibility() && !document.querySelector('dialog')"
         with GitHub() as g:
-            g.answer = [release("v99.0.0", "")]
+            # Lily's case: one start with nothing new, the release, and another start a moment later
+            g.answer = [release("v" + VERSION)]
             a = App(size=SIZE, updates=True)
             try:
-                a.message("StatRacers 99.0.0 is available.")
-                self.assertFalse(a.js("!!document.querySelector('dialog')"))
-                a.click(".message .button:not(.icon)")
-                a.until("document.querySelector('.update h2')?.innerText === 'StatRacers 99.0.0 is available'")
-                self.assertEqual(len(g.asked), 1)
-                a.until("fetch('/api/start',{method:'POST',body:'{}'}).then(r=>r.json()).then(r=>r.program.found.version === '99.0.0')")
-                self.assertEqual((program(a)["told"], program(a)["updates"]), ("99.0.0", True))
+                time.sleep(1.5)
+                self.assertEqual((len(g.asked), a.js(ready), a.js(quiet)), (1, False, True))
             finally:
                 a.close(clean=False)
-            # the next start on the same day asks nobody, and only the small mark is left
+            g.answer = [release("v99.0.0", "")]
             with App(home=a.home, size=SIZE) as b:
-                time.sleep(1.5)
-                self.assertEqual(len(g.asked), 1)
-                self.assertTrue(b.js("document.querySelector('.help-link').classList.contains('news') && !document.querySelector('.message').checkVisibility()"))
-                kept = program(b)
-            # a day later it asks again, but does not tell the same thing twice; an entry of a newer version stays
-            f = a.home / "Roaming/StatRacers/program.json"
-            f.write_text(json.dumps(kept | {"checked": kept["checked"] - 86_400, "future": [1]}))
-            with App(home=a.home, size=SIZE) as c:
-                c.until("document.querySelector('.help-link').title.includes('99.0.0')")
-                end = time.time() + 5
-                while len(g.asked) < 2 and time.time() < end:
-                    time.sleep(0.05)
+                # the first time the window opens by itself
+                said(b, "StatRacers 99.0.0 is available")
+                self.assertEqual((len(g.asked), b.js(ready)), (2, "Version 99.0.0 - Update Ready"))
+                b.until("fetch('/api/start',{method:'POST',body:'{}'}).then(r=>r.json()).then(r=>r.program.found.version === '99.0.0')")
+                self.assertEqual((program(b)["told"], program(b)["updates"]), ("99.0.0", True))
+                b.key("Escape")
                 time.sleep(1)
-                self.assertEqual(len(g.asked), 2)
-                self.assertFalse(c.js("document.querySelector('.message').checkVisibility()"))
-                self.assertEqual(program(c)["future"], [1])
+                # once in a start, however long it runs
+                self.assertEqual((len(g.asked), b.js(quiet)), (2, True))
+                kept = program(b)
+            f = a.home / "Roaming/StatRacers/program.json"
+            f.write_text(json.dumps(kept | {"future": [1]}))
+            with App(home=a.home, size=SIZE) as c:
+                # after that a line says it at each start, and the window comes with a click
+                c.message("StatRacers 99.0.0 is available.")
+                self.assertFalse(c.js("!!document.querySelector('dialog')"))
+                c.click(".message .button:not(.icon)")
+                said(c, "StatRacers 99.0.0 is available")
+                self.assertEqual((len(g.asked), program(c)["future"]), (3, [1]))
+                c.key("Escape")
                 # switched off, it never asks by itself
                 c.click("text=Credits")
                 c.click(".credits .switch")
                 c.until("document.querySelector('.credits .switch').ariaChecked === 'false'")
                 time.sleep(0.3)
-                kept = program(c)
-                self.assertFalse(kept["updates"])
-            f.write_text(json.dumps(kept | {"checked": 0}))
+                self.assertFalse(program(c)["updates"])
             with App(home=a.home, size=SIZE) as d:
-                d.own = True
                 time.sleep(1.5)
-                self.assertEqual(len(g.asked), 2)
+                # what it knows already it still shows
+                self.assertEqual((len(g.asked), d.js(ready), d.js(quiet)), (3, "Version 99.0.0 - Update Ready", True))
+            # the version came in another way: nothing is ready any more
+            f.write_text(json.dumps(kept | {"found": {"version": VERSION}}))
+            g.answer = [release("v" + VERSION)]
+            with App(home=a.home, size=SIZE) as e:
+                e.own = True
+                time.sleep(1.5)
+                self.assertEqual((e.js(ready), e.js(quiet), e.errors), (False, True, []))
 
     def test_the_window_does_not_wait_for_a_slow_answer(self):
         with GitHub() as g:
@@ -291,8 +334,8 @@ class Updates(unittest.TestCase):
                 self.assertEqual((a.text(".driver-name"), len(g.asked)), ("Quick", 1))
                 self.assertFalse(a.js("document.querySelector('.message').checkVisibility()"))
                 # asking by hand meanwhile joins the question that is on its way
-                self.by_hand(a)
-                self.said(a, "Checking for updates")
+                by_hand(a)
+                said(a, "Checking for updates")
                 a.until("document.querySelector('.update h2').innerText.includes('99.0.0')", 12)
                 self.assertEqual(len(g.asked), 1)
             # and the program can be closed while it waits
@@ -301,14 +344,20 @@ class Updates(unittest.TestCase):
                 a.until("1")
             self.assertLess(time.time() - began, 20)
 
-    def test_a_failed_look_at_the_start_says_nothing(self):
+    def test_a_failed_look_at_the_start_says_nothing_and_comes_again(self):
         with GitHub() as g:
-            g.status = 500
+            g.status, g.answer = 500, [release("v99.0.0", "")]
             with App(size=SIZE, updates=True) as a:
                 time.sleep(1.5)
                 self.assertEqual(len(g.asked), 1)
-                self.assertFalse(a.js("document.querySelector('.message').checkVisibility() || !!document.querySelector('dialog')"))
-                self.assertEqual(a.errors, [])
+                self.assertFalse(a.js("document.querySelector('.message').checkVisibility() || !!document.querySelector('dialog') || document.querySelector('.ready').checkVisibility()"))
+                # the PC is online a little later
+                g.status = 200
+                a.click(a.field("Name"))
+                a.until("document.querySelector('.ready').checkVisibility()", 15)
+                # whoever is typing gets a line instead of a window
+                a.message("StatRacers 99.0.0 is available.")
+                self.assertEqual((len(g.asked), a.js("!!document.querySelector('dialog')"), a.js("document.activeElement.matches('input')"), a.errors), (2, False, True, []))
 
 
 class Tutorial(unittest.TestCase):
@@ -438,7 +487,7 @@ class Tutorial(unittest.TestCase):
                 time.sleep(1)
                 self.assertEqual(g.asked, [])
                 a.key("Escape")
-                a.message("StatRacers 99.0.0 is available.")
+                a.until("document.querySelector('.update h2')?.innerText === 'StatRacers 99.0.0 is available'")
 
 
 class Reports(unittest.TestCase):

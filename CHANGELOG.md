@@ -1,6 +1,21 @@
 # What has changed
 
-Newest version first. How to update: close StatRacers, then start `StatRacers-Updater.exe`. It keeps your cards and settings, and the old program as `StatRacers.old.exe`.
+Newest version first. How to update: from 2.4.0 on, click *Update Ready* at the bottom left of StatRacers. With 2.3.2 or older, close StatRacers, then start `StatRacers-Updater.exe`. Both keep your cards and settings, and the old program as `StatRacers.old.exe`.
+
+## 2.4.0
+
+**Updates with one click**
+- When there is a newer version, a green light and *Version … - Update Ready* stand at the bottom left, beside your version. One click downloads it, checks it, puts it in place and restarts StatRacers with the same driver open. The sign says how far it is.
+- The window about a new version has a *Quick Update* button that does the same, with a bar for the download. *Open the release page* is still there.
+- You can go on with your card during the download. If it is not saved, StatRacers asks before it restarts. Choose *Cancel* to restart later.
+- The download is compared with the size and SHA-256 on GitHub. If it is damaged or cut off, nothing is changed and you can try again. If the new version does not start, the old one goes back to its place.
+- `StatRacers-Updater.exe` is no longer needed for this. It stays on the release page for 2.3.2 and older.
+
+**Noticing a new version**
+- Fixed: a new version could stay unnoticed for a day. StatRacers asked GitHub only once in 24 hours, so whoever had started it shortly before a release heard nothing at the next start. It now asks at every start.
+- Without internet at the start, it asks again a little later. Before, it waited until the next day.
+- The first time a new version is found, its window opens by itself, unless you are typing. After that a line tells you at each start, and the sign stays until you have updated.
+- The orange dot at *Help* is gone; the sign takes its place.
 
 ## 2.3.2
 

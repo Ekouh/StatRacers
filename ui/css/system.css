@@ -7,11 +7,19 @@
 .foot .credits-link:hover { color: var(--accent-top); }
 .foot .help-link { position: relative; color: var(--text-3); font-weight: 400; }
 .foot .help-link:hover { color: var(--text-1); }
-/* a newer version was found: a small mark, and nothing that moves */
-.foot .help-link.news::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent-hi); }
 /* the version is quiet, and glows only while the mouse or the keyboard is on it */
 .running { height: 2rem; padding: 0 .8rem; border: 0; border-radius: .8rem; background: none; color: var(--text-3); transition: color 160ms, text-shadow 160ms; }
 .running:is(:hover, :focus-visible) { color: var(--accent-hi); text-shadow: 0 0 .8rem var(--accent), 0 0 1.8rem var(--accent); }
+
+/* a newer version is ready: one click installs it. Nothing moves, apart from the light while it works */
+.ready { display: flex; min-width: 0; align-items: center; gap: .7rem; height: 2.4rem; padding: 0 1rem 0 .8rem; border: 0; border-radius: 99px; background: none; color: var(--text-1); white-space: nowrap; transition: background 160ms; }
+.ready[hidden] { display: none; }
+.ready span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ready i { flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #c9f7d4, #5fd083 45%, #1f8f4a); box-shadow: 0 0 .7rem #4fc97a80; }
+.ready:is(:hover, :focus-visible) { background: #5fd08326; }
+.ready:disabled { color: var(--text-2); opacity: 1; }
+.ready.working i { animation: working 900ms ease-in-out infinite alternate; }
+@keyframes working { to { opacity: .45; } }
 
 .menu { position: fixed; inset: auto; margin: 0; min-width: 22rem; padding: .6rem; border: 1px solid var(--line-2); border-radius: 1.2rem; background: var(--dialog); color: var(--text-1); box-shadow: 0 8px 24px #000a; }
 .menu:popover-open { display: grid; gap: .2rem; animation: rise 150ms var(--glide); }
@@ -38,6 +46,9 @@
 
 /* ---- updates */
 .update { width: min(66rem, 100vw - 3.2rem) !important; }
+.update .bar-of { flex: none; height: .6rem; margin: .4rem 0 1.6rem; }
+.update .bar-of i { background: linear-gradient(90deg, #1f8f4a, #7fe09c); }
+.update > p.bad { color: var(--error-text); }
 .update-about { display: flex; flex-direction: column; min-height: 0; }
 .update-about h3 { margin-block: 1.4rem .4rem; color: var(--accent-hi); font-size: var(--f-help); font-weight: 600; }
 .update-about ol { padding-left: 2rem; color: var(--text-1); }

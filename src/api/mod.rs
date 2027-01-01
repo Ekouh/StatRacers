@@ -8,12 +8,12 @@ mod owners;
 mod services;
 mod system;
 
-use crate::{model::{catalog::Catalog, games::{registry, CLASSES, DISCIPLINES, PLATFORMS}, guides::guides, look::View, profile::Profile, racer::{Racer, LIMITS}}, online::Connections, session::{companion, Session}, storage};
+use crate::{model::{catalog::Catalog, games::{registry, CLASSES, DISCIPLINES, PLATFORMS}, guides::guides, look::View, profile::Profile, racer::{Racer, LIMITS}}, online::{github::Release, Connections}, session::{companion, Session}, storage, update::{self, Update}};
 pub use owners::UNSAVED;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::{cell::RefCell, collections::HashSet, path::{Path, PathBuf}};
-use std::{sync::{atomic::{AtomicBool, AtomicU64, Ordering}, Mutex, MutexGuard, TryLockError}, time::Duration};
+use std::{sync::{atomic::{AtomicBool, AtomicU64, Ordering}, Arc, Mutex, MutexGuard, TryLockError}, time::Duration};
 
 /// What only the real program can do: ask for files and manage the window.
 pub trait Desktop: Send + Sync {
@@ -30,6 +30,8 @@ pub trait Desktop: Send + Sync {
     /// Opens a page in the person's own browser. Only used for the few addresses written down in this program; what is added to
     /// one, such as the text of a bug report, is encoded and can only be a part of that address.
     fn browse(&self, page: &str);
+    /// Where the running StatRacers lies. An update puts the new one there.
+    fn program(&self) -> Option<PathBuf>;
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -75,6 +77,9 @@ pub struct Api<D> {
     links: Mutex<Connections>,
     /// See `online::fetch`: for one run through all games.
     shelf: Mutex<Option<accounts::Shelf>>,
+    /// The newer version that GitHub named since the start.
+    release: Mutex<Option<Release>>,
+    update: Arc<Update>,
 }
 
 #[derive(Deserialize)]
@@ -100,7 +105,7 @@ pub const PICTURE_TYPES: [&str; 4] = ["png", "jpg", "jpeg", "webp"];
 impl<D: Desktop> Api<D> {
     /// `file` is a profile dragged onto the program.
     pub fn new(desktop: D, file: Option<&Path>) -> Self {
-        Self { session: Mutex::new(Session::start()), desktop, asking: Mutex::default(), known: Mutex::default(), started: AtomicBool::new(false), waiting: Mutex::new(file.map(Path::to_path_buf)), reading: Mutex::default(), planned: Mutex::default(), looked: Mutex::default(), links: Mutex::new(Connections::load()), shelf: Mutex::default() }
+        Self { session: Mutex::new(Session::start()), desktop, asking: Mutex::default(), known: Mutex::default(), started: AtomicBool::new(false), waiting: Mutex::new(file.map(Path::to_path_buf)), reading: Mutex::default(), planned: Mutex::default(), looked: Mutex::default(), links: Mutex::new(Connections::load()), shelf: Mutex::default(), release: Mutex::default(), update: Arc::default() }
     }
 
     /// A file the person chose: pictures from the computer it is on are welcome.
@@ -127,7 +132,7 @@ impl<D: Desktop> Api<D> {
     fn session(&self) -> MutexGuard<'_, Session> { self.session.lock().unwrap_or_else(|e| e.into_inner()) }
 
     /// Writes down anything that is still waiting. Called when the program ends.
-    pub fn finish(&self) { self.session().keep_look(); }
+    pub fn finish(&self) { self.session().keep_look(); self.update.settle(); }
 
     /// Answers one request. `path` starts after `/api/`.
     pub fn handle(&self, path: &str, body: &[u8]) -> Reply {
@@ -146,7 +151,7 @@ impl<D: Desktop> Api<D> {
             "export" => read(body).map(|e: export::Export| self.plan_export(&e)),
             "print-settings" => self.keep_print(body),
             "reveal" => read(body).map(|a: At| { if let Some(p) = a.path { self.desktop.reveal(&p); } json!({}) }),
-            "window" => read(body).map(|w: Window| { self.desktop.window(w.action); json!({}) }),
+            "window" => read(body).map(|w: Window| { self.desktop.window(w.action); if w.action == WindowAction::Show { update::arrived(self.desktop.program()); } json!({}) }),
             _ => match self.games(path, body).or_else(|| self.services(path, body)).or_else(|| self.accounts(path, body)).or_else(|| self.owners(path, body)).or_else(|| self.system(path, body)) { Some(r) => r, None => return Reply::error(404, "unknown request") },
         };
         res.map_or_else(|e| Reply::error(422, &e), |v| Reply::json(&v))
